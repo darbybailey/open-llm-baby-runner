@@ -25,6 +25,8 @@ class Spawner:
         payload = {
             "type": "spawn_proposal",
             "proposal": proposal_text,
+            "method": "LoRA",  # default; can be overridden via metadata later
+            "expected_metrics": {"perplexity": "< parent", "formal_accuracy": ">0.9"},
             "parent_model_hashes": parent_model_hashes,
             "data_hashes": data_hashes,
             "timestamp": datetime.now(timezone.utc).isoformat(),

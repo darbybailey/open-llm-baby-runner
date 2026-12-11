@@ -29,8 +29,9 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
 
     # Propose a self-improvement
     improvement_text = (
-        f"Cycle {cycle_num} improvement: Add explicit content-type sniffing "
-        "and size limits to CAS.store() to reject oversized or non-text blobs early."
+        f"Cycle {cycle_num} improvement: Enforce verified parent hashes in CAS.store() "
+        "so lineage cannot reference non-existent or corrupted parents. "
+        "Also enrich spawn proposals with method and expected metrics."
     )
     parents = [knowledge["hash"]] if knowledge["status"] == "accepted" else []
     if prior_pointer:
@@ -48,7 +49,7 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
         proposal_hash=proposal_hash,
         outcome="simulated_accept",
         success=True,
-        notes="Queued for next implementation cycle. Size limit 10 MiB proposed.",
+        notes="Implemented verified parent checks and richer proposals.",
         commit_sha=f"cycle-{cycle_num}-outcome",
     )
 
