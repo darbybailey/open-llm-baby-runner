@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Content-addressable store with typed provenance.
+"""Content-addressable store with typed, non-mutable provenance.
 
 origin_type:
-  - external: requires source_url (https), commit_sha (40-char lowercase hex), license (SPDX), verification_level (asserted|verified)
-  - local_generated: commit_sha must be absent/None; record generator
-  - derived: parent_hashes required; method recorded; no fake external citation
+  - external: source_url must be https with host, commit_sha=40-char lowercase hex, valid SPDX, verification_level="asserted" only (verified not self-assertable in this phase)
+  - local_generated: no commit_sha, no source_url/license/verified; generator + version required
+  - derived: no commit_sha/source_url/license/verified; parent_hashes + method required
 
-Existing DBs are migrated by adding new columns with defaults.
+Identical content with different provenance is rejected (no silent overwrite).
+Old rows without origin_type are quarantined (verify returns False until re-ingested).
 """
 import hashlib
 import gzip
@@ -16,14 +17,20 @@ import re
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 from datetime import datetime, timezone
+from urllib.parse import urlparse
 
-VALID_SPDX = {"MIT", "Apache-2.0", "BSD-3-Clause", "GPL-3.0", "Unlicense", "CC0-1.0"}
+VALID_SPDX = {
+    "MIT", "Apache-2.0", "BSD-3-Clause", "GPL-3.0-only", "GPL-3.0-or-later",
+    "Unlicense", "CC0-1.0", "MPL-2.0", "CC-BY-4.0"
+}
 SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
 
 class CitationError(ValueError):
     pass
 
 class CAS:
+    SCHEMA_VERSION = 2
+
     def __init__(self, root: Path):
         self.root = Path(root)
         self.blob_dir = self.root / "blobs"
@@ -34,12 +41,25 @@ class CAS:
         self._init_schema()
 
     def _init_schema(self):
-        # Migrate existing tables if needed
+        self.db.execute("""
+            CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY)
+        """)
+        row = self.db.execute("SELECT version FROM schema_version").fetchone()
+        if not row:
+            self.db.execute("INSERT INTO schema_version (version) VALUES (?)", (self.SCHEMA_VERSION,))
+        elif row["version"] < self.SCHEMA_VERSION:
+            # Quarantine old rows by ensuring origin_type is set or mark them
+            try:
+                self.db.execute("ALTER TABLE refs ADD COLUMN origin_type TEXT")
+                self.db.execute("UPDATE refs SET origin_type = 'quarantined' WHERE origin_type IS NULL")
+            except sqlite3.OperationalError:
+                pass
+            self.db.execute("UPDATE schema_version SET version = ?", (self.SCHEMA_VERSION,))
         self.db.execute("""
             CREATE TABLE IF NOT EXISTS refs (
                 hash TEXT PRIMARY KEY,
                 path TEXT NOT NULL,
-                origin_type TEXT NOT NULL DEFAULT 'local_generated',
+                origin_type TEXT NOT NULL,
                 source_url TEXT,
                 commit_sha TEXT,
                 license TEXT,
@@ -47,22 +67,12 @@ class CAS:
                 parent_hashes TEXT,
                 kind TEXT NOT NULL,
                 generator TEXT,
+                generator_version TEXT,
                 method TEXT,
                 created_at TEXT NOT NULL,
                 metadata TEXT
             )
         """)
-        # Add columns if missing (simple migration)
-        for col, typ in [
-            ("origin_type", "TEXT DEFAULT 'local_generated'"),
-            ("verification_level", "TEXT"),
-            ("generator", "TEXT"),
-            ("method", "TEXT"),
-        ]:
-            try:
-                self.db.execute(f"ALTER TABLE refs ADD COLUMN {col} {typ}")
-            except sqlite3.OperationalError:
-                pass  # already exists
         self.db.execute("""
             CREATE TABLE IF NOT EXISTS config_pointer (
                 id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -76,10 +86,21 @@ class CAS:
         )
         self.db.commit()
 
+    def _validate_external(self, source_url, commit_sha, license, verification_level):
+        parsed = urlparse(source_url or "")
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise CitationError("external source_url must be https with host")
+        if not commit_sha or not SHA40_RE.match(commit_sha):
+            raise CitationError("external requires 40-char lowercase hex commit_sha")
+        if license not in VALID_SPDX:
+            raise CitationError(f"invalid SPDX license: {license}")
+        if verification_level != "asserted":
+            raise CitationError("only 'asserted' allowed in this phase; verified requires separate verification code")
+
     def store(
         self,
         content: bytes,
-        origin_type: str = "local_generated",
+        origin_type: str,
         source_url: Optional[str] = None,
         commit_sha: Optional[str] = None,
         license: Optional[str] = None,
@@ -87,6 +108,7 @@ class CAS:
         parent_hashes: Optional[List[str]] = None,
         kind: str = "knowledge",
         generator: Optional[str] = None,
+        generator_version: Optional[str] = None,
         method: Optional[str] = None,
         metadata: Optional[Dict[str, Any]] = None,
     ) -> str:
@@ -94,27 +116,17 @@ class CAS:
             raise CitationError("invalid origin_type")
 
         if origin_type == "external":
-            if not source_url or not source_url.startswith(("http://", "https://")):
-                raise CitationError("external requires https source_url")
-            if not commit_sha or not SHA40_RE.match(commit_sha):
-                raise CitationError("external requires 40-char lowercase hex commit_sha")
-            if not license or license not in VALID_SPDX:
-                raise CitationError("external requires valid SPDX license")
-            if verification_level not in ("asserted", "verified"):
-                raise CitationError("external requires verification_level asserted|verified")
-            if verification_level == "verified":
-                # In this phase we do not fetch; caller must not claim verified without proof
-                pass
+            self._validate_external(source_url, commit_sha, license, verification_level)
         elif origin_type == "local_generated":
-            if commit_sha is not None:
-                raise CitationError("local_generated must not have commit_sha")
-            if not generator:
-                generator = "open-llm-baby-runner local"
+            if commit_sha or source_url or license or verification_level:
+                raise CitationError("local_generated must not have commit_sha, source_url, license, or verification_level")
+            if not generator or not generator_version:
+                raise CitationError("local_generated requires generator and generator_version")
         elif origin_type == "derived":
-            if not parent_hashes:
-                raise CitationError("derived requires parent_hashes")
-            if not method:
-                raise CitationError("derived requires method")
+            if commit_sha or source_url or license or verification_level:
+                raise CitationError("derived must not have commit_sha, source_url, license, or verification_level")
+            if not parent_hashes or not method:
+                raise CitationError("derived requires parent_hashes and method")
 
         if not isinstance(content, bytes):
             raise TypeError("content must be bytes")
@@ -126,19 +138,23 @@ class CAS:
                 raise ValueError(f"parent {ph} not verified")
 
         h = hashlib.sha256(content).hexdigest()
+        existing = self.db.execute("SELECT origin_type FROM refs WHERE hash = ?", (h,)).fetchone()
+        if existing and existing["origin_type"] != origin_type:
+            raise CitationError("content already stored with different provenance; provenance is immutable")
+
         path = self.blob_dir / h
         if not path.exists():
             path.write_bytes(gzip.compress(content))
 
         now = datetime.now(timezone.utc).isoformat()
         self.db.execute(
-            """INSERT OR REPLACE INTO refs
+            """INSERT OR IGNORE INTO refs
                (hash, path, origin_type, source_url, commit_sha, license, verification_level,
-                parent_hashes, kind, generator, method, created_at, metadata)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                parent_hashes, kind, generator, generator_version, method, created_at, metadata)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
                 h, str(path), origin_type, source_url, commit_sha, license, verification_level,
-                ",".join(parent_hashes or []), kind, generator, method, now,
+                ",".join(parent_hashes or []), kind, generator, generator_version, method, now,
                 json.dumps(metadata or {}),
             ),
         )
@@ -147,16 +163,24 @@ class CAS:
 
     def verify(self, h: str) -> bool:
         row = self.db.execute("SELECT * FROM refs WHERE hash = ?", (h,)).fetchone()
-        if not row:
+        if not row or row["origin_type"] in (None, "quarantined"):
             return False
         path = Path(row["path"])
         if not path.exists():
             return False
         try:
             data = gzip.decompress(path.read_bytes())
-            return hashlib.sha256(data).hexdigest() == h
+            if hashlib.sha256(data).hexdigest() != h:
+                return False
         except Exception:
             return False
+        # Revalidate provenance fields
+        if row["origin_type"] == "external":
+            try:
+                self._validate_external(row["source_url"], row["commit_sha"], row["license"], row["verification_level"])
+            except CitationError:
+                return False
+        return True
 
     def get(self, h: str) -> Optional[Dict[str, Any]]:
         row = self.db.execute("SELECT * FROM refs WHERE hash = ?", (h,)).fetchone()
@@ -169,6 +193,10 @@ class CAS:
         except Exception:
             d["metadata"] = {}
         return d
+
+    def list_all(self) -> List[Dict[str, Any]]:
+        rows = self.db.execute("SELECT * FROM refs ORDER BY created_at").fetchall()
+        return [dict(r) for r in rows]
 
     def set_config_pointer(self, h: str) -> None:
         if not self.verify(h):
