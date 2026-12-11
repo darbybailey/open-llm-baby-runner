@@ -1,14 +1,9 @@
 # OVERNIGHT LOG
 
-2026-12-11 ~04:55 ET - Combined commit for spawn proof.
+2026-12-11 12:31 ET - Continuing until 1pm ET.
 
-Verified previous: 4e1c5ab34beb81051196195b4cdaca1c6af88817 (scripts)
+Baby #2 with early stopping on held-out eval added.
 
-Honest run (local):
-- Seed 42
-- Train loss decreased
-- Held-out eval worsened (overfit)
-- Baby spawned but did not improve held-out eval
-- Sample generation produced
+Previous verified: 1cdaf272b9bae561855561cf5c064ad7e6702408
 
-Next: baby #2 with early stopping on held-out eval.
+Next: run baby #2 and compare, then continue queue.
