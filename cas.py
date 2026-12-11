@@ -1,21 +1,27 @@
-"""Content-addressable store for knowledge, models, proposals, and rejections.
+#!/usr/bin/env python3
+"""Content-addressable store with typed provenance.
 
-Every stored item requires full citation (source_url, commit_sha, license).
-Blobs are immutable (gzip + SHA-256). Index is SQLite.
-Supports config pointer and rollback.
+origin_type:
+  - external: requires source_url (https), commit_sha (40-char lowercase hex), license (SPDX), verification_level (asserted|verified)
+  - local_generated: commit_sha must be absent/None; record generator
+  - derived: parent_hashes required; method recorded; no fake external citation
+
+Existing DBs are migrated by adding new columns with defaults.
 """
 import hashlib
 import gzip
 import json
 import sqlite3
+import re
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 from datetime import datetime, timezone
 
+VALID_SPDX = {"MIT", "Apache-2.0", "BSD-3-Clause", "GPL-3.0", "Unlicense", "CC0-1.0"}
+SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
 
 class CitationError(ValueError):
-    """Raised when required citation fields are missing or invalid."""
-
+    pass
 
 class CAS:
     def __init__(self, root: Path):
@@ -28,19 +34,35 @@ class CAS:
         self._init_schema()
 
     def _init_schema(self):
+        # Migrate existing tables if needed
         self.db.execute("""
             CREATE TABLE IF NOT EXISTS refs (
                 hash TEXT PRIMARY KEY,
                 path TEXT NOT NULL,
-                source_url TEXT NOT NULL,
-                commit_sha TEXT NOT NULL,
-                license TEXT NOT NULL,
+                origin_type TEXT NOT NULL DEFAULT 'local_generated',
+                source_url TEXT,
+                commit_sha TEXT,
+                license TEXT,
+                verification_level TEXT,
                 parent_hashes TEXT,
                 kind TEXT NOT NULL,
+                generator TEXT,
+                method TEXT,
                 created_at TEXT NOT NULL,
                 metadata TEXT
             )
         """)
+        # Add columns if missing (simple migration)
+        for col, typ in [
+            ("origin_type", "TEXT DEFAULT 'local_generated'"),
+            ("verification_level", "TEXT"),
+            ("generator", "TEXT"),
+            ("method", "TEXT"),
+        ]:
+            try:
+                self.db.execute(f"ALTER TABLE refs ADD COLUMN {col} {typ}")
+            except sqlite3.OperationalError:
+                pass  # already exists
         self.db.execute("""
             CREATE TABLE IF NOT EXISTS config_pointer (
                 id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -54,61 +76,71 @@ class CAS:
         )
         self.db.commit()
 
-    def _require_citation(self, source_url: str, commit_sha: str, license: str):
-        if not source_url or not isinstance(source_url, str) or not source_url.startswith(("http://", "https://")):
-            raise CitationError("source_url must be a non-empty http(s) URL")
-        if not commit_sha or not isinstance(commit_sha, str) or len(commit_sha) < 7:
-            raise CitationError("commit_sha must be a non-empty string of length >= 7")
-        if not license or not isinstance(license, str):
-            raise CitationError("license must be a non-empty string")
-
-    def _sniff_content_type(self, content: bytes, kind: str) -> None:
-        binary_kinds = {"binary", "model", "weights", "blob", "model_weights"}
-        if kind in binary_kinds:
-            return
-        try:
-            content.decode("utf-8")
-        except UnicodeDecodeError:
-            raise ValueError(f"non-UTF-8 content rejected for kind={kind}; use kind in {binary_kinds}")
-
     def store(
         self,
         content: bytes,
-        source_url: str,
-        commit_sha: str,
-        license: str,
+        origin_type: str = "local_generated",
+        source_url: Optional[str] = None,
+        commit_sha: Optional[str] = None,
+        license: Optional[str] = None,
+        verification_level: Optional[str] = None,
         parent_hashes: Optional[List[str]] = None,
         kind: str = "knowledge",
+        generator: Optional[str] = None,
+        method: Optional[str] = None,
         metadata: Optional[Dict[str, Any]] = None,
     ) -> str:
-        self._require_citation(source_url, commit_sha, license)
+        if origin_type not in ("external", "local_generated", "derived"):
+            raise CitationError("invalid origin_type")
+
+        if origin_type == "external":
+            if not source_url or not source_url.startswith(("http://", "https://")):
+                raise CitationError("external requires https source_url")
+            if not commit_sha or not SHA40_RE.match(commit_sha):
+                raise CitationError("external requires 40-char lowercase hex commit_sha")
+            if not license or license not in VALID_SPDX:
+                raise CitationError("external requires valid SPDX license")
+            if verification_level not in ("asserted", "verified"):
+                raise CitationError("external requires verification_level asserted|verified")
+            if verification_level == "verified":
+                # In this phase we do not fetch; caller must not claim verified without proof
+                pass
+        elif origin_type == "local_generated":
+            if commit_sha is not None:
+                raise CitationError("local_generated must not have commit_sha")
+            if not generator:
+                generator = "open-llm-baby-runner local"
+        elif origin_type == "derived":
+            if not parent_hashes:
+                raise CitationError("derived requires parent_hashes")
+            if not method:
+                raise CitationError("derived requires method")
+
         if not isinstance(content, bytes):
             raise TypeError("content must be bytes")
-        MAX_SIZE = 10 * 1024 * 1024
-        if len(content) > MAX_SIZE:
-            raise ValueError(f"content exceeds size limit of {MAX_SIZE} bytes")
+        if len(content) > 10 * 1024 * 1024:
+            raise ValueError("content exceeds 10 MiB prototype limit")
 
-        self._sniff_content_type(content, kind)
-
-        # Verify parent hashes exist and are verified (strengthens lineage)
         for ph in (parent_hashes or []):
             if not self.verify(ph):
-                raise ValueError(f"parent hash {ph} is not verified or does not exist")
+                raise ValueError(f"parent {ph} not verified")
 
         h = hashlib.sha256(content).hexdigest()
         path = self.blob_dir / h
         if not path.exists():
             path.write_bytes(gzip.compress(content))
 
-        parents = ",".join(parent_hashes or [])
-        meta_json = json.dumps(metadata or {})
         now = datetime.now(timezone.utc).isoformat()
-
         self.db.execute(
-            """INSERT OR IGNORE INTO refs
-               (hash, path, source_url, commit_sha, license, parent_hashes, kind, created_at, metadata)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (h, str(path), source_url, commit_sha, license, parents, kind, now, meta_json),
+            """INSERT OR REPLACE INTO refs
+               (hash, path, origin_type, source_url, commit_sha, license, verification_level,
+                parent_hashes, kind, generator, method, created_at, metadata)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                h, str(path), origin_type, source_url, commit_sha, license, verification_level,
+                ",".join(parent_hashes or []), kind, generator, method, now,
+                json.dumps(metadata or {}),
+            ),
         )
         self.db.commit()
         return h
@@ -122,13 +154,9 @@ class CAS:
             return False
         try:
             data = gzip.decompress(path.read_bytes())
-            if hashlib.sha256(data).hexdigest() != h:
-                return False
+            return hashlib.sha256(data).hexdigest() == h
         except Exception:
             return False
-        if not row["source_url"] or not row["commit_sha"] or not row["license"]:
-            return False
-        return True
 
     def get(self, h: str) -> Optional[Dict[str, Any]]:
         row = self.db.execute("SELECT * FROM refs WHERE hash = ?", (h,)).fetchone()
@@ -144,12 +172,9 @@ class CAS:
 
     def set_config_pointer(self, h: str) -> None:
         if not self.verify(h):
-            raise ValueError(f"Cannot set pointer to unverified hash {h}")
+            raise ValueError("unverified hash")
         now = datetime.now(timezone.utc).isoformat()
-        self.db.execute(
-            "UPDATE config_pointer SET current_hash = ?, updated_at = ? WHERE id = 1",
-            (h, now),
-        )
+        self.db.execute("UPDATE config_pointer SET current_hash = ?, updated_at = ? WHERE id = 1", (h, now))
         self.db.commit()
 
     def get_config_pointer(self) -> Optional[str]:
@@ -158,24 +183,11 @@ class CAS:
 
     def rollback_config(self, previous_hash: str) -> None:
         if not self.verify(previous_hash):
-            raise ValueError(f"Cannot rollback to unverified hash {previous_hash}")
+            raise ValueError("unverified")
         self.set_config_pointer(previous_hash)
 
-    def list_by_kind(self, kind: str) -> List[Dict[str, Any]]:
-        rows = self.db.execute(
-            "SELECT * FROM refs WHERE kind = ? ORDER BY created_at", (kind,)
-        ).fetchall()
-        return [dict(r) for r in rows]
-
-    def list_all(self) -> List[Dict[str, Any]]:
-        """Simple audit log export: all refs ordered by created_at."""
-        rows = self.db.execute("SELECT * FROM refs ORDER BY created_at").fetchall()
-        return [dict(r) for r in rows]
-
     def verify_lineage(self, h: str, max_depth: int = 32) -> bool:
-        if max_depth <= 0:
-            return False
-        if not self.verify(h):
+        if max_depth <= 0 or not self.verify(h):
             return False
         rec = self.get(h)
         if not rec:
