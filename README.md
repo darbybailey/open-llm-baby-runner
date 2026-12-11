@@ -19,6 +19,6 @@ Formal math (and later physics) is the high-quality, kernel-checked nutrient tha
 - `redteam.py` / `cycle.py` – red-team harness and cycle runner.
 
 ## Current status
-Cycles 1–7 complete. See `reports/cycle-*.md` and `reports/overnight-summary.md`. Size limit, lineage verification, content-type sniffing, model_weights kind, spawn recipes, and audit export implemented. Continuing until ~05:00 ET.
+Cycles 1–9 complete. See `reports/cycle-*.md` and `reports/overnight-summary.md`. Size limit, lineage verification, content-type sniffing, model_weights kind, spawn recipes, audit export, and verified-parent enforcement implemented. Continuing until ~05:00 ET. Parent verification now mandatory.
 
 All rejections, proposals, and outcomes are stored with full citations and parent pointers.

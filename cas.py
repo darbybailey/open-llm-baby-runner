@@ -90,6 +90,11 @@ class CAS:
 
         self._sniff_content_type(content, kind)
 
+        # Verify parent hashes exist and are verified (strengthens lineage)
+        for ph in (parent_hashes or []):
+            if not self.verify(ph):
+                raise ValueError(f"parent hash {ph} is not verified or does not exist")
+
         h = hashlib.sha256(content).hexdigest()
         path = self.blob_dir / h
         if not path.exists():
