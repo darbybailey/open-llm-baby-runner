@@ -1,0 +1,139 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 24,
+    "embedding_dim": 24,
+    "hidden_dim": 96,
+    "vocab_size": 42
+  },
+  "baby_weights_bytes": 242367,
+  "best_step": 225,
+  "cas_hashes": {
+    "baby": "bec139d3891d0802d138692c44c212956607f0272e8c5bf171cd9f82ae34b69f",
+    "parent": "2a8a055f499cb6ef6bc5156a2bb6739ecff8d529f54bdd022c91cc411e575f46",
+    "recipe": "5eb696da5fb4bfde265d6912765601d123154d69039112815ddc3d3bb107c848",
+    "train_data": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea"
+  },
+  "data_provenance": "local/generated; no external source; not Mathlib",
+  "final_step": 425,
+  "fitness_held_out_improvement_per_kb": 0.013050901565458623,
+  "hashes": {
+    "baby_sha256": "bec139d3891d0802d138692c44c212956607f0272e8c5bf171cd9f82ae34b69f",
+    "held_out_data_sha256": "f2030c5b8938a3ca718de465b5f6433ae5bd5343ccfcf9b067badca107587cda",
+    "parent_sha256": "2a8a055f499cb6ef6bc5156a2bb6739ecff8d529f54bdd022c91cc411e575f46",
+    "recipe_sha256": "5eb696da5fb4bfde265d6912765601d123154d69039112815ddc3d3bb107c848",
+    "train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+    "validation_data_sha256": "74f8f193ee5f485067186b422b891557b53e5dd54ffae05f171a4c89d044dc9e"
+  },
+  "history": [
+    {
+      "held_out_loss": 3.746263860260775,
+      "step": 0,
+      "train_loss": 3.747836162177777,
+      "validation_loss": 3.749103134795229
+    },
+    {
+      "step": 25,
+      "train_loss": 1.1951838287821719,
+      "validation_loss": 1.3038016502293175
+    },
+    {
+      "step": 50,
+      "train_loss": 0.5299413373596316,
+      "validation_loss": 0.758293527816327
+    },
+    {
+      "step": 75,
+      "train_loss": 0.44825795894815484,
+      "validation_loss": 0.6894851046555427
+    },
+    {
+      "step": 100,
+      "train_loss": 0.4143873935883771,
+      "validation_loss": 0.7181659682944698
+    },
+    {
+      "step": 125,
+      "train_loss": 0.3949311632606797,
+      "validation_loss": 0.685068986969545
+    },
+    {
+      "step": 150,
+      "train_loss": 0.37639712039672435,
+      "validation_loss": 0.6806380561568557
+    },
+    {
+      "step": 175,
+      "train_loss": 0.3633402155381333,
+      "validation_loss": 0.686587474417815
+    },
+    {
+      "step": 200,
+      "train_loss": 0.34385018188044436,
+      "validation_loss": 0.6842162095861576
+    },
+    {
+      "step": 225,
+      "train_loss": 0.33042123269112805,
+      "validation_loss": 0.665243994075112
+    },
+    {
+      "step": 250,
+      "train_loss": 0.31566416880914194,
+      "validation_loss": 0.6753697257171474
+    },
+    {
+      "step": 275,
+      "train_loss": 0.3021152021393077,
+      "validation_loss": 0.6987520612919803
+    },
+    {
+      "step": 300,
+      "train_loss": 0.27909159900937575,
+      "validation_loss": 0.6939887231753132
+    },
+    {
+      "step": 325,
+      "train_loss": 0.27066138481222296,
+      "validation_loss": 0.7021945150315613
+    },
+    {
+      "step": 350,
+      "train_loss": 0.25650719332456157,
+      "validation_loss": 0.7054926105637788
+    },
+    {
+      "step": 375,
+      "train_loss": 0.2462721436434912,
+      "validation_loss": 0.720768251547281
+    },
+    {
+      "step": 400,
+      "train_loss": 0.23399197778715913,
+      "validation_loss": 0.7541117088525259
+    },
+    {
+      "step": 425,
+      "train_loss": 0.22738230753644087,
+      "validation_loss": 0.7527949230323414
+    }
+  ],
+  "license": "MIT",
+  "lineage_verified": true,
+  "metrics": {
+    "held_out_improved": true,
+    "held_out_loss_after": 0.6572913410073472,
+    "held_out_loss_before": 3.746263860260775,
+    "train_loss_after": 0.33042123269112805,
+    "train_loss_before": 3.747836162177777,
+    "validation_loss_after": 0.665243994075112,
+    "validation_loss_before": 3.749103134795229
+  },
+  "parameter_count": 60474,
+  "sample_generation": "theorem add_2_3 : 3 + 3 = 10 := rfl\n",
+  "seed": 42,
+  "spawn": "baby-canonical-1",
+  "wall_time_seconds": 21.088,
+  "weights_changed_from_parent": true
+}
