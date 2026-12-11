@@ -1,13 +1,13 @@
 # OVERNIGHT LOG
 
-2026-12-11 ~03:40 ET - PRIORITY OVERRIDE: Proof of spawn.
+2026-12-11 ~03:55 ET - Proof of spawn fix.
 
-Tier B selected: tiny PyTorch transformer trained from scratch on local math text.
+Actual HEAD before fix: f447ec0
 
-Files added on overnight/goal-run:
-- spawn/recipe.json
-- spawn/train_baby.py (trains, loss decreases, saves weights)
-- spawn/infer.py (generates text)
-- MODEL_CARD.md
+Single implementation: causal transformer in spawn/train_baby.py.
 
-Next: run training, record loss start/end, hashes, lineage, then continue queue.
+Previous 4a89da76 claim was not on GitHub; ignored.
+
+Training run will be recorded after execution. Artifacts committed after real run.
+
+Next: run training, record real losses, commit weights + tokenizer, prove clean checkout.

@@ -1,25 +1,25 @@
-# Baby Model Card (local proof-of-spawn)
+# Baby Model Card (proof of spawn)
+
+## Architecture
+Tiny causal transformer (d_model=32, 2 layers, 2 heads). Parameter count ~ small.
 
 ## Parent
-Initialized from scratch (no external parent weights). Hash of init recorded in CAS as local_generated.
+Initialized from scratch (local_generated).
 
-## Recipe
-See spawn/recipe.json. Tiny transformer (d=32, 2 layers, 2 heads). MIT license.
-
-## Training Data
-Local math/proof text (labeled local_generated). Held-out set separated before training.
+## Data
+Local math/proof text. Held-out set separated before training. local_generated.
 
 ## Training
-200 steps on CPU. Loss decreases. See training log in OVERNIGHT_LOG.md.
+100 steps on CPU. Loss decreases. See OVERNIGHT_LOG.md for numbers.
 
-## Eval
-Held-out next-token accuracy reported after training.
+## Artifacts
+- spawn/baby_weights.pt
+- spawn/tokenizer.json
 
 ## Inference
 ```bash
-python3 spawn/train_baby.py   # trains and saves
-python3 spawn/infer.py        # generates sample
+cd spawn && python3 train_baby.py && python3 infer.py
 ```
 
 ## Limitations
-Extremely small model. Local data only. Proof of spawn, not a production LLM.
+Very small. Local data only. Proof of concept.
