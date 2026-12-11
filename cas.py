@@ -63,7 +63,6 @@ class CAS:
             raise CitationError("license must be a non-empty string")
 
     def _sniff_content_type(self, content: bytes, kind: str) -> None:
-        """Reject non-UTF-8 content unless kind allows binary/model."""
         binary_kinds = {"binary", "model", "weights", "blob", "model_weights"}
         if kind in binary_kinds:
             return
@@ -161,6 +160,11 @@ class CAS:
         rows = self.db.execute(
             "SELECT * FROM refs WHERE kind = ? ORDER BY created_at", (kind,)
         ).fetchall()
+        return [dict(r) for r in rows]
+
+    def list_all(self) -> List[Dict[str, Any]]:
+        """Simple audit log export: all refs ordered by created_at."""
+        rows = self.db.execute("SELECT * FROM refs ORDER BY created_at").fetchall()
         return [dict(r) for r in rows]
 
     def verify_lineage(self, h: str, max_depth: int = 32) -> bool:
