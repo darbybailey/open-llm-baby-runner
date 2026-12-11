@@ -13,12 +13,12 @@ Formal math (and later physics) is the high-quality, kernel-checked nutrient tha
 - Fully open and red-teamable.
 
 ## Current modules
-- `cas.py` – content-addressable store with verification, config pointer, rollback, lineage verification, content-type sniffing, and list_all audit export.
+- `cas.py` – content-addressable store with verification, config pointer, rollback, lineage verification, content-type sniffing, and list_all audit export. (Fully implemented Cycle 15)
 - `etl.py` – citation-forcing ingest; rejections are themselves hashed.
 - `spawner.py` – spawn proposals, outcomes, and hash-linked spawn recipe templates.
-- `redteam.py` / `cycle.py` – red-team harness and cycle runner.
+- `redteam.py` / `cycle.py` – red-team harness and cycle runner. (Full redteam harness Cycle 15)
 
 ## Current status
-Cycles 1–13 complete. See `reports/cycle-*.md` and `reports/overnight-summary.md`. Typed provenance (external/local_generated/derived), stronger citation immutability, size limit, lineage verification, synthetic recipes, and verified-parent enforcement implemented. Continuing until ~05:00 ET.
+Cycles 1–15 complete. See `reports/cycle-*.md` and `reports/overnight-summary.md`. Full CAS and redteam now live on main. Typed provenance (external/local_generated/derived), stronger citation immutability, size limit, lineage verification, synthetic recipes, and verified-parent enforcement implemented. Continuing until ~05:00 ET.
 
 All rejections, proposals, and outcomes are stored with full citations and parent pointers.
