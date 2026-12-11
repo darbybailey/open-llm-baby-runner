@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Timed test for spawning and birthing a baby LLM (local/generated only)."""
+"""Timed test with honest local provenance."""
 import time
 from pathlib import Path
 from cas import CAS
@@ -7,46 +7,38 @@ from cas import CAS
 def timed_birth(cas: CAS):
     start = time.perf_counter()
 
-    # Local/generated math
     math = b"theorem sample : True := trivial  -- local/generated"
     math_h = cas.store(
         math,
-        source_url="https://github.com/darbybailey/open-llm-baby-runner",
-        commit_sha="local-generated-phase1-001",
-        license="MIT",
+        origin_type="local_generated",
         kind="knowledge",
+        generator="open-llm-baby-runner Phase 2",
     )
 
-    # Local parent model config
     parent = b"local parent model config"
     parent_h = cas.store(
         parent,
-        source_url="https://github.com/darbybailey/open-llm-baby-runner",
-        commit_sha="local-generated-phase1-001",
-        license="MIT",
+        origin_type="local_generated",
         kind="model_config",
+        generator="open-llm-baby-runner Phase 2",
     )
 
-    # Spawn proposal
     proposal = f"local recipe on {parent_h} using {math_h}".encode()
     prop_h = cas.store(
         proposal,
-        source_url="https://github.com/darbybailey/open-llm-baby-runner",
-        commit_sha="local-generated-phase1-001",
-        license="MIT",
-        kind="proposal",
+        origin_type="derived",
         parent_hashes=[parent_h, math_h],
+        kind="proposal",
+        method="local-recipe",
     )
 
-    # Birth local artifact
-    baby = b"local baby artifact (Phase 1)"
+    baby = b"local baby artifact (Phase 2)"
     baby_h = cas.store(
         baby,
-        source_url="https://github.com/darbybailey/open-llm-baby-runner",
-        commit_sha="local-generated-phase1-001",
-        license="MIT",
-        kind="model_artifact",
+        origin_type="derived",
         parent_hashes=[prop_h],
+        kind="model_artifact",
+        method="local-birth",
     )
 
     elapsed = time.perf_counter() - start

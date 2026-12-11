@@ -10,36 +10,34 @@ from models import ModelRegistry
 cas = CAS(Path("."))
 reg = ModelRegistry(cas)
 
-# Local/generated math (not attributed to any external repo)
-math = b"theorem sample : True := trivial  -- local/generated for Phase 1 run"
+# Local/generated math
+math = b"theorem sample : True := trivial  -- local/generated"
 math_h = cas.store(
     math,
-    source_url="https://github.com/darbybailey/open-llm-baby-runner",
-    commit_sha="local-generated-phase1-001",
-    license="MIT",
+    origin_type="local_generated",
     kind="knowledge",
+    generator="open-llm-baby-runner Phase 2",
 )
 
 # Local parent model config
 parent_h = reg.register_parent(
     name="local-parent-config",
-    config=b"local parent model config (Phase 1)",
-    source_url="https://github.com/darbybailey/open-llm-baby-runner",
-    commit_sha="local-generated-phase1-001",
-    license="MIT",
+    config=b"local parent model config (Phase 2)",
+    origin_type="local_generated",
+    generator="open-llm-baby-runner Phase 2",
 )
 
-# Birth a local artifact
+# Birth a local artifact (derived)
 baby_h = reg.birth(
     parent_hashes=[parent_h],
     data_hashes=[math_h],
     method="local-recipe",
-    baby_content=b"# Local baby recipe (Phase 1)\nparent: " + parent_h.encode() + b"\ndata: " + math_h.encode(),
+    baby_content=b"# Local baby recipe (Phase 2)\nparent: " + parent_h.encode() + b"\ndata: " + math_h.encode(),
 )
 
 print("Math:", math_h)
 print("Parent:", parent_h)
 print("Baby:", baby_h)
 print("Lineage OK:", cas.verify_lineage(baby_h))
-print("Phase 1 run completed successfully.")
+print("Phase 2 run completed successfully.")
 '

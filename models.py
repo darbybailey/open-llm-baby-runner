@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Model registry and real birth helpers (artifact-based, not pure mock)."""
+"""Model registry with typed provenance."""
 from typing import List, Optional
 from cas import CAS
 
@@ -7,13 +7,26 @@ class ModelRegistry:
     def __init__(self, cas: CAS):
         self.cas = cas
 
-    def register_parent(self, name: str, config: bytes, source_url: str, commit_sha: str, license: str) -> str:
+    def register_parent(
+        self,
+        name: str,
+        config: bytes,
+        origin_type: str = "local_generated",
+        source_url: Optional[str] = None,
+        commit_sha: Optional[str] = None,
+        license: Optional[str] = None,
+        verification_level: Optional[str] = None,
+        generator: Optional[str] = None,
+    ) -> str:
         return self.cas.store(
             config,
+            origin_type=origin_type,
             source_url=source_url,
             commit_sha=commit_sha,
             license=license,
+            verification_level=verification_level,
             kind="model_config",
+            generator=generator,
             metadata={"name": name},
         )
 
@@ -23,20 +36,13 @@ class ModelRegistry:
         data_hashes: List[str],
         method: str,
         baby_content: bytes,
-        commit_sha: str = "local-generated-phase1-001",
     ) -> str:
-        """Birth a real artifact (recipe, config, or small weights file) with full lineage."""
-        meta = {
-            "method": method,
-            "parent_models": parent_hashes,
-            "data_hashes": data_hashes,
-        }
+        """Birth a derived artifact."""
         return self.cas.store(
             baby_content,
-            source_url="https://github.com/darbybailey/open-llm-baby-runner",
-            commit_sha=commit_sha,
-            license="MIT",
-            kind="model_artifact",
+            origin_type="derived",
             parent_hashes=parent_hashes + data_hashes,
-            metadata=meta,
+            kind="model_artifact",
+            method=method,
+            metadata={"parent_models": parent_hashes, "data_hashes": data_hashes},
         )
