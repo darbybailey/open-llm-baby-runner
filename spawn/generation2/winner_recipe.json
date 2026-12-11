@@ -1,0 +1,17 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 16,
+    "hidden_dim": 64,
+    "vocab_size": 42
+  },
+  "generation": 2,
+  "learning_rate": 0.004,
+  "license": "MIT",
+  "parent_generation_baby_sha256": "bec139d3891d0802d138692c44c212956607f0272e8c5bf171cd9f82ae34b69f",
+  "seed": 50,
+  "selection": "held-out improvement per kilobyte; must beat generation 1 held-out",
+  "winner": "gen2-h-small-context16-hidden64"
+}
