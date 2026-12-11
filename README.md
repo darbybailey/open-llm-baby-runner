@@ -19,6 +19,6 @@ Formal math (and later physics) is the high-quality, kernel-checked nutrient tha
 - `redteam.py` / `cycle.py` – red-team harness and cycle runner.
 
 ## Current status
-Cycle 3 complete. `CAS.verify_lineage()` added. See reports/cycle-*.md and docs/overnight-plan.md.
+Cycles 1–4 complete. See `reports/cycle-*.md` and `reports/overnight-summary.md`. Size limit and lineage verification implemented. Continuing until ~05:00 ET.
 
 All rejections, proposals, and outcomes are stored with full citations and parent pointers.
