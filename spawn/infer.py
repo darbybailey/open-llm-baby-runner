@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Inference after training or after base64 decode."""
-import json
-import torch
-from train_and_spawn import CausalTiny
+"""Run the spawned baby. Usage: python3 spawn/infer.py "theorem add_2_3\""""
+import base64, json, sys
+from pathlib import Path
+SPAWN_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SPAWN_DIR))
+from baby_model import BabyLM
 
-def main():
-    with open("spawn/tokenizer.json") as f:
-        vocab = json.load(f)["vocab"]
-    inv = {i: c for c, i in vocab.items()}
-    model = CausalTiny(len(vocab))
-    model.load_state_dict(torch.load("spawn/baby_weights.pt", map_location="cpu"))
-    model.eval()
-    ids = [vocab.get(c, 0) for c in "theorem "]
-    for _ in range(25):
-        x = torch.tensor([ids])
-        with torch.no_grad():
-            next_id = int(model(x)[0, -1].argmax())
-        ids.append(next_id)
-    print("Generated:", "".join(inv.get(i, "?") for i in ids))
+def main() -> int:
+    prompt = sys.argv[1] if len(sys.argv) > 1 else "theorem add_2_3"
+    vocab = json.loads((SPAWN_DIR/"tokenizer.json").read_text())["vocab"]
+    weights_path = SPAWN_DIR / "baby_weights.bin"
+    if weights_path.exists():
+        model = BabyLM.load(weights_path)
+    else:
+        # GitHub snapshot pushes are text-only; the .b64 is the same weights.
+        model = BabyLM.from_bytes(
+            base64.b64decode((SPAWN_DIR / "baby_weights.b64").read_text())
+        )
+    print(model.generate(prompt, vocab, max_new=80))
+    return 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,1 +1,20 @@
-{"architecture": "causal-tiny-transformer", "d_model": 32, "layers": 2, "heads": 2, "seed": 42, "steps": 100, "license": "MIT"}
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 24,
+    "embedding_dim": 24,
+    "hidden_dim": 96,
+    "vocab_size": 42
+  },
+  "batch_size": 256,
+  "data": "local/generated arithmetic formal-math-style text; no external source",
+  "early_stopping": "validation loss, checked every 25 steps, patience 8 checks",
+  "generator": "open-llm-baby-runner/spawn",
+  "generator_version": "proof-of-spawn-v1",
+  "learning_rate": 0.003,
+  "license": "MIT",
+  "max_steps": 900,
+  "optimizer": "Adam",
+  "seed": 42
+}
