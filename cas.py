@@ -48,7 +48,6 @@ class CAS:
                 updated_at TEXT
             )
         """)
-        # Ensure single row for pointer
         self.db.execute(
             "INSERT OR IGNORE INTO config_pointer (id, current_hash, updated_at) VALUES (1, NULL, ?)",
             (datetime.now(timezone.utc).isoformat(),)
@@ -65,7 +64,7 @@ class CAS:
 
     def _sniff_content_type(self, content: bytes, kind: str) -> None:
         """Reject non-UTF-8 content unless kind allows binary/model."""
-        binary_kinds = {"binary", "model", "weights", "blob"}
+        binary_kinds = {"binary", "model", "weights", "blob", "model_weights"}
         if kind in binary_kinds:
             return
         try:
@@ -83,15 +82,10 @@ class CAS:
         kind: str = "knowledge",
         metadata: Optional[Dict[str, Any]] = None,
     ) -> str:
-        """Store content. Requires full citation. Returns SHA-256 hex digest.
-
-        Overwrite of existing hash is a no-op (immutable). New content always
-        gets a new hash.
-        """
         self._require_citation(source_url, commit_sha, license)
         if not isinstance(content, bytes):
             raise TypeError("content must be bytes")
-        MAX_SIZE = 10 * 1024 * 1024  # 10 MiB
+        MAX_SIZE = 10 * 1024 * 1024
         if len(content) > MAX_SIZE:
             raise ValueError(f"content exceeds size limit of {MAX_SIZE} bytes")
 
@@ -116,7 +110,6 @@ class CAS:
         return h
 
     def verify(self, h: str) -> bool:
-        """Verify blob integrity and citation presence."""
         row = self.db.execute("SELECT * FROM refs WHERE hash = ?", (h,)).fetchone()
         if not row:
             return False
@@ -129,7 +122,6 @@ class CAS:
                 return False
         except Exception:
             return False
-        # Citation must be present
         if not row["source_url"] or not row["commit_sha"] or not row["license"]:
             return False
         return True
@@ -161,7 +153,6 @@ class CAS:
         return row["current_hash"] if row else None
 
     def rollback_config(self, previous_hash: str) -> None:
-        """Rollback pointer to a previously verified hash."""
         if not self.verify(previous_hash):
             raise ValueError(f"Cannot rollback to unverified hash {previous_hash}")
         self.set_config_pointer(previous_hash)
@@ -173,10 +164,6 @@ class CAS:
         return [dict(r) for r in rows]
 
     def verify_lineage(self, h: str, max_depth: int = 32) -> bool:
-        """Recursively verify an artifact and all its parent hashes.
-
-        Returns False on missing parent, verification failure, or depth exceeded.
-        """
         if max_depth <= 0:
             return False
         if not self.verify(h):
