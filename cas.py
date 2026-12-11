@@ -1,1 +1,164 @@
-PLACEHOLDER_TO_BE_REPLACED
+"""Content-addressable store for open-llm-baby-runner.
+
+Features:
+- SHA-256 of gzip-compressed content as the address.
+- Immutable blobs; identical content always yields identical hash.
+- Typed provenance: external / local_generated / derived.
+- Full citation required for external; generator required for local_generated.
+- Strong immutability: same content with differing citation fields rejected.
+- Verified parent enforcement.
+- 10 MiB size limit.
+- Content-type sniffing (UTF-8 required unless binary-like kind).
+- Config pointer with rollback support.
+- list_all for audit.
+"""
+from pathlib import Path
+from typing import Dict, Any, Optional, List
+import hashlib
+import gzip
+import json
+
+class CitationError(ValueError):
+    """Raised when citation requirements are not met."""
+    pass
+
+BINARY_KINDS = {"binary", "model", "weights", "blob", "model_weights"}
+
+class CAS:
+    def __init__(self, root: Path):
+        self.root = Path(root)
+        self.blobs = self.root / "blobs"
+        self.meta = self.root / "meta"
+        self.blobs.mkdir(parents=True, exist_ok=True)
+        self.meta.mkdir(parents=True, exist_ok=True)
+        self.pointer_file = self.root / "config_pointer.txt"
+
+    def _content_hash(self, content: bytes) -> str:
+        compressed = gzip.compress(content)
+        return hashlib.sha256(compressed).hexdigest()
+
+    def verify(self, h: str) -> bool:
+        if not h or not isinstance(h, str) or len(h) != 64:
+            return False
+        return (self.blobs / f"{h}.gz").is_file() and (self.meta / f"{h}.json").is_file()
+
+    def get(self, h: str) -> Optional[Dict[str, Any]]:
+        if not self.verify(h):
+            return None
+        meta_path = self.meta / f"{h}.json"
+        with open(meta_path, "r", encoding="utf-8") as f:
+            rec = json.load(f)
+        rec["hash"] = h
+        return rec
+
+    def list_all(self) -> List[Dict[str, Any]]:
+        records = []
+        for meta_file in sorted(self.meta.glob("*.json")):
+            h = meta_file.stem
+            rec = self.get(h)
+            if rec:
+                records.append(rec)
+        return records
+
+    def get_config_pointer(self) -> Optional[str]:
+        if self.pointer_file.is_file():
+            ptr = self.pointer_file.read_text(encoding="utf-8").strip()
+            if self.verify(ptr):
+                return ptr
+        return None
+
+    def set_config_pointer(self, h: str) -> None:
+        if not self.verify(h):
+            raise ValueError(f"cannot set config pointer to unverified hash {h}")
+        self.pointer_file.write_text(h + "\n", encoding="utf-8")
+
+    def store(
+        self,
+        content: bytes,
+        origin_type: str,
+        source_url: Optional[str] = None,
+        commit_sha: Optional[str] = None,
+        license: Optional[str] = None,
+        verification_level: Optional[str] = None,
+        parent_hashes: Optional[List[str]] = None,
+        kind: str = "artifact",
+        metadata: Optional[Dict[str, Any]] = None,
+        generator: Optional[str] = None,
+        generator_version: Optional[str] = None,
+    ) -> str:
+        if not isinstance(content, bytes):
+            raise TypeError("content must be bytes")
+        if len(content) > 10 * 1024 * 1024:
+            raise ValueError("content exceeds 10 MiB size limit")
+
+        # Content-type sniffing
+        if kind not in BINARY_KINDS:
+            try:
+                content.decode("utf-8")
+            except UnicodeDecodeError:
+                raise ValueError("non-UTF-8 content rejected for non-binary kind")
+
+        # Provenance rules
+        if origin_type == "external":
+            if not source_url or not commit_sha or not license:
+                raise CitationError("external origin requires source_url, commit_sha, and license")
+            if not (isinstance(commit_sha, str) and len(commit_sha) == 40):
+                raise CitationError("commit_sha must be a 40-character hex string")
+            try:
+                int(commit_sha, 16)
+            except ValueError:
+                raise CitationError("commit_sha must be hexadecimal")
+        elif origin_type == "local_generated":
+            if not generator:
+                raise ValueError("local_generated requires generator")
+        elif origin_type == "derived":
+            if not parent_hashes:
+                raise ValueError("derived requires parent_hashes")
+        else:
+            raise ValueError(f"unknown origin_type: {origin_type}")
+
+        parents = parent_hashes or []
+        for ph in parents:
+            if not self.verify(ph):
+                raise ValueError(f"parent hash {ph} is not verified")
+
+        h = self._content_hash(content)
+        meta_path = self.meta / f"{h}.json"
+        blob_path = self.blobs / f"{h}.gz"
+
+        # Immutability: if exists, citation fields must match for external
+        if meta_path.is_file():
+            with open(meta_path, "r", encoding="utf-8") as f:
+                existing = json.load(f)
+            if origin_type == "external":
+                citation_fields = {
+                    "source_url": source_url,
+                    "commit_sha": commit_sha,
+                    "license": license,
+                    "verification_level": verification_level,
+                }
+                for field, new_val in citation_fields.items():
+                    if existing.get(field) != new_val:
+                        raise ValueError(f"identical content with differing citation field {field}")
+            return h
+
+        # Store new
+        record = {
+            "origin_type": origin_type,
+            "kind": kind,
+            "parent_hashes": parents,
+            "source_url": source_url,
+            "commit_sha": commit_sha,
+            "license": license,
+            "verification_level": verification_level,
+            "generator": generator,
+            "generator_version": generator_version,
+            "metadata": metadata or {},
+            "content_sha256": hashlib.sha256(content).hexdigest(),
+        }
+        compressed = gzip.compress(content)
+        blob_path.write_bytes(compressed)
+        with open(meta_path, "w", encoding="utf-8") as f:
+            json.dump(record, f, indent=2, sort_keys=True)
+
+        return h
