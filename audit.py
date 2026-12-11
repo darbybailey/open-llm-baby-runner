@@ -15,7 +15,7 @@ def export_audit_snapshot(cas: CAS) -> str:
     h = cas.store(
         content,
         source_url="https://github.com/darbybailey/open-llm-baby-runner",
-        commit_sha="local",
+        commit_sha="local-audit",
         license="MIT",
         kind="audit_snapshot",
         metadata={"count": len(records)},
