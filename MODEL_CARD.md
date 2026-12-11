@@ -1,11 +1,11 @@
 # Baby Model Card
 
-Tiny causal model trained from scratch on local math text.
+Causal tiny transformer. Seed 42. MIT.
 
-Run:
-```bash
-python3 spawn/train_baby.py
+Result: spawned. Training loss decreased. Held-out eval worsened (overfit).
+
+To run:
+python3 spawn/train_and_spawn.py
 python3 spawn/infer.py
-```
 
-Artifacts appear in spawn/ after training. License: MIT.
+Or after base64 decode of weights.

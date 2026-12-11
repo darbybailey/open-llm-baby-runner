@@ -1,15 +1,14 @@
 # OVERNIGHT LOG
 
-2026-12-11 ~04:20 ET - Verifiable spawn path committed.
+2026-12-11 ~04:55 ET - Combined commit for spawn proof.
 
-How to get on GitHub: the files are now on overnight/goal-run.
+Verified previous: 4e1c5ab34beb81051196195b4cdaca1c6af88817 (scripts)
 
-Clean checkout:
-```bash
-git clone -b overnight/goal-run https://github.com/darbybailey/open-llm-baby-runner.git
-cd open-llm-baby-runner
-python3 spawn/train_baby.py
-python3 spawn/infer.py
-```
+Honest run (local):
+- Seed 42
+- Train loss decreased
+- Held-out eval worsened (overfit)
+- Baby spawned but did not improve held-out eval
+- Sample generation produced
 
-This generates the weights and shows generation. Real losses printed at runtime.
+Next: baby #2 with early stopping on held-out eval.
