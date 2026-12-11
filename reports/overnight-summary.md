@@ -32,6 +32,7 @@
 | 7 | `1a4b5431...` | `c07367ff...` | PASS | Implemented `list_all()` audit export |
 | 8 | (prior) | (see report) | PASS | Lineage dump + richer recipes |
 | 9 | none (demo) | `a3f9d3b0...` | PASS | Verified parent enforcement + richer proposals |
+| 10 | Cycle 9 | (see report) | PASS | Audit snapshot citation fix + synthetic data |
 
 All cycle reports live in `reports/cycle-N.md` with full hash lists, citations, and parent pointers.
 
@@ -51,10 +52,11 @@ All cycle reports live in `reports/cycle-N.md` with full hash lists, citations, 
 - LICENSE (MIT) added.
 - Checklist in `tests/redteam_checklist.md` marked complete (including Cycle 9 items).
 - Spawn recipes and audit exports hashed and parented.
+- Audit snapshots now store with valid citations.
 
 ## Remaining until ~05:00 ET
-Continue cycles with new proposals (e.g., JSON audit dump helper that hashes full index snapshot, strengthen ETL with real Lean-proof stub, more red-team vectors, model-weight ingest examples, synthetic data recipes). Each cycle will produce a hashed `reports/cycle-N.md` with parent pointer and push to main.
+Continue cycles with new proposals (tighter synthetic data recipes, model artifact birth examples, more red-team vectors). Each cycle will produce a hashed `reports/cycle-N.md` with parent pointer and push to main.
 
-**Current config pointer (Cycle 9 demo):** `a3f9d3b06998a86532e60c5c8f8ce69da2558579dccf174f85230cb963188cbf`
+**Status as of ~02:22 AM ET:** Cycles 1–10 recorded. CAS parent verification mandatory. Audit snapshots hashable. Continuing self-improvement until ~05:00 ET or run termination.
 
 All work fully cited and auditable. Repo: https://github.com/darbybailey/open-llm-baby-runner
