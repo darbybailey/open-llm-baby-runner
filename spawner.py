@@ -1,6 +1,7 @@
 """Spawn proposal and outcome recording.
 
 Links parent model hashes + data hashes. Outcomes are hashed and parented.
+Includes a simple hash-linked spawn recipe template.
 """
 from typing import List, Optional, Dict, Any
 import json
@@ -21,7 +22,6 @@ class Spawner:
         commit_sha: str = "local-proposal",
         license: str = "MIT",
     ) -> str:
-        """Store a spawn proposal. Returns hash."""
         payload = {
             "type": "spawn_proposal",
             "proposal": proposal_text,
@@ -41,6 +41,21 @@ class Spawner:
             metadata={"parent_models": parent_model_hashes, "data": data_hashes},
         )
 
+    def make_spawn_recipe(
+        self,
+        parent_model_hash: str,
+        data_hashes: List[str],
+        recipe_notes: str = "",
+    ) -> Dict[str, Any]:
+        """Return a simple hash-linked spawn recipe template (not yet stored)."""
+        return {
+            "type": "spawn_recipe",
+            "parent_model_hash": parent_model_hash,
+            "data_hashes": data_hashes,
+            "notes": recipe_notes,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+
     def record_outcome(
         self,
         proposal_hash: str,
@@ -51,7 +66,6 @@ class Spawner:
         commit_sha: str = "local-outcome",
         license: str = "MIT",
     ) -> str:
-        """Record outcome of a spawn or self-improvement. Returns hash."""
         payload = {
             "type": "outcome",
             "proposal_hash": proposal_hash,
