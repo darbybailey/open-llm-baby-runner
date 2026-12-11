@@ -63,6 +63,16 @@ class CAS:
         if not license or not isinstance(license, str):
             raise CitationError("license must be a non-empty string")
 
+    def _sniff_content_type(self, content: bytes, kind: str) -> None:
+        """Reject non-UTF-8 content unless kind allows binary/model."""
+        binary_kinds = {"binary", "model", "weights", "blob"}
+        if kind in binary_kinds:
+            return
+        try:
+            content.decode("utf-8")
+        except UnicodeDecodeError:
+            raise ValueError(f"non-UTF-8 content rejected for kind={kind}; use kind in {binary_kinds}")
+
     def store(
         self,
         content: bytes,
@@ -84,6 +94,8 @@ class CAS:
         MAX_SIZE = 10 * 1024 * 1024  # 10 MiB
         if len(content) > MAX_SIZE:
             raise ValueError(f"content exceeds size limit of {MAX_SIZE} bytes")
+
+        self._sniff_content_type(content, kind)
 
         h = hashlib.sha256(content).hexdigest()
         path = self.blob_dir / h
