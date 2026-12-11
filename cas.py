@@ -159,3 +159,20 @@ class CAS:
             "SELECT * FROM refs WHERE kind = ? ORDER BY created_at", (kind,)
         ).fetchall()
         return [dict(r) for r in rows]
+
+    def verify_lineage(self, h: str, max_depth: int = 32) -> bool:
+        """Recursively verify an artifact and all its parent hashes.
+
+        Returns False on missing parent, verification failure, or depth exceeded.
+        """
+        if max_depth <= 0:
+            return False
+        if not self.verify(h):
+            return False
+        rec = self.get(h)
+        if not rec:
+            return False
+        for parent in rec.get("parent_hashes") or []:
+            if not self.verify_lineage(parent, max_depth - 1):
+                return False
+        return True
