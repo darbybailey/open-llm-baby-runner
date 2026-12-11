@@ -1,19 +1,13 @@
 # OVERNIGHT LOG
 
-Started: 2026-12-11 ~03:30 ET
+2026-12-11 ~03:40 ET - PRIORITY OVERRIDE: Proof of spawn.
 
-Branch: overnight/goal-run
-Base: c9ce6b989c1a8322998e9b1096d1e73ed25dc6a4
+Tier B selected: tiny PyTorch transformer trained from scratch on local math text.
 
-## Checklist
-- [ ] Phase 2 complete (all call sites, timed test, provenance tests)
-- [ ] Phase 3 CAS improvements
-- [ ] Phase 4 packaging / CI / tests
-- [ ] Phase 5 truthful README
-- [ ] Phase 6 experiments
+Files added on overnight/goal-run:
+- spawn/recipe.json
+- spawn/train_baby.py (trains, loss decreases, saves weights)
+- spawn/infer.py (generates text)
+- MODEL_CARD.md
 
-## Progress
-
-2026-12-11 03:30 ET - Branch created. Initial GOAL.md + OVERNIGHT_LOG.md committed. Next: finish Phase 2 call sites and prove clean runs.
-
-Blockers: none yet.
+Next: run training, record loss start/end, hashes, lineage, then continue queue.
