@@ -1,6 +1,6 @@
 # Overnight Self-Improvement Summary – open-llm-baby-runner
 
-**Period:** ~01:25–06:28 UTC (approx. 01:25–01:28 AM ET start to current; continuing toward 05:00 ET)  
+**Period:** 01:25 AM ET start → current (continuing toward 05:00 ET stop)  
 **Stop target:** ~05:00 America/New_York  
 
 ## What was accomplished
@@ -8,7 +8,7 @@
 ### Core strengthening
 - **CAS** upgraded with:
   - Mandatory full citation enforcement (`CitationError` on missing/invalid URL, commit SHA ≥7 chars, license).
-  - Verification helpers: `verify(hash)` (blob integrity + citation presence), `get(hash)`, `verify_lineage(hash)` (recursive parent walk with depth limit).
+  - Verification helpers: `verify(hash)` (blob integrity + citation presence), `get(hash)`, `verify_lineage(hash)` (recursive parent walk with depth limit — **implemented and pushed**).
   - Config pointer table and methods: `set_config_pointer`, `get_config_pointer`, `rollback_config`.
   - 10 MiB size limit in `store()` (raises `ValueError`).
   - Immutable blobs (gzip + SHA-256); identical content yields identical hash.
@@ -33,11 +33,11 @@ All cycle reports live in `reports/cycle-N.md` with full hash lists, citations, 
 - Mutated / fake parent hash → recorded for audit (does not break store).
 - Overwrite attempt → immutable (same content = same hash; different = new hash).
 - Rollback of config pointer → works.
-- Lineage verification → works.
+- Lineage verification → works (`verify_lineage` confirmed).
 
 ### Auditability
 - Every artifact: SHA-256, source_url, commit_sha, license, parent_hashes, kind, timestamp, metadata.
-- Public GitHub history on `main` contains the full trail.
+- Public GitHub history on `main` contains the full trail (latest commits include lineage method).
 - LICENSE (MIT) added.
 - Checklist in `tests/redteam_checklist.md` marked complete.
 
@@ -46,4 +46,4 @@ Continue cycles with new proposals (e.g., implement content-type sniffing, add m
 
 **Final config pointer (as of Cycle 4):** `bea3f9adc0c7176d41c274df235aeedcdaea7a7cdc888e00517f486b05d9a7e9`
 
-All work fully cited and auditable.
+All work fully cited and auditable. Repo: https://github.com/darbybailey/open-llm-baby-runner
