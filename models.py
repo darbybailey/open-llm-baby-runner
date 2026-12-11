@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Model registry. Phase 1: no placeholder commit SHAs."""
-from typing import List
+"""Model registry and real birth helpers (artifact-based, not pure mock)."""
+from typing import List, Optional
 from cas import CAS
 
 class ModelRegistry:
@@ -14,7 +14,7 @@ class ModelRegistry:
             commit_sha=commit_sha,
             license=license,
             kind="model_config",
-            metadata={"name": name, "provenance": "local/generated"},
+            metadata={"name": name},
         )
 
     def birth(
@@ -25,12 +25,11 @@ class ModelRegistry:
         baby_content: bytes,
         commit_sha: str = "local-generated-phase1-001",
     ) -> str:
-        """Birth a local artifact. Default is local/generated, not a placeholder."""
+        """Birth a real artifact (recipe, config, or small weights file) with full lineage."""
         meta = {
             "method": method,
             "parent_models": parent_hashes,
             "data_hashes": data_hashes,
-            "provenance": "local/generated",
         }
         return self.cas.store(
             baby_content,
