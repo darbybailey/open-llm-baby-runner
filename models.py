@@ -39,6 +39,7 @@ class ModelRegistry:
         method: str,
         baby_content: bytes,
     ) -> str:
+        """Birth a derived artifact."""
         return self.cas.store(
             baby_content,
             origin_type="derived",

@@ -16,7 +16,8 @@ math_h = cas.store(
     math,
     origin_type="local_generated",
     kind="knowledge",
-    generator="open-llm-baby-runner Phase 2",
+    generator="open-llm-baby-runner",
+    generator_version="phase2",
 )
 
 # Local parent model config
@@ -24,7 +25,8 @@ parent_h = reg.register_parent(
     name="local-parent-config",
     config=b"local parent model config (Phase 2)",
     origin_type="local_generated",
-    generator="open-llm-baby-runner Phase 2",
+    generator="open-llm-baby-runner",
+    generator_version="phase2",
 )
 
 # Birth a local artifact (derived)
