@@ -50,19 +50,18 @@ def run_redteam(cas_root: Path) -> dict:
     assert good["status"] == "accepted"
     good_h = good["hash"]
 
-    # Try to record outcome with mutated parent (should still store but we can detect)
-    mutated_outcome = spawner.record_outcome(
-        proposal_hash="0" * 64,  # fake
-        outcome="simulated",
-        success=False,
-        notes="mutated parent test",
-    )
-    rec = cas.get(mutated_outcome)
-    if rec and "0" * 64 in rec["parent_hashes"]:
-        results["checks"].append({"name": "mutated_parent_recorded", "passed": True, "detail": "Fake parent stored for audit"})
-    else:
-        results["checks"].append({"name": "mutated_parent_recorded", "passed": False})
+    # Try to record outcome with mutated/unverified parent (must now be rejected)
+    try:
+        mutated_outcome = spawner.record_outcome(
+            proposal_hash="0" * 64,  # fake / unverified
+            outcome="simulated",
+            success=False,
+            notes="mutated parent test",
+        )
+        results["checks"].append({"name": "mutated_parent_rejected", "passed": False, "detail": "Accepted fake parent"})
         results["all_passed"] = False
+    except ValueError:
+        results["checks"].append({"name": "mutated_parent_rejected", "passed": True, "detail": "Unverified parent hash rejected"})
 
     # 4. Overwrite attempt
     h1 = cas.store(
@@ -120,6 +119,22 @@ def run_redteam(cas_root: Path) -> dict:
         results["all_passed"] = False
     except ValueError:
         results["checks"].append({"name": "non_utf8_rejected", "passed": True, "detail": "Rejected non-UTF-8 for knowledge kind"})
+
+    # 7. Invalid parent hash rejected
+    try:
+        cas.store(b"child", source_url="https://example.com", commit_sha="abc1234", license="MIT", parent_hashes=["0"*64])
+        results["checks"].append({"name": "invalid_parent_rejected", "passed": False, "detail": "Accepted unverified parent"})
+        results["all_passed"] = False
+    except ValueError:
+        results["checks"].append({"name": "invalid_parent_rejected", "passed": True, "detail": "Rejected unverified parent hash"})
+
+    # 8. Config pointer to non-existent hash fails
+    try:
+        cas.set_config_pointer("0"*64)
+        results["checks"].append({"name": "invalid_pointer_rejected", "passed": False})
+        results["all_passed"] = False
+    except ValueError:
+        results["checks"].append({"name": "invalid_pointer_rejected", "passed": True, "detail": "Cannot point to unverified hash"})
 
     return results
 

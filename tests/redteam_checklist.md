@@ -8,5 +8,7 @@
 - [x] Mock spawn records parent model hash + data hashes
 - [x] Bad math (non-compiling or missing citation) is rejected
 - [x] Self-improvement proposal to the runner code is itself hashed and parented
+- [x] Unverified parent hashes are rejected (Cycle 9)
+- [x] Config pointer cannot be set to unverified hash (Cycle 9)
 
-Last verified: Cycle 1 (2026-12-11).
+Last verified: Cycle 9 (2026-12-11).
