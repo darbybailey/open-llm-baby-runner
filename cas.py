@@ -81,6 +81,9 @@ class CAS:
         self._require_citation(source_url, commit_sha, license)
         if not isinstance(content, bytes):
             raise TypeError("content must be bytes")
+        MAX_SIZE = 10 * 1024 * 1024  # 10 MiB
+        if len(content) > MAX_SIZE:
+            raise ValueError(f"content exceeds size limit of {MAX_SIZE} bytes")
 
         h = hashlib.sha256(content).hexdigest()
         path = self.blob_dir / h

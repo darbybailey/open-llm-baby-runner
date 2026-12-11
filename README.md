@@ -19,6 +19,6 @@ Formal math (and later physics) is the high-quality, kernel-checked nutrient tha
 - `redteam.py` / `cycle.py` – red-team harness and cycle runner.
 
 ## Current status
-Cycle 1 complete. See `reports/cycle-1.md` and `docs/overnight-plan.md`.
+Cycle 2 complete. Size limit (10 MiB) implemented in CAS.store(). See `reports/cycle-1.md`, `reports/cycle-2.md`, and `docs/overnight-plan.md`.
 
 All rejections, proposals, and outcomes are stored with full citations and parent pointers.
