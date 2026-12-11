@@ -113,6 +113,14 @@ def run_redteam(cas_root: Path) -> dict:
         results["checks"].append({"name": "verify_helpers", "passed": False})
         results["all_passed"] = False
 
+    # 6. Non-UTF-8 rejection (new check from Cycle 5)
+    try:
+        cas.store(b"\xff\xfe bad binary", source_url="https://example.com", commit_sha="abc1234", license="MIT", kind="knowledge")
+        results["checks"].append({"name": "non_utf8_rejected", "passed": False, "detail": "Accepted binary as knowledge"})
+        results["all_passed"] = False
+    except ValueError:
+        results["checks"].append({"name": "non_utf8_rejected", "passed": True, "detail": "Rejected non-UTF-8 for knowledge kind"})
+
     return results
 
 
