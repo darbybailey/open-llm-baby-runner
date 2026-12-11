@@ -12,7 +12,13 @@ Formal math (and later physics) is the high-quality, kernel-checked nutrient tha
 - Off-chain first. Later the index can be anchored on XRPL.
 - Fully open and red-teamable.
 
-## Current status
-Skeleton ready for overnight recursive self-improvement cycles.
+## Current modules
+- `cas.py` – content-addressable store with verification, config pointer, and rollback.
+- `etl.py` – citation-forcing ingest; rejections are themselves hashed.
+- `spawner.py` – spawn proposals and outcome recording linked to parent hashes.
+- `redteam.py` / `cycle.py` – red-team harness and cycle runner.
 
-See `docs/overnight-plan.md` for the 5-hour test and improvement loop.
+## Current status
+Cycle 1 complete. See `reports/cycle-1.md` and `docs/overnight-plan.md`.
+
+All rejections, proposals, and outcomes are stored with full citations and parent pointers.
