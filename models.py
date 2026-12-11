@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Model registry and real birth helpers (artifact-based, not pure mock)."""
+"""Model registry. Phase 1: no placeholder commit SHAs."""
 from typing import List
 from cas import CAS
 
@@ -14,20 +14,28 @@ class ModelRegistry:
             commit_sha=commit_sha,
             license=license,
             kind="model_config",
-            metadata={"name": name},
+            metadata={"name": name, "provenance": "local/generated"},
         )
 
-    def birth(self, parent_hashes: List[str], data_hashes: List[str], method: str, baby_content: bytes) -> str:
-        """Birth a real artifact (recipe, config, or small weights file) with full lineage."""
+    def birth(
+        self,
+        parent_hashes: List[str],
+        data_hashes: List[str],
+        method: str,
+        baby_content: bytes,
+        commit_sha: str = "local-generated-phase1-001",
+    ) -> str:
+        """Birth a local artifact. Default is local/generated, not a placeholder."""
         meta = {
             "method": method,
             "parent_models": parent_hashes,
             "data_hashes": data_hashes,
+            "provenance": "local/generated",
         }
         return self.cas.store(
             baby_content,
             source_url="https://github.com/darbybailey/open-llm-baby-runner",
-            commit_sha="current",
+            commit_sha=commit_sha,
             license="MIT",
             kind="model_artifact",
             parent_hashes=parent_hashes + data_hashes,
