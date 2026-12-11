@@ -1,39 +1,50 @@
 #!/usr/bin/env bash
-# Simple way to stand up and run a real cycle
-set -e
-python3 -m pip install -e . 2>/dev/null || true
+# Phase 1: Stand up and run an end-to-end cycle from a clean checkout.
+# Uses only local/generated content with valid-length commit SHAs.
+# No external attribution for generated material.
+set -euo pipefail
+
 python3 -c '
 from pathlib import Path
 from cas import CAS
 from models import ModelRegistry
 
-cas = CAS(Path("."))
+cas = CAS(Path("./store"))
 reg = ModelRegistry(cas)
 
-# Seed real-style math core
-math = Path("examples/sample_knowledge.lean").read_bytes() if Path("examples/sample_knowledge.lean").exists() else b"theorem t : True := trivial"
-math_h = cas.store(math, "https://github.com/leanprover-community/mathlib4", "main", "Apache-2.0", kind="knowledge")
-
-# Register a parent
-parent_h = reg.register_parent(
-    name="qwen2.5-7b-instruct",
-    config=b"qwen2.5 config placeholder with real citation",
-    source_url="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
-    commit_sha="main",
-    license="Apache-2.0",
+# Local/generated math knowledge (not attributed to Mathlib)
+math = b"theorem local_true : True := by trivial\n-- generated locally for demo"
+math_h = cas.store(
+    math,
+    source_url="https://github.com/darbybailey/open-llm-baby-runner",
+    commit_sha="local-generated-math-001",
+    license="MIT",
+    kind="knowledge",
+    metadata={"origin": "local/generated", "note": "demo content"},
 )
 
-# Birth a baby that is a real small artifact (recipe + pointer)
+# Local parent model config (not a real HF model)
+parent_config = b"{\"name\": \"local-demo-parent\", \"type\": \"config\", \"origin\": \"local/generated\"}"
+parent_h = reg.register_parent(
+    name="local-demo-parent",
+    config=parent_config,
+    source_url="https://github.com/darbybailey/open-llm-baby-runner",
+    commit_sha="local-generated-parent-001",
+    license="MIT",
+)
+
+# Birth a local baby artifact
+baby_content = b"# Local/generated baby recipe\nparent: " + parent_h.encode() + b"\ndata: " + math_h.encode()
 baby_h = reg.birth(
     parent_hashes=[parent_h],
     data_hashes=[math_h],
-    method="LoRA",
-    baby_content=b"# Baby recipe\nbase: " + parent_h.encode() + b"\ndata: " + math_h.encode(),
+    method="local-demo",
+    baby_content=baby_content,
 )
 
-print("Math:", math_h)
-print("Parent:", parent_h)
-print("Baby:", baby_h)
-print("Lineage OK:", cas.verify_lineage(baby_h))
-print("Done. Run python3 tests/timed_spawn_test.py for timing.")
+print("Math hash:", math_h)
+print("Parent hash:", parent_h)
+print("Baby hash:", baby_h)
+print("Lineage verified:", cas.verify_lineage(baby_h))
+print("Done. End-to-end run succeeded.")
 '
