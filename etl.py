@@ -46,7 +46,7 @@ class ETL:
                 "kind": kind,
                 "message": "Ingested with full citation",
             }
-        except CitationError as e:
+        except (CitationError, ValueError) as e:
             # Record the rejection itself as a hashed artifact
             rejection_payload = {
                 "reason": str(e),
