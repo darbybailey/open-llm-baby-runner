@@ -26,3 +26,20 @@ def dump_lineage(cas: CAS, start_hash: str, max_depth: int = 16) -> Dict[str, An
 def export_audit(cas: CAS) -> str:
     """Full index as JSON string (for hashing into the CAS itself)."""
     return json.dumps(cas.list_all(), indent=2, default=str)
+
+def summarize_lineage(cas: CAS, start_hash: str) -> str:
+    """Produce a compact, hashed lineage summary string for quick audit."""
+    tree = dump_lineage(cas, start_hash, max_depth=4)
+    summary = {
+        "root": start_hash[:16],
+        "kinds": [],
+        "depth_estimate": 0,
+    }
+    def collect(node, d=0):
+        summary["depth_estimate"] = max(summary["depth_estimate"], d)
+        if "kind" in node:
+            summary["kinds"].append(node["kind"])
+        for p in node.get("parents", []):
+            collect(p, d+1)
+    collect(tree)
+    return json.dumps(summary, sort_keys=True)
