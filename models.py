@@ -17,6 +17,7 @@ class ModelRegistry:
         license: Optional[str] = None,
         verification_level: Optional[str] = None,
         generator: Optional[str] = None,
+        generator_version: Optional[str] = None,
     ) -> str:
         return self.cas.store(
             config,
@@ -27,6 +28,7 @@ class ModelRegistry:
             verification_level=verification_level,
             kind="model_config",
             generator=generator,
+            generator_version=generator_version,
             metadata={"name": name},
         )
 
@@ -37,7 +39,6 @@ class ModelRegistry:
         method: str,
         baby_content: bytes,
     ) -> str:
-        """Birth a derived artifact."""
         return self.cas.store(
             baby_content,
             origin_type="derived",
