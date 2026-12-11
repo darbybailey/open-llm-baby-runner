@@ -1,13 +1,11 @@
-"""Spawn proposal and outcome recording.
+"""Spawn proposal and outcome recording with full parent model and data hashes.
 
-Links parent model hashes + data hashes. Outcomes are hashed and parented.
-Includes a simple hash-linked spawn recipe template.
+Proposals and outcomes are stored in the CAS with citations.
 """
-from typing import List, Optional, Dict, Any
 import json
 from datetime import datetime, timezone
+from typing import List, Optional
 from cas import CAS
-
 
 class Spawner:
     def __init__(self, cas: CAS):
@@ -31,32 +29,20 @@ class Spawner:
             "data_hashes": data_hashes,
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }
+        # Verify parent model hashes if provided (strengthens lineage)
+        for ph in parent_model_hashes:
+            if not self.cas.verify(ph):
+                raise ValueError(f"parent model hash {ph} is not verified")
         content = json.dumps(payload, sort_keys=True).encode()
-        parents = list(set(parent_model_hashes + data_hashes))
         return self.cas.store(
             content=content,
             source_url=source_url,
             commit_sha=commit_sha,
             license=license,
-            parent_hashes=parents,
+            parent_hashes=data_hashes,
             kind="spawn_proposal",
-            metadata={"parent_models": parent_model_hashes, "data": data_hashes},
+            metadata={"proposal_preview": proposal_text[:200]},
         )
-
-    def make_spawn_recipe(
-        self,
-        parent_model_hash: str,
-        data_hashes: List[str],
-        recipe_notes: str = "",
-    ) -> Dict[str, Any]:
-        """Return a simple hash-linked spawn recipe template (not yet stored)."""
-        return {
-            "type": "spawn_recipe",
-            "parent_model_hash": parent_model_hash,
-            "data_hashes": data_hashes,
-            "notes": recipe_notes,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-        }
 
     def record_outcome(
         self,
@@ -68,8 +54,10 @@ class Spawner:
         commit_sha: str = "local-outcome",
         license: str = "MIT",
     ) -> str:
+        if not self.cas.verify(proposal_hash):
+            raise ValueError("proposal_hash must be a verified existing hash")
         payload = {
-            "type": "outcome",
+            "type": "spawn_outcome",
             "proposal_hash": proposal_hash,
             "outcome": outcome,
             "success": success,
@@ -83,6 +71,33 @@ class Spawner:
             commit_sha=commit_sha,
             license=license,
             parent_hashes=[proposal_hash],
-            kind="outcome",
+            kind="spawn_outcome",
             metadata={"success": success},
+        )
+
+    def make_spawn_recipe(
+        self,
+        parent_model_hashes: List[str],
+        data_hashes: List[str],
+        method: str = "LoRA",
+        notes: str = "",
+    ) -> str:
+        """Create and store a hash-linked spawn recipe template."""
+        payload = {
+            "type": "spawn_recipe",
+            "method": method,
+            "parent_model_hashes": parent_model_hashes,
+            "data_hashes": data_hashes,
+            "notes": notes,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+        content = json.dumps(payload, sort_keys=True).encode()
+        return self.cas.store(
+            content=content,
+            source_url="https://github.com/darbybailey/open-llm-baby-runner",
+            commit_sha="local-recipe",
+            license="MIT",
+            parent_hashes=parent_model_hashes + data_hashes,
+            kind="spawn_recipe",
+            metadata={"method": method},
         )
