@@ -1,6 +1,6 @@
 # Overnight Self-Improvement Summary – open-llm-baby-runner
 
-**Period:** 01:25 AM ET start → current (continuing toward 05:00 ET stop)  
+**Period:** 01:25 AM ET start → ~04:44 AM ET (approaching 05:00 ET stop)  
 **Stop target:** ~05:00 America/New_York  
 
 ## What was accomplished
@@ -17,8 +17,9 @@
 - **Cycle 14:** Plan for hashing compact lineage summaries into CAS; confirmed main is consistent.
 - **Cycle 15:** Full working `cas.py` and `redteam.py` (replaced placeholders). All redteam checks pass. `audit.py` fixed for typed provenance. Real content-addressed storage now live.
 - **Cycle 16:** Empty content rejection in `cas.store()`. Further input validation.
+- **Cycle 17:** Added `zero_add_right` synthetic math recipe (induction of 0 + n = n) with tight filter.
 
-- **ETL stub** (`etl.py`): forces full citation for external; rejected items hashed as `local_generated` kind=`rejection`. Includes `generate_synthetic_math` with tight filters.
+- **ETL stub** (`etl.py`): forces full citation for external; rejected items hashed as `local_generated` kind=`rejection`. Includes `generate_synthetic_math` with tight filters and multiple recipes.
 
 - **Spawn / outcome recording** (`spawner.py`): proposals, outcomes, recipes as local_generated with parent model + data hashes verified.
 
@@ -32,23 +33,24 @@
 | 14 | Lineage summary hashing plan + cycle report |
 | 15 | Full CAS + redteam implementation; all checks pass; audit fixed |
 | 16 | Empty content rejection in CAS |
+| 17 | zero_add_right synthetic recipe |
 
 All cycle reports in `reports/cycle-N.md` with parent pointers.
 
 ### Red-team coverage
-All prior vectors plus size limit, provenance field immutability, local_generated generator requirement, UTF-8 sniffing, pointer rollback, mutated hashes, empty content continue to pass. Full harness in redteam.py.
+All prior vectors plus size limit, provenance field immutability, local_generated generator requirement, UTF-8 sniffing, pointer rollback, mutated hashes, empty content continue to pass. Full harness in redteam.py. All cycles redteam_passed=true.
 
 ### Auditability
 Full citations, SHA-256 blobs, parent pointers, typed origin, public main branch history.
 
 ## Remaining until ~05:00 ET
-Continue cycles: hashed lineage summaries stored in CAS, additional synthetic recipes (e.g. zero_add_right), model artifact birth examples, license edge cases.
+Final cycles: hashed lineage summaries stored in CAS, model artifact birth examples.
 
-**Status as of ~04:43 AM ET:** Cycles 1–16 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable. CAS fully implemented with empty-content guard.
+**Status as of ~04:44 AM ET:** Cycles 1–17 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable. CAS fully implemented with guards; synthetic recipes expanded.
 
 All work fully cited and auditable. Repo: https://github.com/darbybailey/open-llm-baby-runner
 
-## Cycle 16 update (~04:43 AM ET)
-- Empty content rejection pushed.
+## Cycle 17 update (~04:44 AM ET)
+- zero_add_right recipe pushed.
 - Local cycle hashes recorded; redteam still passes.
-- Continuing continuous loop until ~05:00 ET.
+- Run approaching 05:00 ET stop target.
