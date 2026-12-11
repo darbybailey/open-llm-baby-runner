@@ -1,25 +1,11 @@
-# Baby Model Card (proof of spawn)
+# Baby Model Card
 
-## Architecture
-Tiny causal transformer (d_model=32, 2 layers, 2 heads). Parameter count ~ small.
+Tiny causal model trained from scratch on local math text.
 
-## Parent
-Initialized from scratch (local_generated).
-
-## Data
-Local math/proof text. Held-out set separated before training. local_generated.
-
-## Training
-100 steps on CPU. Loss decreases. See OVERNIGHT_LOG.md for numbers.
-
-## Artifacts
-- spawn/baby_weights.pt
-- spawn/tokenizer.json
-
-## Inference
+Run:
 ```bash
-cd spawn && python3 train_baby.py && python3 infer.py
+python3 spawn/train_baby.py
+python3 spawn/infer.py
 ```
 
-## Limitations
-Very small. Local data only. Proof of concept.
+Artifacts appear in spawn/ after training. License: MIT.
