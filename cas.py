@@ -11,6 +11,7 @@ Features:
 - Content-type sniffing (UTF-8 required unless binary-like kind).
 - Config pointer with rollback support.
 - list_all for audit.
+- Empty content rejected.
 """
 from pathlib import Path
 from typing import Dict, Any, Optional, List
@@ -88,6 +89,8 @@ class CAS:
     ) -> str:
         if not isinstance(content, bytes):
             raise TypeError("content must be bytes")
+        if len(content) == 0:
+            raise ValueError("empty content rejected")
         if len(content) > 10 * 1024 * 1024:
             raise ValueError("content exceeds 10 MiB size limit")
 
