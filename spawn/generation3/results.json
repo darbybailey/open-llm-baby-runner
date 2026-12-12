@@ -1,0 +1,675 @@
+{
+  "base_train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+  "benchmark": "median of 5x200 greedy batch-1 forwards after 30 warmup, same machine",
+  "data_provenance": "local/generated; no external source; not Mathlib",
+  "gen2_baseline": {
+    "baby_sha256": "ba0fbee2a36548caca11ce1814b0a8c1f2c78c6bd50f6f5f5af2c415ace83e6c",
+    "held_out_loss_after": 0.6153796042750959,
+    "name": "gen2-h-small-context16-hidden64 (baseline)",
+    "parameter_count": 19850,
+    "task_accuracy": 0.06666666666666667,
+    "tokens_per_sec": 40038.65331593105,
+    "weights_bytes": 79871
+  },
+  "gen2_task_details": [
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "1 := rfl",
+      "prompt": "theorem add_0_0 : 0 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "lemma mul_0_0 : 0 * 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "4 + 9 := by",
+      "prompt": "example : 0 + 0 = "
+    },
+    {
+      "answer": 1,
+      "correct": true,
+      "generated": "1 := rfl",
+      "prompt": "theorem add_1_0 : 1 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "1  := rfl",
+      "prompt": "lemma mul_1_0 : 1 * 0 = "
+    },
+    {
+      "answer": 1,
+      "correct": false,
+      "generated": "4 + 3 := by",
+      "prompt": "example : 1 + 0 = "
+    },
+    {
+      "answer": 2,
+      "correct": false,
+      "generated": "1 := rfl",
+      "prompt": "theorem add_2_0 : 2 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "lemma mul_2_0 : 2 * 0 = "
+    },
+    {
+      "answer": 2,
+      "correct": false,
+      "generated": "4 + 9 := by",
+      "prompt": "example : 2 + 0 = "
+    },
+    {
+      "answer": 3,
+      "correct": false,
+      "generated": "1 := rfl",
+      "prompt": "theorem add_3_0 : 3 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "lemma mul_3_0 : 3 * 0 = "
+    },
+    {
+      "answer": 3,
+      "correct": false,
+      "generated": "4 + 1 := by",
+      "prompt": "example : 3 + 0 = "
+    },
+    {
+      "answer": 4,
+      "correct": false,
+      "generated": "1 := rfl",
+      "prompt": "theorem add_4_0 : 4 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "lemma mul_4_0 : 4 * 0 = "
+    },
+    {
+      "answer": 4,
+      "correct": true,
+      "generated": "4 + 9 := by",
+      "prompt": "example : 4 + 0 = "
+    },
+    {
+      "answer": 5,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "theorem add_5_0 : 5 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "lemma mul_5_0 : 5 * 0 = "
+    },
+    {
+      "answer": 5,
+      "correct": false,
+      "generated": "4 + 9 := by",
+      "prompt": "example : 5 + 0 = "
+    },
+    {
+      "answer": 6,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "theorem add_6_0 : 6 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "lemma mul_6_0 : 6 * 0 = "
+    },
+    {
+      "answer": 6,
+      "correct": false,
+      "generated": "4 + 9 := by",
+      "prompt": "example : 6 + 0 = "
+    },
+    {
+      "answer": 7,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "theorem add_7_0 : 7 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "lemma mul_7_0 : 7 * 0 = "
+    },
+    {
+      "answer": 7,
+      "correct": false,
+      "generated": "4 + 9 := by",
+      "prompt": "example : 7 + 0 = "
+    },
+    {
+      "answer": 8,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "theorem add_8_0 : 8 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "lemma mul_8_0 : 8 * 0 = "
+    },
+    {
+      "answer": 8,
+      "correct": false,
+      "generated": "4 + 9 := by",
+      "prompt": "example : 8 + 0 = "
+    },
+    {
+      "answer": 9,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "theorem add_9_0 : 9 + 0 = "
+    },
+    {
+      "answer": 0,
+      "correct": false,
+      "generated": "10 := rfl",
+      "prompt": "lemma mul_9_0 : 9 * 0 = "
+    },
+    {
+      "answer": 9,
+      "correct": false,
+      "generated": "4 + 9 := by",
+      "prompt": "example : 9 + 0 = "
+    }
+  ],
+  "generation": 3,
+  "held_out_data_sha256": "f2030c5b8938a3ca718de465b5f6433ae5bd5343ccfcf9b067badca107587cda",
+  "license": "MIT",
+  "litter": [
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 12,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "d877e28db6b97dfd5b32f33adf5da97cd5620424e1af7b13106d0bf5742840aa",
+      "best_step": 125,
+      "curriculum": "base",
+      "eligible": true,
+      "final_step": 325,
+      "fitness": 0.43894202220800543,
+      "held_out_loss_after": 0.6055182887401448,
+      "held_out_loss_before": 3.7613871559810463,
+      "learning_rate": 0.004,
+      "name": "gen3-a-c16e12h48",
+      "parameter_count": 11826,
+      "parent_sha256": "fb511c87ad52b225f633281b6208a8cbed16243a6b7cafbaa08a5000b399e557",
+      "seed": 60,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 49180.178716483606,
+      "train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+      "train_loss_after": 0.42786573329364525,
+      "validation_loss_after": 0.6335588696938749,
+      "weights_bytes": 47775
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 16,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "347012dc5270dab026e646cb7f1aeab390ff68d81e3f1d518057f8112a168f4c",
+      "best_step": 100,
+      "curriculum": "base",
+      "eligible": true,
+      "final_step": 300,
+      "fitness": 0.3732776266287451,
+      "held_out_loss_after": 0.6180797400794865,
+      "held_out_loss_before": 3.7122548463870566,
+      "learning_rate": 0.004,
+      "name": "gen3-b-c16e16h48",
+      "parameter_count": 15066,
+      "parent_sha256": "e9de70b3ac8c5795298f136e39cbf8c27c1dad798aeb2bb3cacf7bd1c41675ba",
+      "seed": 61,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 45318.805333609635,
+      "train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+      "train_loss_after": 0.44836052897988593,
+      "validation_loss_after": 0.64107016815023,
+      "weights_bytes": 60735
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 12,
+        "embedding_dim": 12,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "9ba7c31ebb9db481ad3deb1cdabcb65d0e65f6195f045796e4dab0869f7b5dea",
+      "best_step": 225,
+      "curriculum": "drill",
+      "eligible": false,
+      "final_step": 425,
+      "fitness": 0.4775641442521026,
+      "held_out_loss_after": 0.6361116899124188,
+      "held_out_loss_before": 3.7240019770461705,
+      "learning_rate": 0.004,
+      "name": "gen3-c-c12e12h48-drill",
+      "parameter_count": 9522,
+      "parent_sha256": "9c412d1573e10a69665a0d808fa808582c5ffb60193309ca9855e91b83a611ff",
+      "seed": 62,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 54411.83392099016,
+      "train_data_sha256": "cfa0736ebfe7fa03860a892ec1a3cb155268a4f9221afb65c747c3497a4ea051",
+      "train_loss_after": 0.47352024602589954,
+      "validation_loss_after": 0.6262617736647544,
+      "weights_bytes": 38558
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 12,
+        "embedding_dim": 16,
+        "hidden_dim": 40,
+        "vocab_size": 42
+      },
+      "baby_sha256": "7f362a5822d98a451748cc6a2cb61a735078a346246f0c342343be2597003f3b",
+      "best_step": 150,
+      "curriculum": "base",
+      "eligible": true,
+      "final_step": 350,
+      "fitness": 0.534978284673452,
+      "held_out_loss_after": 0.5488815959265204,
+      "held_out_loss_before": 3.730749016147053,
+      "learning_rate": 0.005,
+      "name": "gen3-d-c12e16h40",
+      "parameter_count": 10114,
+      "parent_sha256": "ee345625746cb2febabd0f290f25afb89f7c778296668eee86b2b02c351c3c77",
+      "seed": 63,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 53589.763926518055,
+      "train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+      "train_loss_after": 0.410560841269621,
+      "validation_loss_after": 0.6149901508335271,
+      "weights_bytes": 40927
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 8,
+        "hidden_dim": 64,
+        "vocab_size": 42
+      },
+      "baby_sha256": "47818fa5b6b0d86aaad6fc39c2bb9b894a0e136c7c2a639a09d2ff8fbd7b2c22",
+      "best_step": 125,
+      "curriculum": "drill",
+      "eligible": false,
+      "final_step": 325,
+      "fitness": 0.4266156480887031,
+      "held_out_loss_after": 0.6417039238854884,
+      "held_out_loss_before": 3.7408027478334764,
+      "learning_rate": 0.004,
+      "name": "gen3-e-c16e8h64-drill",
+      "parameter_count": 11322,
+      "parent_sha256": "a472640c2b0b895d5146622891a5699e1aabc67c13c680f1a52bd3a1952e5185",
+      "seed": 64,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 50735.139487910965,
+      "train_data_sha256": "b1b71a7f52ab3b6f167d0b837833a1e99e19b113362df7295a6c4238186cf3ae",
+      "train_loss_after": 0.5205436801965685,
+      "validation_loss_after": 0.682615504140824,
+      "weights_bytes": 45757
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 12,
+        "hidden_dim": 32,
+        "vocab_size": 42
+      },
+      "baby_sha256": "04e54303b7605306939a87d48d380480d177fffed7fbec197bd1beadb867f076",
+      "best_step": 175,
+      "curriculum": "base",
+      "eligible": true,
+      "final_step": 375,
+      "fitness": 0.5518405352045052,
+      "held_out_loss_after": 0.602683709303026,
+      "held_out_loss_before": 3.732669719465057,
+      "learning_rate": 0.005,
+      "name": "gen3-f-c16e12h32",
+      "parameter_count": 8066,
+      "parent_sha256": "cd2f4cf22e65d1ae989bc9ca80c5b16dd594234fa5f8961c0bdde10d646681c2",
+      "seed": 65,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 56092.56394891852,
+      "train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+      "train_loss_after": 0.4050125986139353,
+      "validation_loss_after": 0.5800004921571891,
+      "weights_bytes": 32734
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 10,
+        "embedding_dim": 12,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "32f9e9d26e54bdb4f904aa6a2c5dfd38132261f7f004f338a30b0df1c88db869",
+      "best_step": 250,
+      "curriculum": "drill",
+      "eligible": true,
+      "final_step": 450,
+      "fitness": 0.549502409022981,
+      "held_out_loss_after": 0.5944383066709176,
+      "held_out_loss_before": 3.734890675382877,
+      "learning_rate": 0.005,
+      "name": "gen3-g-c10e12h48-drill",
+      "parameter_count": 8370,
+      "parent_sha256": "7713897e3611188d60b37a40acad0be07da31a449882fd06f46fe279ccfc176f",
+      "seed": 66,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 56199.58721280679,
+      "train_data_sha256": "b89ddaca8d159edb944418fb1819c5534d6cb9ef14dc904a792e598c5db34a79",
+      "train_loss_after": 0.465701206535995,
+      "validation_loss_after": 0.6359940779566404,
+      "weights_bytes": 33950
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 12,
+        "hidden_dim": 56,
+        "vocab_size": 42
+      },
+      "baby_sha256": "c8626c63592423b715d52c8668d1ca6d6381db82bc1d8dd5ec8efe4bd4d383e5",
+      "best_step": 125,
+      "curriculum": "base",
+      "eligible": false,
+      "final_step": 325,
+      "fitness": 0.39939027636889873,
+      "held_out_loss_after": 0.6507068855203384,
+      "held_out_loss_before": 3.75852151486912,
+      "learning_rate": 0.004,
+      "name": "gen3-h-c14e12h56",
+      "parameter_count": 12362,
+      "parent_sha256": "97b813de6a957d1c2aa957e552806c696423cf7da86b681008630100d5dd7852",
+      "seed": 67,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 49123.091414502414,
+      "train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+      "train_loss_after": 0.4378451108913148,
+      "validation_loss_after": 0.601354740112793,
+      "weights_bytes": 49919
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 16,
+        "hidden_dim": 32,
+        "vocab_size": 42
+      },
+      "baby_sha256": "d313010301084ec8ae6c3c87b34b988ae0641089064b731fb3aa8a0ca4ad8550",
+      "best_step": 175,
+      "curriculum": "drill",
+      "eligible": false,
+      "final_step": 375,
+      "fitness": 0.4529747385206758,
+      "held_out_loss_after": 0.6391618841713045,
+      "held_out_loss_before": 3.747939798615619,
+      "learning_rate": 0.005,
+      "name": "gen3-i-c16e16h32-drill",
+      "parameter_count": 10282,
+      "parent_sha256": "cb665fd27a35a9ae2e87a8e86de173f223ffe25e705fe4cb0e5a67080ff724bf",
+      "seed": 68,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 52344.52433072606,
+      "train_data_sha256": "c0f3aba57f529524463d80ab3c8f5be0bb5fab809facb84dc92dbb79a1a13db7",
+      "train_loss_after": 0.47000212055249313,
+      "validation_loss_after": 0.6394806408746412,
+      "weights_bytes": 41599
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 12,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "c2676ecfeccb39efb2842a03630f0247a37e640b491ac61ff6dd36d9409e7759",
+      "best_step": 125,
+      "curriculum": "drill",
+      "eligible": true,
+      "final_step": 325,
+      "fitness": 0.49728197764340293,
+      "held_out_loss_after": 0.593866192060042,
+      "held_out_loss_before": 3.7239477735715045,
+      "learning_rate": 0.006,
+      "name": "gen3-j-c16e12h48-drill-lr006",
+      "parameter_count": 11826,
+      "parent_sha256": "33c31c521eec531b0ec67a73c8f67efde431cc307227663c96191ebc7794116e",
+      "seed": 69,
+      "task_accuracy": 0.1,
+      "tokens_per_sec": 50229.04444137774,
+      "train_data_sha256": "69ef4b283dd0b2229c3825f634e45ebc37b3df053d69f1534e30390efc1fb512",
+      "train_loss_after": 0.47432029872065,
+      "validation_loss_after": 0.6277243877506962,
+      "weights_bytes": 47775
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 10,
+        "hidden_dim": 56,
+        "vocab_size": 42
+      },
+      "baby_sha256": "a17e8737af1599d1132cab2b162b2bef1dde3137fd5cc8ca52936473fdcec5c4",
+      "best_step": 175,
+      "curriculum": "base",
+      "eligible": true,
+      "final_step": 375,
+      "fitness": 0.43712272198854035,
+      "held_out_loss_after": 0.6109900763216056,
+      "held_out_loss_before": 3.7561697933101783,
+      "learning_rate": 0.004,
+      "name": "gen3-k-c16e10h56",
+      "parameter_count": 11830,
+      "parent_sha256": "8b1dc46941542e662f037e4a84d6a34f7ef710140f39268b41f95c904b7129b1",
+      "seed": 70,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 50176.030058094984,
+      "train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+      "train_loss_after": 0.4010981230979144,
+      "validation_loss_after": 0.6205113399042255,
+      "weights_bytes": 47791
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 20,
+        "embedding_dim": 12,
+        "hidden_dim": 40,
+        "vocab_size": 42
+      },
+      "baby_sha256": "9501533d1dc6ff0976c68d6c5ec9172abd8395af00e79a61d7938fabdcb5bde1",
+      "best_step": 150,
+      "curriculum": "drill",
+      "eligible": true,
+      "final_step": 350,
+      "fitness": 0.47982993787751804,
+      "held_out_loss_after": 0.6122160488801586,
+      "held_out_loss_before": 3.7279043612493554,
+      "learning_rate": 0.004,
+      "name": "gen3-l-c20e12h40-drill",
+      "parameter_count": 11866,
+      "parent_sha256": "006865731eb90a8db4c7479e6c29b44a373fbcdfe7b66c4b4890437f55f18741",
+      "seed": 71,
+      "task_accuracy": 0.1,
+      "tokens_per_sec": 49509.754412170376,
+      "train_data_sha256": "bc1c7c7027ef7354d80d59e63d0c82a2221494a0e6c8f1769dca7f45dcb0d395",
+      "train_loss_after": 0.4965573469272859,
+      "validation_loss_after": 0.6579484851845676,
+      "weights_bytes": 47935
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 12,
+        "embedding_dim": 12,
+        "hidden_dim": 64,
+        "vocab_size": 42
+      },
+      "baby_sha256": "1710e56e798daf2d807b0ab8a9a3685429ec9cbf6e11dc078005e18c50e4607a",
+      "best_step": 175,
+      "curriculum": "drill",
+      "eligible": false,
+      "final_step": 375,
+      "fitness": 0.3523560213839809,
+      "held_out_loss_after": 0.6571666363577993,
+      "held_out_loss_before": 3.772606014642323,
+      "learning_rate": 0.004,
+      "name": "gen3-m-c12e12h64-drill",
+      "parameter_count": 12514,
+      "parent_sha256": "491aa0410777e28178b94e9df35c89cb0cf50e86a3a0968d43296baf269714d3",
+      "seed": 72,
+      "task_accuracy": 0.03333333333333333,
+      "tokens_per_sec": 49501.28691045017,
+      "train_data_sha256": "4714f87a92f51f276945881a558aeac6cacf5faf11a4addbe64028dde0a78b3f",
+      "train_loss_after": 0.48700272628116203,
+      "validation_loss_after": 0.6530565826572149,
+      "weights_bytes": 50527
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 12,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "e83397e7451c7e6ea35e0d0d8c4271bc8a848474376315be11d6bcea5e993565",
+      "best_step": 175,
+      "curriculum": "drill",
+      "eligible": true,
+      "final_step": 375,
+      "fitness": 0.4363479526958576,
+      "held_out_loss_after": 0.6093410742020451,
+      "held_out_loss_before": 3.729683245322715,
+      "learning_rate": 0.004,
+      "name": "gen3-n-c16e12h48-seed73",
+      "parameter_count": 11826,
+      "parent_sha256": "d84a80864f3821b0b6cab2e2fe524a0768af601dbec0594afc637fc2839b83b8",
+      "seed": 73,
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 49252.24017654834,
+      "train_data_sha256": "9f817c33a43a0d976d9b03100e4a8d52f7ba4d092235e16200692a432feec15b",
+      "train_loss_after": 0.47310512839913965,
+      "validation_loss_after": 0.6166126038495834,
+      "weights_bytes": 47775
+    }
+  ],
+  "ranking_by_fitness": [
+    "gen3-f-c16e12h32",
+    "gen3-g-c10e12h48-drill",
+    "gen3-d-c12e16h40",
+    "gen3-j-c16e12h48-drill-lr006",
+    "gen3-l-c20e12h40-drill",
+    "gen3-c-c12e12h48-drill",
+    "gen3-i-c16e16h32-drill",
+    "gen3-a-c16e12h48",
+    "gen3-k-c16e10h56",
+    "gen3-n-c16e12h48-seed73",
+    "gen3-e-c16e8h64-drill",
+    "gen3-h-c14e12h56",
+    "gen3-b-c16e16h48",
+    "gen3-m-c12e12h64-drill"
+  ],
+  "selected_winner": {
+    "architecture": {
+      "activation": "tanh",
+      "architecture": "causal-context-mlp-char-lm",
+      "context": 16,
+      "embedding_dim": 12,
+      "hidden_dim": 32,
+      "vocab_size": 42
+    },
+    "baby_sha256": "04e54303b7605306939a87d48d380480d177fffed7fbec197bd1beadb867f076",
+    "best_step": 175,
+    "cas_hashes": {
+      "baby": "04e54303b7605306939a87d48d380480d177fffed7fbec197bd1beadb867f076",
+      "parent_gen2": "ba0fbee2a36548caca11ce1814b0a8c1f2c78c6bd50f6f5f5af2c415ace83e6c",
+      "recipe": "014193746d8c91e23b5b58f340d7c438d3f91d29df59e2e52f216300dae948dc",
+      "train_data": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea"
+    },
+    "curriculum": "base",
+    "eligible": true,
+    "final_step": 375,
+    "fitness": 0.5518405352045052,
+    "held_out_loss_after": 0.602683709303026,
+    "held_out_loss_before": 3.732669719465057,
+    "int8": {
+      "bytes": 8593,
+      "held_out_loss": 0.6020854862437102,
+      "sha256": "851a89f98ec8315ae78e359b9bfd14d66d8221426d9c80a7b5aaf51323d8eede",
+      "task_accuracy": 0.06666666666666667,
+      "tokens_per_sec": 56035.10711535913
+    },
+    "learning_rate": 0.005,
+    "lineage_verified": true,
+    "name": "gen3-f-c16e12h32",
+    "parameter_count": 8066,
+    "parent_sha256": "cd2f4cf22e65d1ae989bc9ca80c5b16dd594234fa5f8961c0bdde10d646681c2",
+    "recipe_sha256": "014193746d8c91e23b5b58f340d7c438d3f91d29df59e2e52f216300dae948dc",
+    "sample_generation": "theorem add_2_3 : 2 + 5 = 1 := rfl\n",
+    "samples": [
+      "theorem add_2_3 : 2 + 5 = 1 := rfl",
+      "lemma mul_3_4 : 4 * 4 = 14 := rfl",
+      "example : 5 + 0 = 4 + 4 := by omega"
+    ],
+    "seed": 65,
+    "task_accuracy": 0.06666666666666667,
+    "tokens_per_sec": 56092.56394891852,
+    "train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+    "train_loss_after": 0.4050125986139353,
+    "validation_loss_after": 0.5800004921571891,
+    "weights_bytes": 32734
+  },
+  "selection_rule": "eligible iff held-out < gen2 0.6154 OR (smaller+faster than gen2, held-out within 2%, task acc >= gen2); fitness=(0.25+acc)*(gen2_held/held)*sqrt(gen2_params/params)*(tok_s/gen2_tok_s)^0.25; none eligible => gen2 stays",
+  "wall_time_seconds": 35.594
+}
