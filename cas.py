@@ -49,6 +49,16 @@ class CAS:
         meta_path = self.meta / f"{h}.json"
         with open(meta_path, "r", encoding="utf-8") as f:
             rec = json.load(f)
+        # Re-verify content hash against stored blob for stronger integrity
+        blob_path = self.blobs / f"{h}.gz"
+        try:
+            compressed = blob_path.read_bytes()
+            raw = gzip.decompress(compressed)
+            computed = hashlib.sha256(raw).hexdigest()
+            if computed != rec.get("content_sha256"):
+                raise ValueError("content hash mismatch on get")
+        except Exception:
+            return None
         rec["hash"] = h
         return rec
 

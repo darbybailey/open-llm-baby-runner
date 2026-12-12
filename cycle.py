@@ -33,8 +33,8 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
 
     # Propose a self-improvement
     improvement_text = (
-        f"Cycle {cycle_num} improvement: Fix ModelRegistry.birth and demonstrate model artifact birth "
-        "with derived provenance. Add lineage summary redteam check. Experiment with tighter synthetic filters."
+        f"Cycle {cycle_num} improvement: Strengthen CAS.get with on-the-fly content hash re-verification "
+        "for stronger integrity. Add mul_zero synthetic recipe. Tighten rejection path logging."
     )
     parents = [knowledge["hash"]] if knowledge["status"] == "accepted" else []
     if prior_pointer and cas.verify(prior_pointer):
@@ -52,7 +52,7 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
         proposal_hash=proposal_hash,
         outcome="simulated_accept",
         success=True,
-        notes="Fixed birth method, demonstrated model artifact, added redteam lineage check.",
+        notes="Strengthened get() integrity check and added mul_zero recipe.",
         generator_version=f"cycle-{cycle_num}",
     )
 

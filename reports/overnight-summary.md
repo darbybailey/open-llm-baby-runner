@@ -63,3 +63,6 @@ All work fully cited and auditable. Repo: https://github.com/darbybailey/open-ll
 
 ## Cycle 19 update
 - Fixed model birth, demonstrated derived artifact, redteam still passes.
+
+## Cycle 20 update
+- CAS.get integrity re-verification; mul_zero recipe; redteam passes.
