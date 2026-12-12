@@ -19,6 +19,6 @@ Formal math (and later physics) is the high-quality, kernel-checked nutrient tha
 - `redteam.py` / `cycle.py` – red-team harness and cycle runner. (Full redteam harness Cycle 15)
 
 ## Current status
-Cycles 1–24 complete. See `reports/cycle-*.md` and `reports/overnight-summary.md`. Full CAS and redteam now live on main. Typed provenance, citation immutability, size limit, lineage verification, synthetic recipes (incl. mul_succ), pointer history, and verified-parent enforcement implemented. Continuing until ~05:00 ET.
+Cycles 1–25 complete. See `reports/cycle-*.md` and `reports/overnight-summary.md`. Full CAS and redteam now live on main. Typed provenance, citation immutability, size limit, lineage verification, synthetic recipes (incl. succ_mul), pointer history, and verified-parent enforcement implemented. Continuing until ~05:00 ET.
 
 All rejections, proposals, and outcomes are stored with full citations and parent pointers.
