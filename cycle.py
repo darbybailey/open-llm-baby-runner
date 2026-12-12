@@ -33,8 +33,8 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
 
     # Propose a self-improvement
     improvement_text = (
-        f"Cycle {cycle_num} improvement: Add mul_succ synthetic recipe. "
-        "Raise min length filter to 60. Strengthen CAS pointer history tracking."
+        f"Cycle {cycle_num} improvement: Add zero_mul_left synthetic. "
+        "Store explicit spawn recipe hash in outcome notes. Strengthen lineage summary with kind counts."
     )
     parents = [knowledge["hash"]] if knowledge["status"] == "accepted" else []
     if prior_pointer and cas.verify(prior_pointer):
@@ -52,7 +52,7 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
         proposal_hash=proposal_hash,
         outcome="simulated_accept",
         success=True,
-        notes="Added mul_succ recipe, raised synthetic filter to 60 chars, pointer history prep.",
+        notes="Added zero_mul_left recipe, explicit recipe hash prep, lineage kind count enhancement.",
         generator_version=f"cycle-{cycle_num}",
     )
 
