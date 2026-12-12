@@ -33,8 +33,8 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
 
     # Propose a self-improvement
     improvement_text = (
-        f"Cycle {cycle_num} improvement: Add CAS.hash_pointer_history to persist history as artifact. "
-        "Continue multi-parent experiments and redteam."
+        f"Cycle {cycle_num} improvement: Call hash_pointer_history during cycle for full audit trail. "
+        "Tighten one more synthetic filter edge and redteam address verification."
     )
     parents = [knowledge["hash"]] if knowledge["status"] == "accepted" else []
     if prior_pointer and cas.verify(prior_pointer):
@@ -105,6 +105,8 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
 
     # Update config pointer to the outcome
     cas.set_config_pointer(outcome_hash)
+    # Persist history as artifact for stronger audit
+    history_hash = cas.hash_pointer_history()
 
     summary = {
         "cycle": cycle_num,
@@ -116,6 +118,7 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
         "model_birth_hash": model_hash,
         "redteam_hash": redteam_hash,
         "config_pointer": cas.get_config_pointer(),
+        "pointer_history_hash": history_hash,
         "redteam_passed": redteam_results["all_passed"],
         "improvement_proposed": improvement_text,
         "parent_pointer": prior_pointer,
