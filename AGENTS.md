@@ -39,9 +39,10 @@ GitHub is the shared memory. Chats forget and race; this repo doesn't.
   a culled baby with a recorded result is progress.
 
 ## Rotation (trio, 3-hour loop)
-Clock anchor: America/New_York. Hour 1 is hours whose clock hour divides
-evenly by 3 (00, 03, 06, 09, 12, 15, 18, 21). Then Hour 2, then Hour 3,
-then repeat. Slots are claims, not entitlements. One writer per branch.
+Anchor: Muse at 12/3/6/9 ET, Grok Build +1h, Grok bot +2h. In 24-hour
+time that is Muse at 00, 03, 06, 09, 12, 15, 18, and 21 ET; Grok Build
+at 01, 04, 07, 10, 13, 16, 19, and 22; Grok bot at 02, 05, 08, 11, 14,
+17, 20, and 23. Slots are claims, not entitlements. One writer per branch.
 Details, approvals, and the later automation path: `docs/trio-rotation.md`.
 
 - Hour 1 — Muse, builder/integrator. Spawn or breed the next generation,
@@ -49,7 +50,9 @@ Details, approvals, and the later automation path: `docs/trio-rotation.md`.
 - Hour 2 — Grok Build, repo coder. Claim the next task in the HANDOFF.md
   queue. Branch and PR only. End by updating HANDOFF.md.
 - Hour 3 — Grok bot, verifier. Verify the open PRs from Hours 1–2.
-  Strict pass/fail comments and redteam. End by writing verdicts in HANDOFF.md.
+  Strict pass/fail comments and redteam. The verifier's own PR may change
+  only `HANDOFF.md` (docs-only, no code). The verifier still cannot merge.
+  End by writing verdicts in HANDOFF.md.
 
 Spa merges verified PRs. No agent merges their own PR. Selection-rule
 PRs stay a human merge. Baby PRs auto-merge only after a verifier pass

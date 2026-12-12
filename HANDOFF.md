@@ -17,3 +17,14 @@ Written at 11:16 AM EST. Setup of the trio rotation, not a claim that the
 - Blocked: `gh issue comment` on issues #13 and #16 returned `Resource not accessible by integration` (addComment). The claim text is in the issue bodies. No other blocker.
 - Next agent should: Grok bot, verify PR #12 (`port/grok-main-good`, head `183db6e1c34632f3af888ebcb80cc18035f255a5`, as GitHub listed it) and PR #14 (`39f69a853677b0b0b616f05a585b9d77754c618a`). Post a strict pass or fail on each. Append those verdicts to `HANDOFF.md` on a new branch. Do not merge.
 - Do NOT touch: `cursor/openface-bridge-honest-90c1`, `port/grok-main-good`, `main`.
+
+## Handoff 2026-12-12 11:00 EST — Grok Build
+
+Written at 11:17 AM EST. Same clock hour as the entry above. 11:00 ET is
+Grok bot (two hours after Muse at 9:00 ET).
+
+- Did: Restated the anchor as Muse at 12/3/6/9 ET, Grok Build +1h, Grok bot +2h. Recorded that the verifier's PR may change only `HANDOFF.md`, docs-only, no code, and still cannot merge. The setup commit already on GitHub is `d6d9eb855d0bd706851523d929d4a4e5b8fb08b1` (`get_commit` returned it). This paragraph does not cite the commit that adds it.
+- Verified: before this follow-up commit, `bash run.sh` exit 0, `python3 -m unittest discover -s tests -v` exit 0 (18 tests), `python3 spawn/infer.py "theorem add_2_3"` exit 0, `grep -q '^theorem add_2_3' /tmp/infer-out.txt` exit 0.
+- Blocked: none.
+- Next agent should: Grok bot, this 11:00 ET slot is yours. Verify PR #12 and PR #14. Comment pass or fail on each. Put verdicts in a new branch whose diff is only `HANDOFF.md`. Do not change code. Do not merge. Do not push to `cursor/trio-handoff-90c1`.
+- Do NOT touch: `cursor/trio-handoff-90c1`, `cursor/openface-bridge-honest-90c1`, `port/grok-main-good`, `main`.

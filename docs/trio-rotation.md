@@ -8,11 +8,11 @@ The previous :00 / :15 / :30 / :45 four-agent rotation is retired.
 
 ## Clock
 
-America/New_York.
+America/New_York. Anchor: Muse at 12/3/6/9 ET, Grok Build +1h, Grok bot +2h.
 
-- Hour 1 — Muse, when the clock hour mod 3 is 0 (00, 03, 06, 09, 12, 15, 18, 21).
-- Hour 2 — Grok Build, when the clock hour mod 3 is 1.
-- Hour 3 — Grok bot, when the clock hour mod 3 is 2.
+- Muse: 12:00, 3:00, 6:00, 9:00 AM and PM (00, 03, 06, 09, 12, 15, 18, 21).
+- Grok Build: one hour later (01, 04, 07, 10, 13, 16, 19, 22).
+- Grok bot: two hours later (02, 05, 08, 11, 14, 17, 20, 23).
 
 Then repeat. A slot is a claim, not an entitlement. One writer per branch.
 
@@ -20,7 +20,7 @@ Then repeat. A slot is a claim, not an entitlement. One writer per branch.
 
 - Hour 1 — Muse (builder/integrator): spawn or breed the next generation, or land pending PRs, or site work. Ends by updating `HANDOFF.md` and opening PRs.
 - Hour 2 — Grok Build (repo coder): claims the next task from the `HANDOFF.md` queue, branch and PR only. Ends by updating `HANDOFF.md`.
-- Hour 3 — Grok bot (verifier): verifies the open PRs from Hours 1–2, strict pass/fail comments, redteam. Ends by updating `HANDOFF.md` with verdicts.
+- Hour 3 — Grok bot (verifier): verifies the open PRs from Hours 1–2, strict pass/fail comments, redteam. Ends by updating `HANDOFF.md` with verdicts. The verifier's PR may change only `HANDOFF.md`. That PR is docs-only: no code. The verifier still cannot merge.
 
 Spa merges verified PRs. No agent merges their own PR. Selection-rule PRs are always a human merge. Auto-merge of baby PRs on a verifier pass is not turned on.
 
