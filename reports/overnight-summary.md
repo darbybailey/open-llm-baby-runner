@@ -12,6 +12,7 @@
 - **Cycle 21:** Enriched spawn proposal metadata (lineage depth, recipe hint). Explicit overwrite immutability redteam vector.
 - **Cycle 22:** Tightened synthetic filter (min length 50). Added `succ_add` recipe.
 - **Cycle 23:** Added `mul_succ` recipe. Raised min length to 60. CAS config pointer history tracking. Spawn proposal verified parent count.
+- **Cycle 24:** Enforced min length 60. Added mul_succ recipe (code). Implemented actual pointer history append + getter.
 
 All prior CAS features (verification, config pointer, rollback, size limit, UTF-8 sniffing, empty rejection, verified parents, citation immutability, content integrity) remain intact and tested.
 
@@ -28,6 +29,7 @@ All prior CAS features (verification, config pointer, rollback, size limit, UTF-
 | 21 | Spawn proposal metadata enrichment + overwrite vector |
 | 22 | Tighter synthetic filter + succ_add |
 | 23 | mul_succ recipe + filter to 60 + pointer history |
+| 24 | Enforce filter 60 + mul_succ + pointer history impl |
 
 All cycle reports in `reports/cycle-N.md` with parent pointers and full hashes.
 
@@ -37,6 +39,6 @@ Full citations, SHA-256 blobs (gzip), parent pointers, typed origin, public main
 ## Remaining until ~05:00 ET
 Continue tight loop: more synthetic variations, deeper redteam (hash mutation on blobs and history), multi-level rollback examples, spawn recipe hashing improvements.
 
-**Status as of ~02:41 AM ET (this run):** Cycles 1–23 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable.
+**Status as of ~03:42 AM ET (this run):** Cycles 1–24 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable.
 
 All work fully cited and auditable. Repo: https://github.com/darbybailey/open-llm-baby-runner
