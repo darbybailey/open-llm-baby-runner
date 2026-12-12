@@ -98,6 +98,23 @@ class CAS:
         lines = self.history_file.read_text(encoding="utf-8").strip().splitlines()
         return [ln.strip() for ln in lines if ln.strip() and self.verify(ln.strip())]
 
+
+    def hash_pointer_history(self) -> Optional[str]:
+        """Store the current pointer history as a local_generated artifact and return its hash."""
+        hist = self.get_pointer_history()
+        if not hist:
+            return None
+        content = "\n".join(hist).encode("utf-8")
+        return self.store(
+            content=content,
+            origin_type="local_generated",
+            parent_hashes=hist[-1:],  # parent to latest
+            kind="pointer_history",
+            generator="open-llm-baby-runner/cas",
+            generator_version="cycle-32",
+            metadata={"length": len(hist)},
+        )
+
     def rollback_to(self, h: str) -> None:
         """Rollback config pointer to a previously verified historical hash."""
         hist = self.get_pointer_history()

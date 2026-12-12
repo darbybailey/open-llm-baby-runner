@@ -32,6 +32,6 @@ Full citations, SHA-256 blobs (gzip), parent pointers, typed origin, public main
 ## Remaining until ~05:00 ET
 Continue tight loop: more synthetic variations, deeper redteam (hash mutation on blobs and history), multi-level rollback examples, spawn recipe hashing improvements.
 
-**Status as of ~04:42 AM ET (this run):** Cycles 1–31 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable.
+**Status as of ~04:42 AM ET (this run):** Cycles 1–32 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable.
 
 All work fully cited and auditable. Repo: https://github.com/darbybailey/open-llm-baby-runner
