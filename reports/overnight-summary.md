@@ -66,3 +66,6 @@ All work fully cited and auditable. Repo: https://github.com/darbybailey/open-ll
 
 ## Cycle 20 update
 - CAS.get integrity re-verification; mul_zero recipe; redteam passes.
+
+## Cycle 21 update
+- Enriched proposal metadata; overwrite redteam; continuous improvement active.

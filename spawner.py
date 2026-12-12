@@ -16,7 +16,7 @@ class Spawner:
         proposal_text: str,
         parent_model_hashes: List[str],
         data_hashes: List[str],
-        generator_version: str = "cycle-13",
+        generator_version: str = "cycle-21",
     ) -> str:
         payload = {
             "type": "spawn_proposal",
@@ -26,6 +26,8 @@ class Spawner:
             "parent_model_hashes": parent_model_hashes,
             "data_hashes": data_hashes,
             "timestamp": datetime.now(timezone.utc).isoformat(),
+            "lineage_depth_estimate": len(data_hashes),
+            "recipe_hint": "synthetic_math_nutrient",
         }
         # Verify parent model hashes if provided (strengthens lineage)
         for ph in parent_model_hashes:
@@ -48,7 +50,7 @@ class Spawner:
         outcome: str,
         success: bool,
         notes: str = "",
-        generator_version: str = "cycle-13",
+        generator_version: str = "cycle-21",
     ) -> str:
         if not self.cas.verify(proposal_hash):
             raise ValueError("proposal_hash must be a verified existing hash")
@@ -77,7 +79,7 @@ class Spawner:
         data_hashes: List[str],
         method: str = "LoRA",
         notes: str = "",
-        generator_version: str = "cycle-13",
+        generator_version: str = "cycle-21",
     ) -> str:
         """Create and store a hash-linked spawn recipe template as local_generated."""
         payload = {
