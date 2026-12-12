@@ -1,0 +1,44 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 12,
+    "embedding_dim": 10,
+    "hidden_dim": 32,
+    "vocab_size": 42
+  },
+  "baby": "gen6-d2-distill-c12e10h32-stretch",
+  "epigenetics": {
+    "curriculum": "drill8",
+    "drill_mix": "drill8",
+    "init_source": "random seed 408 (9bff172a205a)",
+    "learning_rate": 0.006,
+    "max_steps": 3600,
+    "seed": 408
+  },
+  "generation": 6,
+  "genes": {
+    "hard_alpha": 0.2,
+    "soft_target_data": "train-bucket curriculum text only",
+    "teachers_weighted": [
+      "gen5",
+      "gen4",
+      "gen3"
+    ],
+    "temperature": 1.5
+  },
+  "license": "MIT",
+  "mechanism": "distillation",
+  "parent_sha256": [
+    "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87",
+    "0af277615046725921af91ca2bed91a4a4db8adebb98830b22abb6ce6b405d7e",
+    "04e54303b7605306939a87d48d380480d177fffed7fbec197bd1beadb867f076"
+  ],
+  "parents": [
+    "gen5-s7-soup-j-j2-a90-baseft (teacher)",
+    "gen4-j-c14e14h48-drill4 (teacher)",
+    "gen3-f-c16e12h32 (teacher)"
+  ],
+  "selected_winner": true,
+  "selection": "gate task>=55/200 (match gen5) at <8000 params; then accuracy-weighted fitness vs gen5 (docs/selection-rules.md); no pass => no winner, gen5 stays, best smaller reported"
+}

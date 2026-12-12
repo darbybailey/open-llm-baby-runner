@@ -9,6 +9,8 @@ Usage:
     python3 spawn/infer.py --gen4-int8 "theorem add_2_3"
     python3 spawn/infer.py --gen5 "theorem add_2_3"   # generation 5 bred winner
     python3 spawn/infer.py --gen5-int8 "theorem add_2_3"
+    python3 spawn/infer.py --gen6 "theorem add_2_3"   # gen6 winner, or best smaller child if no winner
+    python3 spawn/infer.py --gen6-int8 "theorem add_2_3"
     python3 spawn/infer.py --weights path/to.b64 "theorem add_2_3"
 """
 import base64, json, sys
@@ -38,6 +40,16 @@ def main() -> int:
     if "--gen5-int8" in args:
         args.remove("--gen5-int8")
         weights, int8 = SPAWN_DIR / "generation5/winner_weights_int8.b64", True
+    if "--gen6" in args:
+        args.remove("--gen6")
+        weights = SPAWN_DIR / "generation6/winner_weights.b64"
+        if not weights.exists():
+            weights = SPAWN_DIR / "generation6/best_smaller_weights.b64"
+    if "--gen6-int8" in args:
+        args.remove("--gen6-int8")
+        weights, int8 = SPAWN_DIR / "generation6/winner_weights_int8.b64", True
+        if not weights.exists():
+            weights = SPAWN_DIR / "generation6/best_smaller_weights_int8.b64"
     if "--weights" in args:
         i = args.index("--weights")
         weights = Path(args[i + 1]); del args[i:i + 2]
