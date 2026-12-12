@@ -15,11 +15,12 @@
 - **Cycle 24:** Enforced min length 60. Added mul_succ recipe (code). Implemented actual pointer history append + getter.
 - **Cycle 25:** Raised filter to 70. Added succ_mul recipe. History accumulation verified.
 - **Cycle 26:** Added zero_mul_left recipe. Prep for explicit recipe hash in outcomes. Lineage kind counts.
+- **Cycle 27:** Explicit spawn recipe hash recorded in outcomes. Added add_comm_left recipe.
 
 All prior CAS features (verification, config pointer, rollback, size limit, UTF-8 sniffing, empty rejection, verified parents, citation immutability, content integrity) remain intact and tested.
 
-- **ETL:** Citation-forcing with rejection path hashing. Expanded synthetic recipes (addition_commutes, peano_zero, succ_injective, zero_add_right, add_assoc, mul_zero, succ_add, mul_succ, succ_mul, zero_mul_left) with tighter filters (min 70).
-- **Spawner:** Proposals, outcomes, recipes with parent model + data hashes; richer metadata including verified counts.
+- **ETL:** Citation-forcing with rejection path hashing. Expanded synthetic recipes (addition_commutes, peano_zero, succ_injective, zero_add_right, add_assoc, mul_zero, succ_add, mul_succ, succ_mul, zero_mul_left, add_comm_left) with tighter filters (min 70).
+- **Spawner:** Proposals, outcomes, recipes with parent model + data hashes; richer metadata including verified counts; explicit recipe hashes in outcomes.
 - **Redteam:** Full harness covering citation stripping, bad inputs, mutated hashes, overwrite attempts, rollback, size, provenance, UTF-8, lineage storage, etc. All cycles redteam_passed=true.
 
 ### Cycles executed and recorded
@@ -34,6 +35,7 @@ All prior CAS features (verification, config pointer, rollback, size limit, UTF-
 | 24 | Enforce filter 60 + mul_succ + pointer history impl |
 | 25 | Filter to 70 + succ_mul + history accumulation |
 | 26 | zero_mul_left + recipe hash prep + lineage kinds |
+| 27 | Explicit recipe hash in outcome + add_comm_left |
 
 All cycle reports in `reports/cycle-N.md` with parent pointers and full hashes.
 
@@ -43,6 +45,6 @@ Full citations, SHA-256 blobs (gzip), parent pointers, typed origin, public main
 ## Remaining until ~05:00 ET
 Continue tight loop: more synthetic variations, deeper redteam (hash mutation on blobs and history), multi-level rollback examples, spawn recipe hashing improvements.
 
-**Status as of ~03:44 AM ET (this run):** Cycles 1–26 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable.
+**Status as of ~03:45 AM ET (this run):** Cycles 1–27 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable.
 
 All work fully cited and auditable. Repo: https://github.com/darbybailey/open-llm-baby-runner
