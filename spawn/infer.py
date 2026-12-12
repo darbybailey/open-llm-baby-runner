@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Run the spawned baby. Usage: python3 spawn/infer.py "theorem add_2_3\""""
+"""Run a spawned baby.
+
+Usage:
+    python3 spawn/infer.py "theorem add_2_3"          # generation 1
+    python3 spawn/infer.py --gen3 "theorem add_2_3"   # generation 3 winner
+    python3 spawn/infer.py --gen3-int8 "theorem add_2_3"
+    python3 spawn/infer.py --weights path/to.b64 "theorem add_2_3"
+"""
 import base64, json, sys
 from pathlib import Path
 SPAWN_DIR = Path(__file__).resolve().parent
@@ -7,16 +14,30 @@ sys.path.insert(0, str(SPAWN_DIR))
 from baby_model import BabyLM
 
 def main() -> int:
-    prompt = sys.argv[1] if len(sys.argv) > 1 else "theorem add_2_3"
+    args = sys.argv[1:]
+    weights, int8 = None, False
+    if "--gen3" in args:
+        args.remove("--gen3")
+        weights = SPAWN_DIR / "generation3/winner_weights.b64"
+    if "--gen3-int8" in args:
+        args.remove("--gen3-int8")
+        weights, int8 = SPAWN_DIR / "generation3/winner_weights_int8.b64", True
+    if "--weights" in args:
+        i = args.index("--weights")
+        weights = Path(args[i + 1]); del args[i:i + 2]
+    prompt = args[0] if args else "theorem add_2_3"
     vocab = json.loads((SPAWN_DIR/"tokenizer.json").read_text())["vocab"]
-    weights_path = SPAWN_DIR / "baby_weights.bin"
-    if weights_path.exists():
-        model = BabyLM.load(weights_path)
+    if weights is not None:
+        raw = weights.read_bytes()
+        if weights.suffix == ".b64":
+            raw = base64.b64decode(raw)
+        model = BabyLM.from_int8_bytes(raw) if int8 else BabyLM.from_bytes(raw)
+    elif (SPAWN_DIR / "baby_weights.bin").exists():
+        model = BabyLM.load(SPAWN_DIR / "baby_weights.bin")
     else:
         # GitHub snapshot pushes are text-only; the .b64 is the same weights.
         model = BabyLM.from_bytes(
-            base64.b64decode((SPAWN_DIR / "baby_weights.b64").read_text())
-        )
+            base64.b64decode((SPAWN_DIR / "baby_weights.b64").read_text()))
     print(model.generate(prompt, vocab, max_new=80))
     return 0
 

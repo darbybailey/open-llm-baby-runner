@@ -1,0 +1,18 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 32,
+    "vocab_size": 42
+  },
+  "curriculum": "base",
+  "generation": 3,
+  "learning_rate": 0.005,
+  "license": "MIT",
+  "parent_generation_baby_sha256": "ba0fbee2a36548caca11ce1814b0a8c1f2c78c6bd50f6f5f5af2c415ace83e6c",
+  "seed": 65,
+  "selection": "eligible: beat gen2 held-out OR smaller+faster, held-out within 2%, task acc >= gen2; fitness as in generation3.py",
+  "winner": "gen3-f-c16e12h32"
+}

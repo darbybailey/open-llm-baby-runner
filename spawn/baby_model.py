@@ -173,6 +173,48 @@ class BabyLM:
             raise ValueError("trailing bytes in baby weights file")
         return model
 
+    def to_int8_bytes(self) -> bytes:
+        """Per-tensor symmetric int8 quantization, deterministic header."""
+        header = {"config": self.config.to_dict(),
+                  "parameter_count": self.parameter_count, "arrays": []}
+        payload = bytearray()
+        for name in PARAMETER_NAMES:
+            arr = self.params[name]
+            scale = float(np.max(np.abs(arr)) / 127.0) or 1.0
+            q = np.clip(np.round(arr / scale), -127, 127).astype(np.int8)
+            header["arrays"].append({"name": name, "shape": list(arr.shape),
+                                     "scale": scale})
+            payload += q.tobytes(order="C")
+        header_bytes = json.dumps(header, sort_keys=True,
+                                  separators=(",", ":")).encode()
+        return b"OLBRBABYI8\n" + struct.pack(">I", len(header_bytes)) \
+            + header_bytes + bytes(payload)
+
+    @classmethod
+    def from_int8_bytes(cls, data: bytes) -> "BabyLM":
+        magic = b"OLBRBABYI8\n"
+        if not data.startswith(magic):
+            raise ValueError("not an int8 baby weights file")
+        offset = len(magic)
+        (header_len,) = struct.unpack(">I", data[offset:offset + 4])
+        offset += 4
+        header = json.loads(data[offset:offset + header_len])
+        offset += header_len
+        model = cls(BabyConfig.from_dict(header["config"]), seed=0)
+        for item in header["arrays"]:
+            shape = tuple(item["shape"])
+            count = int(np.prod(shape))
+            raw = data[offset:offset + count]
+            if len(raw) != count:
+                raise ValueError("truncated int8 baby weights file")
+            model.params[item["name"]] = (
+                np.frombuffer(raw, dtype=np.int8).reshape(shape).astype(np.float64)
+                * item["scale"])
+            offset += count
+        if offset != len(data):
+            raise ValueError("trailing bytes in int8 baby weights file")
+        return model
+
     def save(self, path: str | Path) -> None:
         Path(path).write_bytes(self.to_bytes())
 
