@@ -1,100 +1,169 @@
-"""OpenFace bridge for open-llm-baby-runner.
+"""OpenFace citation adapter.
 
-Pulls parent models from the OpenFace catalog (or via HF_ENDPOINT=https://openface.co)
-and records OpenFace infohashes / manifests alongside our CAS lineage.
-Babies can later be packed and seeded back into OpenFace.
+Status: not connected. This module does not request the OpenFace catalog,
+does not download weights, and does not pack or seed a torrent.
+
+`record_citation` stores an external citation in the CAS only when the
+caller supplies an https source URL, a 40-character lowercase hex commit
+SHA, a SPDX license `cas.VALID_SPDX` already accepts, and a caller-supplied
+infohash. Placeholder commit SHAs such as "main" are refused before any
+write. `verification_level` is always "asserted": this module does not
+check that the commit or the infohash exists upstream.
+
+The stored object is a citation (`kind="openface_citation"`), not model
+weights. Birthing a baby and seeding it to OpenFace is not implemented.
 """
-from typing import List, Dict, Any, Optional
 import json
 from datetime import datetime, timezone
-from pathlib import Path
+from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 
-from cas import CAS
-from models import ModelRegistry
+from cas import CAS, CitationError, SHA40_RE
 
+# Catalog URL string copied from the previous module and docs.
+# This module does not request it, and this file does not claim the host was checked.
 OPENFACE_CATALOG = "https://openface.co/api/v1/snapshot/catalog.jsonl"
-OPENFACE_HF_ENDPOINT = "https://openface.co"
-OPENFACE_GITHUB = "https://github.com/openface-ai/openface"
+
+KIND = "openface_citation"
+
+# Stand-ins that are not commit SHAs. Compared case-insensitively.
+_PLACEHOLDER_SHAS = frozenset({
+    "main",
+    "master",
+    "head",
+    "openface-bridge",
+    "unknown",
+    "none",
+    "todo",
+    "placeholder",
+})
+
+_NOTE = (
+    "Citation record only. This process did not fetch the OpenFace catalog, "
+    "did not download weights, and did not pack or seed. "
+    "verification_level is asserted: the commit SHA and infohash were not checked upstream."
+)
+
+
+def bridge_status() -> Dict[str, Any]:
+    """Return what this module actually does. It does not contact OpenFace."""
+    return {
+        "module": "openface_bridge",
+        "connected": False,
+        "fetches_catalog": False,
+        "downloads_weights": False,
+        "packs_or_seeds": False,
+        "verification": "asserted",
+        "catalog_url_not_fetched": OPENFACE_CATALOG,
+        "note": _NOTE,
+    }
 
 
 class OpenFaceBridge:
     def __init__(self, cas: CAS):
         self.cas = cas
-        self.registry = ModelRegistry(cas)
 
-    def register_from_openface(
+    def status(self) -> Dict[str, Any]:
+        return bridge_status()
+
+    def record_citation(
         self,
         repo_id: str,
-        infohash_v2: Optional[str] = None,
+        source_url: str,
+        commit_sha: str,
+        license: str,
+        infohash_v2: str,
         manifest_url: Optional[str] = None,
-        commit_sha: str = "main",
-        license: str = "unknown",
     ) -> str:
-        """Register a parent model that lives in (or will be pulled from) OpenFace."""
+        """Store a caller-supplied OpenFace citation. Does not fetch or seed.
+
+        `commit_sha` has no default. "main" and other placeholders are refused.
+        """
+        repo_id = self._required_text(repo_id, "repo_id")
+        infohash_v2 = self._required_text(infohash_v2, "infohash_v2")
+        if infohash_v2.lower() in _PLACEHOLDER_SHAS:
+            raise CitationError(
+                "infohash_v2 looks like a placeholder; pass the caller-supplied hash or omit the call"
+            )
+        self._reject_placeholder_sha(commit_sha)
+        if manifest_url is not None:
+            if not isinstance(manifest_url, str):
+                raise CitationError("manifest_url must be an https URL string when provided")
+            parsed = urlparse(manifest_url)
+            if parsed.scheme != "https" or not parsed.netloc:
+                raise CitationError("manifest_url must be https with a host when provided")
+
         payload = {
+            "role": "citation",
+            "weights_stored": False,
+            "catalog_fetched": False,
+            "seeded": False,
             "repo_id": repo_id,
-            "source": "openface",
-            "hf_endpoint": OPENFACE_HF_ENDPOINT,
             "infohash_v2": infohash_v2,
+            "infohash_checked_against_catalog": False,
             "manifest_url": manifest_url,
-            "registered_at": datetime.now(timezone.utc).isoformat(),
-            "notes": "Parent registered via OpenFace bridge. Use HF_ENDPOINT=https://openface.co to pull.",
+            "recorded_at": datetime.now(timezone.utc).isoformat(),
+            "note": _NOTE,
         }
         content = json.dumps(payload, sort_keys=True).encode()
         return self.cas.store(
-            content=content,
-            source_url=f"https://huggingface.co/{repo_id}",
+            content,
+            origin_type="external",
+            source_url=source_url,
             commit_sha=commit_sha,
             license=license,
-            kind="model_weights",
+            verification_level="asserted",
+            kind=KIND,
             metadata={
                 "name": repo_id,
-                "is_parent": True,
+                "role": "openface_citation",
+                "weights_stored": False,
+                "catalog_fetched": False,
+                "seeded": False,
                 "openface_infohash": infohash_v2,
                 "openface_manifest": manifest_url,
             },
         )
 
-    def birth_baby_for_openface(
-        self,
-        parent_hash: str,
-        data_hashes: List[str],
-        baby_name: str,
-        method: str = "lora",
-        rank: int = 8,
-    ) -> Dict[str, Any]:
-        """Birth a baby and record that it should be packed for OpenFace seeding."""
-        baby = self.registry.birth_baby(
-            parent_model_hash=parent_hash,
-            data_hashes=data_hashes,
-            baby_name=baby_name,
-            method=method,
-            rank=rank,
-            notes="Intended for OpenFace packing and seeding",
-        )
-        # Record an OpenFace seeding intent
-        intent = {
-            "baby_hash": baby["baby_hash"],
-            "baby_name": baby_name,
-            "openface_action": "pack_and_seed",
-            "suggested_command": f"openface pack --repo {baby_name} && openface seed",
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-        }
-        intent_hash = self.cas.store(
-            content=json.dumps(intent, sort_keys=True).encode(),
-            source_url="https://github.com/darbybailey/open-llm-baby-runner",
-            commit_sha="openface-bridge",
-            license="MIT",
-            parent_hashes=[baby["baby_hash"]],
-            kind="openface_intent",
-            metadata={"baby": baby_name},
-        )
-        baby["openface_intent_hash"] = intent_hash
-        return baby
+    def list_citations(self) -> List[Dict[str, Any]]:
+        """Return citation rows this adapter stored. Does not query OpenFace."""
+        found: List[Dict[str, Any]] = []
+        for row in self.cas.list_all():
+            if row.get("kind") != KIND:
+                continue
+            meta = row.get("metadata")
+            if isinstance(meta, str):
+                try:
+                    meta = json.loads(meta or "{}")
+                except json.JSONDecodeError:
+                    meta = {}
+            if not isinstance(meta, dict) or meta.get("role") != "openface_citation":
+                continue
+            item = dict(row)
+            item["metadata"] = meta
+            found.append(item)
+        return found
 
-    def list_openface_parents(self) -> List[Dict[str, Any]]:
-        """Return registered parents that came from OpenFace."""
-        return [
-            r for r in self.cas.list_by_kind("model_weights")
-            if r.get("metadata", {}).get("openface_infohash") or "openface" in str(r.get("metadata", {}))
-        ]
+    @staticmethod
+    def _required_text(value: object, field: str) -> str:
+        if not isinstance(value, str) or not value.strip():
+            raise CitationError(f"{field} is required")
+        return value.strip()
+
+    @staticmethod
+    def _reject_placeholder_sha(commit_sha: object) -> None:
+        if not isinstance(commit_sha, str) or not commit_sha.strip():
+            raise CitationError(
+                "commit_sha is required; placeholder values such as 'main' are refused"
+            )
+        stripped = commit_sha.strip()
+        if stripped.lower() in _PLACEHOLDER_SHAS:
+            raise CitationError(
+                f"refusing placeholder commit_sha {stripped!r}; "
+                "external citations need a 40-character lowercase hex SHA"
+            )
+        if not SHA40_RE.match(stripped) or stripped != commit_sha:
+            raise CitationError(
+                "external requires a 40-character lowercase hex commit_sha "
+                "(no surrounding whitespace)"
+            )

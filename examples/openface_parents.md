@@ -1,10 +1,7 @@
-# Example parents that can be pulled from OpenFace
+# OpenFace citations
 
-Any public Hugging Face model that has been archived on OpenFace can be used as a parent.
+`openface_bridge.py` does not search the OpenFace catalog and does not pull a parent model.
 
-Steps:
-1. Find the model in the OpenFace catalog.
-2. Record its HF URL + OpenFace infohash / manifest signature in our CAS as a model_config or model_reference.
-3. Birth babies that cite that parent hash.
+To record a citation the caller must already have the source URL, a 40-character lowercase hex commit SHA, a SPDX license this repo accepts, and an infohash. `OpenFaceBridge.record_citation` stores that as `kind="openface_citation"` with `verification_level="asserted"`. The SHA and infohash are not checked against OpenFace. Placeholder commit SHAs such as `main` are refused.
 
-This gives us real, seedable parents without storing multi-GB weights inside the GitHub repo.
+The stored object is not model weights, and this repo does not seed anything back to OpenFace.
