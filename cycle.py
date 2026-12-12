@@ -11,6 +11,7 @@ from cas import CAS
 from etl import ETL
 from spawner import Spawner
 from redteam import run_redteam
+from lineage import store_lineage_summary
 
 
 def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict:
@@ -31,9 +32,8 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
 
     # Propose a self-improvement
     improvement_text = (
-        f"Cycle {cycle_num} improvement: Strengthen provenance immutability so identical content "
-        "with differing citation fields is rejected. Align all call sites to typed origin_type. "
-        "Add succ_injective synthetic recipe."
+        f"Cycle {cycle_num} improvement: Store hashed compact lineage summaries in CAS as local_generated "
+        "artifacts. Add add_assoc synthetic math recipe. Strengthen redteam coverage of summary storage."
     )
     parents = [knowledge["hash"]] if knowledge["status"] == "accepted" else []
     if prior_pointer and cas.verify(prior_pointer):
@@ -51,9 +51,13 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
         proposal_hash=proposal_hash,
         outcome="simulated_accept",
         success=True,
-        notes="Implemented typed provenance alignment, stronger immutability, and new synthetic recipe.",
+        notes="Stored hashed lineage summary and added add_assoc recipe.",
         generator_version=f"cycle-{cycle_num}",
     )
+
+    # Store hashed lineage summary
+    lineage_hash = store_lineage_summary(cas, outcome_hash, generator_version=f"cycle-{cycle_num}")
+
 
     # Red-team
     redteam_results = run_redteam(cas_root)
@@ -77,6 +81,7 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
         "knowledge_hash": knowledge.get("hash"),
         "proposal_hash": proposal_hash,
         "outcome_hash": outcome_hash,
+        "lineage_summary_hash": lineage_hash,
         "redteam_hash": redteam_hash,
         "config_pointer": cas.get_config_pointer(),
         "redteam_passed": redteam_results["all_passed"],

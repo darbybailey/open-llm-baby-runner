@@ -66,7 +66,7 @@ class ETL:
                 parent_hashes=parent_hashes or [],
                 kind="rejection",
                 generator="open-llm-baby-runner/etl",
-                generator_version="cycle-17",
+                generator_version="cycle-18",
                 metadata={"original_kind": kind, "rejection_reason": str(e)[:200]},
             )
             return {
@@ -106,6 +106,13 @@ class ETL:
                 "  · simp\n"
                 "  · simp [Nat.add_succ]\n"
                 "-- Additional synthetic peano nutrient for tighter filter and lineage testing.\n"
+            ),
+            "add_assoc": (
+                "theorem add_assoc : ∀ n m k : Nat, (n + m) + k = n + (m + k) := by\n"
+                "  induction n\n"
+                "  · simp\n"
+                "  · simp [Nat.add_succ]\n"
+                "-- Synthetic associative addition for richer nutrient and filter testing.\n"
             ),
         }
         content = templates.get(theorem, templates["addition_commutes"])

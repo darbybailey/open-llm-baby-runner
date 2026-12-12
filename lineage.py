@@ -43,3 +43,17 @@ def summarize_lineage(cas: CAS, start_hash: str) -> str:
             collect(p, d+1)
     collect(tree)
     return json.dumps(summary, sort_keys=True)
+
+def store_lineage_summary(cas: CAS, start_hash: str, generator_version: str = "cycle-18") -> str:
+    """Store a compact lineage summary as a local_generated artifact in CAS."""
+    summary_str = summarize_lineage(cas, start_hash)
+    content = summary_str.encode("utf-8")
+    return cas.store(
+        content=content,
+        origin_type="local_generated",
+        parent_hashes=[start_hash] if cas.verify(start_hash) else [],
+        kind="lineage_summary",
+        generator="open-llm-baby-runner/lineage",
+        generator_version=generator_version,
+        metadata={"root_preview": start_hash[:16]},
+    )

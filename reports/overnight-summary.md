@@ -54,3 +54,9 @@ All work fully cited and auditable. Repo: https://github.com/darbybailey/open-ll
 - zero_add_right recipe pushed.
 - Local cycle hashes recorded; redteam still passes.
 - Run approaching 05:00 ET stop target.
+
+## Cycle 18 update (~01:40 AM ET)
+- Implemented hashed lineage summary storage in CAS.
+- Added add_assoc synthetic recipe.
+- Cycle 18 recorded with redteam_passed=true.
+- Continuous loop active.
