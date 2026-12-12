@@ -60,3 +60,6 @@ All work fully cited and auditable. Repo: https://github.com/darbybailey/open-ll
 - Added add_assoc synthetic recipe.
 - Cycle 18 recorded with redteam_passed=true.
 - Continuous loop active.
+
+## Cycle 19 update
+- Fixed model birth, demonstrated derived artifact, redteam still passes.

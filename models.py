@@ -45,6 +45,5 @@ class ModelRegistry:
             origin_type="derived",
             parent_hashes=parent_hashes + data_hashes,
             kind="model_artifact",
-            method=method,
-            metadata={"parent_models": parent_hashes, "data_hashes": data_hashes},
+            metadata={"method": method, "parent_models": parent_hashes, "data_hashes": data_hashes},
         )

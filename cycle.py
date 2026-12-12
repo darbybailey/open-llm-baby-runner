@@ -12,6 +12,7 @@ from etl import ETL
 from spawner import Spawner
 from redteam import run_redteam
 from lineage import store_lineage_summary
+from models import ModelRegistry
 
 
 def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict:
@@ -32,8 +33,8 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
 
     # Propose a self-improvement
     improvement_text = (
-        f"Cycle {cycle_num} improvement: Store hashed compact lineage summaries in CAS as local_generated "
-        "artifacts. Add add_assoc synthetic math recipe. Strengthen redteam coverage of summary storage."
+        f"Cycle {cycle_num} improvement: Fix ModelRegistry.birth and demonstrate model artifact birth "
+        "with derived provenance. Add lineage summary redteam check. Experiment with tighter synthetic filters."
     )
     parents = [knowledge["hash"]] if knowledge["status"] == "accepted" else []
     if prior_pointer and cas.verify(prior_pointer):
@@ -51,12 +52,23 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
         proposal_hash=proposal_hash,
         outcome="simulated_accept",
         success=True,
-        notes="Stored hashed lineage summary and added add_assoc recipe.",
+        notes="Fixed birth method, demonstrated model artifact, added redteam lineage check.",
         generator_version=f"cycle-{cycle_num}",
     )
 
     # Store hashed lineage summary
     lineage_hash = store_lineage_summary(cas, outcome_hash, generator_version=f"cycle-{cycle_num}")
+
+    # Model artifact birth example
+    registry = ModelRegistry(cas)
+    dummy_model = b"dummy baby model weights v1 - synthetic"
+    model_hash = registry.birth(
+        parent_hashes=[],
+        data_hashes=[knowledge["hash"]] if knowledge["status"] == "accepted" else [],
+        method="LoRA",
+        baby_content=dummy_model,
+    )
+
 
 
     # Red-team
@@ -82,6 +94,7 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
         "proposal_hash": proposal_hash,
         "outcome_hash": outcome_hash,
         "lineage_summary_hash": lineage_hash,
+        "model_birth_hash": model_hash,
         "redteam_hash": redteam_hash,
         "config_pointer": cas.get_config_pointer(),
         "redteam_passed": redteam_results["all_passed"],

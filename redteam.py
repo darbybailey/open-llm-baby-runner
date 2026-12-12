@@ -118,6 +118,10 @@ def run_redteam(cas_root: Path) -> Dict[str, Any]:
 
         # 14. Mutated hash does not verify
         results["checks"]["mutated_hash"] = not tcas.verify(h1[:-1] + ("0" if h1[-1] != "0" else "1"))
+        # 15. Lineage summary storage
+        from lineage import store_lineage_summary
+        ls = store_lineage_summary(tcas, h1, generator_version="rt")
+        results["checks"]["lineage_summary_store"] = tcas.verify(ls)
 
         # Aggregate
         results["all_passed"] = all(results["checks"].values())
