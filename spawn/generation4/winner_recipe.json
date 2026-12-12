@@ -1,0 +1,19 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 14,
+    "embedding_dim": 14,
+    "hidden_dim": 48,
+    "vocab_size": 42
+  },
+  "curriculum": "drill4",
+  "generation": 4,
+  "learning_rate": 0.005,
+  "license": "MIT",
+  "parent_config": "gen3-d",
+  "parent_generation_baby_sha256": "04e54303b7605306939a87d48d380480d177fffed7fbec197bd1beadb867f076",
+  "seed": 89,
+  "selection": "capability gate: task accuracy on 200 held-out prompts > gen3 baseline; then accuracy-weighted fitness (docs/selection-rules.md)",
+  "winner": "gen4-j-c14e14h48-drill4"
+}
