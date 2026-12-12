@@ -33,8 +33,8 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
 
     # Propose a self-improvement
     improvement_text = (
-        f"Cycle {cycle_num} improvement: Add zero_mul_left synthetic. "
-        "Store explicit spawn recipe hash in outcome notes. Strengthen lineage summary with kind counts."
+        f"Cycle {cycle_num} improvement: Enhance lineage summary with kind_counts. "
+        "Add redteam check for mutated pointer history detection. Experiment with tighter multi-parent recipes."
     )
     parents = [knowledge["hash"]] if knowledge["status"] == "accepted" else []
     if prior_pointer and cas.verify(prior_pointer):
@@ -47,12 +47,31 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
         generator_version=f"cycle-{cycle_num}",
     )
 
-    # Record outcome (simulated accept)
+    # Generate a synthetic recipe and store it
+    synth = etl.generate_synthetic_math("mul_comm_simple")
+    recipe_content_hash = cas.store(
+        content=synth,
+        origin_type="local_generated",
+        parent_hashes=parents,
+        kind="synthetic_math",
+        generator="open-llm-baby-runner/etl",
+        generator_version=f"cycle-{cycle_num}",
+        metadata={"theorem": "mul_comm_simple"},
+    )
+    spawn_recipe_hash = spawner.make_spawn_recipe(
+        parent_model_hashes=[],
+        data_hashes=[recipe_content_hash],
+        notes=f"Recipe using mul_comm_simple for cycle {cycle_num}",
+        generator_version=f"cycle-{cycle_num}",
+    )
+
+    # Record outcome (simulated accept) with recipe hash
     outcome_hash = spawner.record_outcome(
         proposal_hash=proposal_hash,
         outcome="simulated_accept",
         success=True,
-        notes="Added zero_mul_left recipe, explicit recipe hash prep, lineage kind count enhancement.",
+        notes="CAS pointer history implemented; mul_comm_simple added; recipe_hash recorded in outcome.",
+        recipe_hash=spawn_recipe_hash,
         generator_version=f"cycle-{cycle_num}",
     )
 

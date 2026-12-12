@@ -51,16 +51,20 @@ class Spawner:
         outcome: str,
         success: bool,
         notes: str = "",
-        generator_version: str = "cycle-23",
+        recipe_hash: Optional[str] = None,
+        generator_version: str = "cycle-28",
     ) -> str:
         if not self.cas.verify(proposal_hash):
             raise ValueError("proposal_hash must be a verified existing hash")
+        if recipe_hash and not self.cas.verify(recipe_hash):
+            raise ValueError("recipe_hash must be verified if provided")
         payload = {
             "type": "spawn_outcome",
             "proposal_hash": proposal_hash,
             "outcome": outcome,
             "success": success,
             "notes": notes,
+            "recipe_hash": recipe_hash,
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }
         content = json.dumps(payload, sort_keys=True).encode()

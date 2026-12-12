@@ -33,6 +33,7 @@ class CAS:
         self.blobs.mkdir(parents=True, exist_ok=True)
         self.meta.mkdir(parents=True, exist_ok=True)
         self.pointer_file = self.root / "config_pointer.txt"
+        self.history_file = self.root / "config_pointer_history.txt"
 
     def _content_hash(self, content: bytes) -> str:
         compressed = gzip.compress(content)
@@ -53,6 +54,10 @@ class CAS:
         blob_path = self.blobs / f"{h}.gz"
         try:
             compressed = blob_path.read_bytes()
+            # Verify the address itself is the hash of the compressed blob
+            addr_check = hashlib.sha256(compressed).hexdigest()
+            if addr_check != h:
+                raise ValueError("blob address hash mismatch")
             raw = gzip.decompress(compressed)
             computed = hashlib.sha256(raw).hexdigest()
             if computed != rec.get("content_sha256"):
@@ -82,6 +87,23 @@ class CAS:
         if not self.verify(h):
             raise ValueError(f"cannot set config pointer to unverified hash {h}")
         self.pointer_file.write_text(h + "\n", encoding="utf-8")
+        # Append to history for audit and rollback depth
+        with open(self.history_file, "a", encoding="utf-8") as f:
+            f.write(h + "\n")
+
+    def get_pointer_history(self) -> list:
+        """Return list of historical config pointers (most recent last)."""
+        if not self.history_file.is_file():
+            return []
+        lines = self.history_file.read_text(encoding="utf-8").strip().splitlines()
+        return [ln.strip() for ln in lines if ln.strip() and self.verify(ln.strip())]
+
+    def rollback_to(self, h: str) -> None:
+        """Rollback config pointer to a previously verified historical hash."""
+        hist = self.get_pointer_history()
+        if h not in hist:
+            raise ValueError(f"hash {h} not in pointer history")
+        self.set_config_pointer(h)  # re-sets and re-appends (acceptable for audit)
 
     def store(
         self,

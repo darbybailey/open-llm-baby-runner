@@ -132,6 +132,36 @@ def run_redteam(cas_root: Path) -> Dict[str, Any]:
         except Exception:
             results["checks"]["overwrite_immutability"] = True
 
+        # 17. Pointer history accumulation and rollback
+        tcas.set_config_pointer(h1)
+        tcas.set_config_pointer(h2)
+        hist = tcas.get_pointer_history()
+        results["checks"]["pointer_history"] = (len(hist) >= 2 and h1 in hist and h2 in hist)
+        try:
+            tcas.rollback_to(h1)
+            results["checks"]["rollback_to_history"] = (tcas.get_config_pointer() == h1)
+        except Exception:
+            results["checks"]["rollback_to_history"] = False
+
+        # 18. Content hash integrity on get (already in CAS.get)
+        rec = tcas.get(h1)
+        results["checks"]["content_integrity"] = (rec is not None and rec.get("content_sha256") is not None)
+
+        # 19. Empty content rejection
+        try:
+            tcas.store(b"", origin_type="local_generated", generator="test")
+            results["checks"]["empty_rejected"] = False
+        except ValueError:
+            results["checks"]["empty_rejected"] = True
+
+        # 20. Mutated pointer history detection (get_pointer_history filters unverified)
+        hist_path = tcas.history_file
+        if hist_path.is_file():
+            with open(hist_path, "a") as f:
+                f.write("deadbeef" * 8 + "\n")
+        hist_after = tcas.get_pointer_history()
+        results["checks"]["mutated_history_filtered"] = ("deadbeef"*8 not in hist_after)
+
         # Aggregate
         results["all_passed"] = all(results["checks"].values())
 

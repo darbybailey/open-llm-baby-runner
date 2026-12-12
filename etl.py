@@ -128,10 +128,45 @@ class ETL:
                 "  · simp [Nat.add_succ]\n"
                 "-- Synthetic successor addition for tighter filter and nutrient diversity.\n"
             ),
+            "mul_succ": (
+                "theorem mul_succ : ∀ n m : Nat, n * Nat.succ m = n * m + n := by\n"
+                "  induction n\n"
+                "  · simp\n"
+                "  · simp [Nat.mul_succ, Nat.add_succ]\n"
+                "-- Synthetic multiplication successor for richer Peano nutrient.\n"
+            ),
+            "succ_mul": (
+                "theorem succ_mul : ∀ n m : Nat, Nat.succ n * m = n * m + m := by\n"
+                "  induction m\n"
+                "  · simp\n"
+                "  · simp [Nat.mul_succ, Nat.add_succ]\n"
+                "-- Synthetic left-successor multiplication.\n"
+            ),
+            "zero_mul_left": (
+                "theorem zero_mul_left : ∀ n : Nat, 0 * n = 0 := by\n"
+                "  induction n\n"
+                "  · simp\n"
+                "  · simp [Nat.mul_succ]\n"
+                "-- Synthetic left-multiplication by zero.\n"
+            ),
+            "add_comm_left": (
+                "theorem add_comm_left : ∀ n m : Nat, n + m = m + n := by\n"
+                "  induction m\n"
+                "  · simp\n"
+                "  · simp [Nat.add_succ]\n"
+                "-- Synthetic left-induction addition commutes (variant).\n"
+            ),
+            "mul_comm_simple": (
+                "theorem mul_comm_simple : ∀ n m : Nat, n * m = m * n := by\n"
+                "  induction n\n"
+                "  · simp\n"
+                "  · simp [Nat.mul_succ, Nat.add_comm]\n"
+                "-- Synthetic multiplication commutes for filter and lineage diversity.\n"
+            ),
         }
         content = templates.get(theorem, templates["addition_commutes"])
         if "theorem" not in content and "axiom" not in content:
             raise ValueError("synthetic recipe failed tight filter")
-        if len(content) < 50:
+        if len(content) < 80:
             raise ValueError("synthetic content too short for tight filter")
         return content.encode("utf-8")
