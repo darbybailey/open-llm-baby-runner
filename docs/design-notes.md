@@ -1,8 +1,7 @@
 # Design notes — construction lessons from solved-conjectures
 
-Draft for `docs/design-notes.md` on `overnight/goal-run`.
-Source studied 2026-12-11: https://github.com/1337isnot1337/solved-conjectures (MIT).
-Status: draft, not yet committed. Nothing here changes selection rules.
+Source studied 2026-12-11: https://github.com/1337isnot1337/solved-conjectures (MIT)
+at commit 68cd93d755cb0263d3aaec2acce9d6334cb2c87e. Nothing here changes selection rules.
 
 ## Why this repo
 
