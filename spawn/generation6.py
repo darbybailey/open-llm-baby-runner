@@ -23,7 +23,7 @@ Mechanisms:
 Gate (capability first, docs/selection-rules.md): task >= 55/200 on the
 same 200 held-out prompts as Gen4/Gen5 (match Gen5 winner) to replace
 Gen5. Among gate-passers fitness = (0.10+acc)*(gen5_held/held)*
-sqrt(gen5_params/params)*(tok_s/gen5_tok_s)^0.25. No pass => no winner,
+sqrt(gen5_params/params) (deterministic, no wall-clock term). No pass => no winner,
 Gen5 stays selected; the best smaller child (and best <6k child) are
 still reported honestly, with weights saved as best_smaller_* (NOT a
 winner). Every child records parents, mechanism, genes, epigenetics.
@@ -154,8 +154,7 @@ def main() -> int:
         entry["gate_pass"] = correct >= GATE_TASK
         entry["fitness"] = ((0.10 + acc)
                             * (gen5["held_out_loss_after"] / entry["held_out_loss_after"])
-                            * (gen5["parameter_count"] / entry["parameter_count"]) ** 0.5
-                            * (entry["tokens_per_sec"] / gen5["tokens_per_sec"]) ** 0.25)
+                            * (gen5["parameter_count"] / entry["parameter_count"]) ** 0.5)
         results.append(entry); babies[name] = (model, weights, entry)
         sha_to_bytes[entry["baby_sha256"]] = weights
         print(f"{name} [{mechanism}]: params={entry['parameter_count']} "
@@ -332,7 +331,7 @@ def main() -> int:
               "best_stretch_child_under_6000": best_stretch,
               "selection_rule": f"gate: task>={GATE_TASK}/200 and params<8000; "
                                 "fitness=(0.10+acc)*(gen5_held/held)*"
-                                "sqrt(gen5_params/params)*(tok_s/gen5_tok_s)^0.25; "
+                                "sqrt(gen5_params/params) (deterministic, no wall-clock term); "
                                 "no gate pass => no winner, gen5 stays, "
                                 "best smaller child reported",
               "benchmark": "median of 5x200 greedy batch-1 forwards after 30 warmup",

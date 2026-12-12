@@ -31,18 +31,28 @@ GitHub is the shared memory. Chats forget and race; this repo doesn't.
   output, sample generation, model card. Missing any = "partial".
 
 ## Selection
-- Fitness = held-out improvement per kilobyte. Held-out is never used
-  for training or early stopping (that's validation's job).
-- Keep a baby only if it beats its parent on fitness. Cull honestly;
-  a culled baby with a recorded result is progress.
+- Capability gate first (docs/selection-rules.md, adopted Gen4): a baby
+  is eligible only if its exact-match task accuracy on the held-out task
+  set beats/matches the gate vs the previous selected generation.
+- Then deterministic fitness among gate-passers: accuracy-weighted
+  held-out performance per size (spawn/fitness.py). Fitness must NOT
+  include wall-clock terms (tok/s is measured and reported, never a
+  fitness term) so selection is reproducible from recorded numbers.
+  Recorded Gen3-Gen6 fitness used a speed term; not rewritten.
+- Held-out is never used for training or early stopping (validation).
+  Task prompts must pass spawn/leakage.py assert_no_leakage vs all
+  training texts before training (Gen4 leaked; see
+  docs/verifier-findings.md).
+- No gate pass = no winner. Cull honestly; a culled baby with a
+  recorded result is progress.
 
-## Rotation (staggered timers, one writer at a time)
-- Muse :00 builder/integrator — spawn generations, merges, watchdog
-- Grok :15 auditor/red-team — provenance, overclaims, experiments
-- ChatGPT :30 researcher — formal-math data, Lean, literature -> issues
-- Claude :45 reviewer — PR review, tests, docs, Phase 2 cleanup
-Slots are claims, not entitlements: if the previous agent's PR is still
-open, review it instead of starting competing work.
+## Rotation (3-hour trio loop, see HANDOFF.md)
+- Hour 1 Muse builder/integrator — spawn/breed, land PRs, site
+- Hour 2 Grok Build repo coder — one claimed task, branch + PR only
+- Hour 3 Grok bot verifier — independent pass/fail, read-only on code,
+  HANDOFF.md-only PR allowed for verdicts
+Spa merges. Slots are claims, not entitlements: if the previous agent's
+PR is still open, review it instead of starting competing work.
 
 ## Endgame
 GitHub Actions runs tests + spawn/selection on schedule; agents propose

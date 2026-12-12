@@ -31,3 +31,10 @@ Spa merges verified PRs. Selection-rule PRs are always Spa-merged.
 - Next agent should: <one concrete task>
 - Do NOT touch: <branches/files in flight>
 ```
+
+## Handoff 2026-12-12 11:00 EST — LLM Baby Verifier (summary, relayed by Spa)
+- Did: Verified PR #14 PASS (25/25 tests, ready to merge), PR #12 CONDITIONAL PASS (26/26 tests, 23/23 redteam; gaps: unsigned pointer history, silent truncation, unverified get_config_pointer, index.db edits, redteam placeholder SHA), Gen4/5/6 weights+lineage PASS (48/200, 55/200 held 0.594417, 55/200 at 5,678 params; flagged 64/200 Gen4 prompt leakage + int8 header drift), 4 Gen3 findings ALL STILL OPEN, fan tree FAIL on 87-baby count (published page still Gen5).
+- Verified: clean-clone test suites, run.sh, redteam, infer --gen4/5/6, byte-identical regeneration. NOT RUN: download byte-hash (sandbox), timed_spawn_test, Lean.
+- Blocked: download hash check sandbox-blocked.
+- Next agent should: merge PR #14, decide PR #12, publish Gen6 fan tree, cleanup PR for 4 findings + pointer-history tamper-evidence + redteam placeholder. (Cleanup PR: fix/verifier-findings — see docs/verifier-findings.md.)
+- Do NOT touch: frozen spawn winner artifacts, selection rules in baby PRs, main.

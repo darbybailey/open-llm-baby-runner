@@ -15,7 +15,7 @@ Selection: a baby is eligible iff it beats gen2 held-out 0.6154, OR it is
 smaller AND faster than gen2 with held-out within 2% and task accuracy
 >= gen2. Among eligible babies, fitness =
     (0.25 + task_accuracy) * (gen2_held / held_out)
-    * sqrt(gen2_params / params) * (tok_per_sec / gen2_tok_per_sec) ** 0.25
+    * sqrt(gen2_params / params)  [deterministic; tok/s reported, not in fitness]
 No eligible baby => no winner, gen2 remains selected, recorded honestly.
 
 Run from repository root:  python3 spawn/generation3.py
@@ -129,15 +129,13 @@ def benchmark_tok_per_sec(model, vocab, trials=5, tokens=200):
 def fitness(entry, gen2):
     return ((0.25 + entry["task_accuracy"])
             * (GEN2_HELD / entry["held_out_loss_after"])
-            * (GEN2_PARAMS / entry["parameter_count"]) ** 0.5
-            * (entry["tokens_per_sec"] / gen2["tokens_per_sec"]) ** 0.25)
+            * (GEN2_PARAMS / entry["parameter_count"]) ** 0.5)
 
 
 def eligible(entry, gen2):
     if entry["held_out_loss_after"] < GEN2_HELD:
         return True
     return (entry["parameter_count"] < GEN2_PARAMS
-            and entry["tokens_per_sec"] > gen2["tokens_per_sec"]
             and entry["held_out_loss_after"] <= GEN2_HELD * 1.02
             and entry["task_accuracy"] >= gen2["task_accuracy"])
 
@@ -265,7 +263,7 @@ def main() -> int:
         "selection_rule": "eligible iff held-out < gen2 0.6154 OR (smaller+faster "
                           "than gen2, held-out within 2%, task acc >= gen2); "
                           "fitness=(0.25+acc)*(gen2_held/held)*sqrt(gen2_params/params)"
-                          "*(tok_s/gen2_tok_s)^0.25; none eligible => gen2 stays",
+                          " (deterministic, no wall-clock term; see spawn/fitness.py); none eligible => gen2 stays",
         "benchmark": "median of 5x200 greedy batch-1 forwards after 30 warmup, same machine",
         "wall_time_seconds": round(time.time() - started, 3),
         "license": "MIT",

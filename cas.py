@@ -87,6 +87,16 @@ class CAS:
                 updated_at TEXT
             )
         """)
+        self.db.execute("""
+            CREATE TABLE IF NOT EXISTS pointer_history_meta (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                length INTEGER NOT NULL,
+                head TEXT NOT NULL
+            )
+        """)
+        self.db.execute(
+            "INSERT OR IGNORE INTO pointer_history_meta (id, length, head) VALUES (1, 0, ?)",
+            ("0" * 64,))
         self.db.execute(
             "INSERT OR IGNORE INTO config_pointer (id, current_hash, updated_at) VALUES (1, NULL, ?)",
             (datetime.now(timezone.utc).isoformat(),)
@@ -198,12 +208,25 @@ class CAS:
                 return False
         except Exception:
             return False
-        # Revalidate provenance fields
+        # Revalidate provenance fields for every origin type, so direct
+        # index.db edits cannot launder provenance (verifier finding).
         if row["origin_type"] == "external":
             try:
                 self._validate_external(row["source_url"], row["commit_sha"], row["license"], row["verification_level"])
             except CitationError:
                 return False
+        elif row["origin_type"] == "local_generated":
+            if row["commit_sha"] or row["source_url"] or row["license"] or row["verification_level"]:
+                return False
+            if not row["generator"] or not row["generator_version"]:
+                return False
+        elif row["origin_type"] == "derived":
+            if row["commit_sha"] or row["source_url"] or row["license"] or row["verification_level"]:
+                return False
+            if not row["parent_hashes"] or not row["method"]:
+                return False
+        else:
+            return False
         return True
 
     def get(self, h: str) -> Optional[Dict[str, Any]]:
@@ -228,22 +251,62 @@ class CAS:
         rows = self.db.execute("SELECT * FROM refs ORDER BY created_at").fetchall()
         return [dict(r) for r in rows]
 
+    # Pointer history is hash-chained: each line is
+    # "<seq> <prev_entry_hash> <entry_hash> <pointer_hash>" where
+    # entry_hash = sha256(prev_entry_hash + pointer_hash). Length+head are
+    # anchored in index.db, so truncation/appending/forging a line is
+    # detected, never silently filtered (verifier conditional-pass gap).
+    def _history_entries(self):
+        if not self.history_file.is_file():
+            return []
+        entries = []
+        prev = "0" * 64
+        for i, line in enumerate(self.history_file.read_text(encoding="utf-8").splitlines()):
+            parts = line.split()
+            if len(parts) != 4:
+                raise ValueError(f"pointer history line {i} malformed/unchained; refusing to trust it")
+            seq, prev_hash, entry_hash, pointer = parts
+            if int(seq) != i or prev_hash != prev:
+                raise ValueError(f"pointer history chain broken at line {i}")
+            expect = hashlib.sha256((prev + pointer).encode()).hexdigest()
+            if entry_hash != expect:
+                raise ValueError(f"pointer history entry {i} hash mismatch (tampered)")
+            if not self.verify(pointer):
+                raise ValueError(f"pointer history entry {i} points at unverified hash")
+            entries.append(pointer)
+            prev = entry_hash
+        meta = self.db.execute(
+            "SELECT length, head FROM pointer_history_meta WHERE id = 1").fetchone()
+        if meta is not None and (meta["length"] != len(entries) or meta["head"] != prev):
+            raise ValueError("pointer history truncated or extended vs anchored length/head")
+        return entries
+
     def set_config_pointer(self, h: str) -> None:
         if not self.verify(h):
             raise ValueError("unverified hash")
+        entries = self._history_entries()  # raises if existing history tampered
+        prev = self._history_head() if entries else "0" * 64
+        entry = hashlib.sha256((prev + h).encode()).hexdigest()
+        with open(self.history_file, "a", encoding="utf-8") as f:
+            f.write(f"{len(entries)} {prev} {entry} {h}\n")
+        self.db.execute(
+            "UPDATE pointer_history_meta SET length = ?, head = ? WHERE id = 1",
+            (len(entries) + 1, entry))
         now = datetime.now(timezone.utc).isoformat()
         self.db.execute("UPDATE config_pointer SET current_hash = ?, updated_at = ? WHERE id = 1", (h, now))
         self.db.commit()
-        # Ported from main (Cycles 28-35): append-only pointer history.
-        with open(self.history_file, "a", encoding="utf-8") as f:
-            f.write(h + "\n")
+
+    def _history_head(self) -> str:
+        meta = self.db.execute(
+            "SELECT head FROM pointer_history_meta WHERE id = 1").fetchone()
+        return meta["head"] if meta else "0" * 64
 
     def get_pointer_history(self) -> List[str]:
-        """Historical config pointers, most recent last; unverified lines filtered."""
-        if not self.history_file.is_file():
-            return []
-        lines = self.history_file.read_text(encoding="utf-8").splitlines()
-        return [ln.strip() for ln in lines if ln.strip() and self.verify(ln.strip())]
+        """Historical config pointers, most recent last.
+
+        Raises ValueError on any tampering/truncation instead of silently
+        filtering lines."""
+        return self._history_entries()
 
     def rollback_to(self, h: str) -> None:
         """Roll pointer back to a hash that is in the verified history."""
@@ -262,13 +325,21 @@ class CAS:
             parent_hashes=hist[-1:],
             kind="pointer_history",
             generator="open-llm-baby-runner/cas",
-            generator_version="port-grok-main",
-            metadata={"length": len(hist)},
+            generator_version="hash-chained-v2",
+            metadata={"length": len(hist), "head": self._history_head()},
         )
 
     def get_config_pointer(self) -> Optional[str]:
         row = self.db.execute("SELECT current_hash FROM config_pointer WHERE id = 1").fetchone()
-        return row["current_hash"] if row else None
+        current = row["current_hash"] if row else None
+        if current is None:
+            return None
+        if not self.verify(current):
+            raise ValueError("config pointer is unverified (index.db tampered?)")
+        hist = self.get_pointer_history()
+        if hist and hist[-1] != current:
+            raise ValueError("config pointer does not match hash-chained history head")
+        return current
 
     def rollback_config(self, previous_hash: str) -> None:
         if not self.verify(previous_hash):
