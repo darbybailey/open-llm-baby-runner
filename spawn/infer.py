@@ -7,6 +7,8 @@ Usage:
     python3 spawn/infer.py --gen3-int8 "theorem add_2_3"
     python3 spawn/infer.py --gen4 "theorem add_2_3"   # generation 4 winner
     python3 spawn/infer.py --gen4-int8 "theorem add_2_3"
+    python3 spawn/infer.py --gen5 "theorem add_2_3"   # generation 5 bred winner
+    python3 spawn/infer.py --gen5-int8 "theorem add_2_3"
     python3 spawn/infer.py --weights path/to.b64 "theorem add_2_3"
 """
 import base64, json, sys
@@ -30,6 +32,12 @@ def main() -> int:
     if "--gen4-int8" in args:
         args.remove("--gen4-int8")
         weights, int8 = SPAWN_DIR / "generation4/winner_weights_int8.b64", True
+    if "--gen5" in args:
+        args.remove("--gen5")
+        weights = SPAWN_DIR / "generation5/winner_weights.b64"
+    if "--gen5-int8" in args:
+        args.remove("--gen5-int8")
+        weights, int8 = SPAWN_DIR / "generation5/winner_weights_int8.b64", True
     if "--weights" in args:
         i = args.index("--weights")
         weights = Path(args[i + 1]); del args[i:i + 2]
