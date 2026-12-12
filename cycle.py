@@ -33,8 +33,8 @@ def run_cycle(cycle_num: int, cas_root: Path, prior_pointer: str = None) -> dict
 
     # Propose a self-improvement
     improvement_text = (
-        f"Cycle {cycle_num} improvement: Enhance lineage summary with kind_counts. "
-        "Add redteam check for mutated pointer history detection. Experiment with tighter multi-parent recipes."
+        f"Cycle {cycle_num} improvement: Experiment with multi-parent synthetic data hashes in spawn recipes. "
+        "Update README status. Continue redteam on address verification and history."
     )
     parents = [knowledge["hash"]] if knowledge["status"] == "accepted" else []
     if prior_pointer and cas.verify(prior_pointer):

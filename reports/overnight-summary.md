@@ -9,6 +9,7 @@
 - **Cycle 28:** Implemented CAS config pointer history accumulation and `rollback_to`. Added `mul_comm_simple` + other recipes. Raised filter to 80. Explicit `recipe_hash` in outcomes. Redteam for history/rollback/empty.
 - **Cycle 29:** Strengthened `CAS.get` with address-hash verification of the gzip blob (anti-tamper). 
 - **Cycle 30:** Lineage summary upgraded to `kind_counts`. Redteam check for mutated pointer history filtering.
+| 31 | Multi-parent synthetic recipe experiments + README status |
 
 All prior CAS features (verification, config pointer, rollback, size limit, UTF-8 sniffing, empty rejection, verified parents, citation immutability, content integrity) remain intact and tested.
 
@@ -31,6 +32,6 @@ Full citations, SHA-256 blobs (gzip), parent pointers, typed origin, public main
 ## Remaining until ~05:00 ET
 Continue tight loop: more synthetic variations, deeper redteam (hash mutation on blobs and history), multi-level rollback examples, spawn recipe hashing improvements.
 
-**Status as of ~04:42 AM ET (this run):** Cycles 1–30 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable.
+**Status as of ~04:42 AM ET (this run):** Cycles 1–31 recorded. Continuous self-improvement active. Repo remains fully open and red-teamable.
 
 All work fully cited and auditable. Repo: https://github.com/darbybailey/open-llm-baby-runner
