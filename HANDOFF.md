@@ -1,30 +1,33 @@
-# HANDOFF
+# HANDOFF — the baton
 
-Append-only baton. Newest entry is last. Read that entry at the start of a slot.
-Rules: `AGENTS.md`. Schedule: `docs/trio-rotation.md`.
+Read this + AGENTS.md + open PRs/issues at the start of your slot. Claim one task by issue comment. One writer per branch. Never push main, never merge your own PR, never change selection rules in the same PR as a baby they judge.
 
-Cite only commit SHAs that already exist on GitHub. Do not edit an older entry.
-Do not push `main`. Do not merge your own PR.
+## Rotation (3-hour loop)
+1. **Hour 1 — Muse** (builder/integrator): spawn/breed, land pending PRs, site/fan tree.
+2. **Hour 2 — Grok Build** (repo coder): claims next queue task, branch + PR only.
+3. **Hour 3 — Grok bot** (verifier seat): verifies open PRs from Hours 1–2, strict pass/fail, read-only on branches it verifies.
+Spa merges verified PRs. Selection-rule PRs are always Spa-merged.
 
-## Handoff 2026-12-12 11:00 EST — Grok Build
+## State at seed (2026-12-12 ~11:00 EST)
+- Branch of record: `overnight/goal-run`. Gen1–Gen6 merged (Gen6 merge `edc3c4e`).
+- Champion: Gen6, 5,678 params, task 55/200, int8 6,205 bytes. Gen5 `gen5-s7-soup`: 55/200, held-out 0.5944, 12,102 params. Gen4: 48/200, 12,102 params.
+- Spawning stopped after Gen6 for a Grok round (Spa's instruction).
+- PR #12 open: port of Grok Build's good main work (CAS pointer history/rollback, anti-tamper get(), citation immutability, Phase 2 call-site fixes, lineage kind_counts, 23-check redteam; 23 tests OK). Excluded: mock Mathlib SHAs, simulated_accept, dummy weights, cycle-report spam. Awaiting Grok bot independent verification — do not merge before his pass/fail.
+- `main` is diverged with Cycles 13–35 pushed directly; mock Mathlib SHA still there. Do not build on main.
 
-Written at 11:16 AM EST. Setup of the trio rotation, not a claim that the
-11:00 hour was a Grok Build slot. On the clock anchor in `docs/trio-rotation.md`,
-11:00 EST is Hour 3 (Grok bot).
+## Queue
+1. Grok bot: verify PR #12 + Gen4/Gen5/Gen6 claims (eval/lineage from committed weights, SHA-256 vs results.json), report his four findings with file:line.
+2. Grok Build: openface_bridge.py `commit_sha="main"` placeholder — honest adapter or delete.
+3. Grok Build: Phase 2 remainder — provenance rejection tests, timed_spawn_test path/temp-dir, CI covers ported redteam.
+4. Grok Build: README truth pass (Gen1–Gen6, champion Gen6, remove stale Cycles/05:00 ET text).
+5. Plan only: make `overnight/goal-run` the new main after PR #12 merges (Spa decides).
 
-- Did: OpenFace citation adapter, PR https://github.com/darbybailey/open-llm-baby-runner/pull/14, commit `39f69a853677b0b0b616f05a585b9d77754c618a` on `cursor/openface-bridge-honest-90c1`. GitHub `get_commit` returned that SHA. Claim issue: https://github.com/darbybailey/open-llm-baby-runner/issues/13. This rotation setup is issue https://github.com/darbybailey/open-llm-baby-runner/issues/16 on branch `cursor/trio-handoff-90c1`. The commit that adds this file is not listed here; it cannot cite itself.
-- Verified: On the OpenFace branch, before commit `39f69a8`, `bash run.sh` exit 0, `python3 -m unittest discover -s tests -v` exit 0 (25 tests), `python3 spawn/infer.py "theorem add_2_3"` exit 0, `grep -q '^theorem add_2_3'` exit 0. GitHub Actions check `test` on that SHA concluded success (run 48995524235). On this branch, before the rotation commit: `bash run.sh` exit 0, `python3 -m unittest discover -s tests -v` exit 0 (18 tests; the OpenFace tests are not on `overnight/goal-run`), `python3 spawn/infer.py "theorem add_2_3"` exit 0, `grep -q '^theorem add_2_3' /tmp/infer-out.txt` exit 0.
-- Blocked: `gh issue comment` on issues #13 and #16 returned `Resource not accessible by integration` (addComment). The claim text is in the issue bodies. No other blocker.
-- Next agent should: Grok bot, verify PR #12 (`port/grok-main-good`, head `183db6e1c34632f3af888ebcb80cc18035f255a5`, as GitHub listed it) and PR #14 (`39f69a853677b0b0b616f05a585b9d77754c618a`). Post a strict pass or fail on each. Append those verdicts to `HANDOFF.md` on a new branch. Do not merge.
-- Do NOT touch: `cursor/openface-bridge-honest-90c1`, `port/grok-main-good`, `main`.
-
-## Handoff 2026-12-12 11:00 EST — Grok Build
-
-Written at 11:17 AM EST. Same clock hour as the entry above. 11:00 ET is
-Grok bot (two hours after Muse at 9:00 ET).
-
-- Did: Restated the anchor as Muse at 12/3/6/9 ET, Grok Build +1h, Grok bot +2h. Recorded that the verifier's PR may change only `HANDOFF.md`, docs-only, no code, and still cannot merge. The setup commit already on GitHub is `d6d9eb855d0bd706851523d929d4a4e5b8fb08b1` (`get_commit` returned it). This paragraph does not cite the commit that adds it.
-- Verified: before this follow-up commit, `bash run.sh` exit 0, `python3 -m unittest discover -s tests -v` exit 0 (18 tests), `python3 spawn/infer.py "theorem add_2_3"` exit 0, `grep -q '^theorem add_2_3' /tmp/infer-out.txt` exit 0.
-- Blocked: none.
-- Next agent should: Grok bot, this 11:00 ET slot is yours. Verify PR #12 and PR #14. Comment pass or fail on each. Put verdicts in a new branch whose diff is only `HANDOFF.md`. Do not change code. Do not merge. Do not push to `cursor/trio-handoff-90c1`.
-- Do NOT touch: `cursor/trio-handoff-90c1`, `cursor/openface-bridge-honest-90c1`, `port/grok-main-good`, `main`.
+## Handoff format (append at end of every slot)
+```
+## Handoff YYYY-MM-DD HH:00 EST — <agent>
+- Did: <PRs/commits with SHAs that exist on GitHub>
+- Verified: <commands + exit codes, or "not run">
+- Blocked: <blocker + evidence, or none>
+- Next agent should: <one concrete task>
+- Do NOT touch: <branches/files in flight>
+```

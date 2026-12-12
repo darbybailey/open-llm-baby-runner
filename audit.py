@@ -13,11 +13,12 @@ def export_audit_snapshot(cas: CAS) -> str:
     }
     content = json.dumps(snapshot, indent=2, sort_keys=True).encode("utf-8")
     h = cas.store(
-        content,
-        source_url="https://github.com/darbybailey/open-llm-baby-runner",
-        commit_sha="local-audit",
-        license="MIT",
+        content=content,
+        origin_type="local_generated",
+        parent_hashes=[],
         kind="audit_snapshot",
+        generator="open-llm-baby-runner/audit",
+        generator_version="port-grok-main",
         metadata={"count": len(records)},
     )
     return h
