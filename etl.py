@@ -121,10 +121,17 @@ class ETL:
                 "  · simp [Nat.mul_succ]\n"
                 "-- Synthetic multiplication by zero for filter expansion.\n"
             ),
+            "succ_add": (
+                "theorem succ_add : ∀ n m : Nat, Nat.succ n + m = Nat.succ (n + m) := by\n"
+                "  induction m\n"
+                "  · simp\n"
+                "  · simp [Nat.add_succ]\n"
+                "-- Synthetic successor addition for tighter filter and nutrient diversity.\n"
+            ),
         }
         content = templates.get(theorem, templates["addition_commutes"])
         if "theorem" not in content and "axiom" not in content:
             raise ValueError("synthetic recipe failed tight filter")
-        if len(content) < 40:
+        if len(content) < 50:
             raise ValueError("synthetic content too short for tight filter")
         return content.encode("utf-8")
