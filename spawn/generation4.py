@@ -5,7 +5,7 @@ Capability gate first: a baby is eligible only if exact-match task
 accuracy on the expanded 200-prompt held-out task set strictly beats the
 Gen3 winner measured on that same set. Among gate-passers, fitness =
     (0.10 + task_accuracy) * (gen3_held / held_out)
-    * sqrt(gen3_params / params) * (tok_per_sec / gen3_tok_per_sec) ** 0.25
+    * sqrt(gen3_params / params)  [deterministic; tok/s reported, not in fitness]
 No gate pass => no winner, Gen3 remains selected, litter culled honestly.
 
 Held-out task prompts use only second-operand-0 combinations (bucket 0),
@@ -231,8 +231,7 @@ def main() -> int:
         entry["gate_pass"] = acc > g3_acc
         entry["fitness"] = ((0.10 + acc)
                             * (gen3["held_out_loss_after"] / entry["held_out_loss_after"])
-                            * (GEN3_PARAMS / entry["parameter_count"]) ** 0.5
-                            * (entry["tokens_per_sec"] / gen3["tokens_per_sec"]) ** 0.25)
+                            * (GEN3_PARAMS / entry["parameter_count"]) ** 0.5)
         results.append(entry)
         babies[name] = (model, weights, entry)
         print(f"{name}: params={entry['parameter_count']} "
@@ -310,7 +309,7 @@ def main() -> int:
         "selected_winner": selected,
         "selection_rule": "gate: task accuracy (200 held-out prompts) > gen3 "
                           "baseline; fitness=(0.10+acc)*(gen3_held/held)*"
-                          "sqrt(gen3_params/params)*(tok_s/gen3_tok_s)^0.25; "
+                          "sqrt(gen3_params/params) (deterministic, no wall-clock term); "
                           "no gate pass => no winner, gen3 stays",
         "benchmark": "median of 5x200 greedy batch-1 forwards after 30 warmup",
         "wall_time_seconds": round(time.time() - started, 3),

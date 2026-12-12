@@ -17,7 +17,7 @@
 Gate (docs/selection-rules.md, capability first): task >= 48/200 on the
 same 200 held-out prompts as Gen4 (keep Gen4 capability). Among
 gate-passers fitness = (0.10+acc)*(gen4_held/held)*sqrt(gen4_params/
-params)*(tok_s/gen4_tok_s)^0.25 — target: recover size/held-out vs
+params) (deterministic, no wall-clock term) — target: recover size/held-out vs
 Gen4 (12,102 params, held-out 0.6995). No pass => no winner, Gen4 stays.
 
 Every child records both parents, mechanism, alpha/genes, and
@@ -256,8 +256,7 @@ def main() -> int:
         entry["gate_pass"] = correct >= GATE_TASK
         entry["fitness"] = ((0.10 + acc)
                             * (gen4["held_out_loss_after"] / entry["held_out_loss_after"])
-                            * (gen4["parameter_count"] / entry["parameter_count"]) ** 0.5
-                            * (entry["tokens_per_sec"] / gen4["tokens_per_sec"]) ** 0.25)
+                            * (gen4["parameter_count"] / entry["parameter_count"]) ** 0.5)
         results.append(entry); babies[name] = (model, weights, entry)
         print(f"{name} [{mechanism}]: params={entry['parameter_count']} "
               f"held={entry['held_out_loss_after']:.4f} task={correct}/200 "
@@ -421,7 +420,7 @@ def main() -> int:
               "selected_winner": selected,
               "selection_rule": f"gate: task>={GATE_TASK}/200; fitness="
                                 "(0.10+acc)*(gen4_held/held)*"
-                                "sqrt(gen4_params/params)*(tok_s/gen4_tok_s)^0.25; "
+                                "sqrt(gen4_params/params) (deterministic, no wall-clock term); "
                                 "no gate pass => no winner, gen4 stays",
               "benchmark": "median of 5x200 greedy batch-1 forwards after 30 warmup",
               "wall_time_seconds": round(time.time() - started, 3),

@@ -37,10 +37,11 @@ class TestPortedFromMain(unittest.TestCase):
             self.cas.rollback_to("0" * 64)
         hist_hash = self.cas.hash_pointer_history()
         self.assertTrue(self.cas.verify(hist_hash))
-        # mutated history lines are filtered, not trusted
+        # mutated history is rejected by hash chain, not silently filtered
         with open(self.cas.history_file, "a") as f:
             f.write("deadbeef" * 8 + "\n")
-        self.assertNotIn("deadbeef" * 8, self.cas.get_pointer_history())
+        with self.assertRaises(ValueError):
+            self.cas.get_pointer_history()
 
     def test_get_anti_tamper(self):
         h = local(self.cas, b"original")

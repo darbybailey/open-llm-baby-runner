@@ -33,14 +33,12 @@ def run_redteam(cas_root: Path) -> Dict[str, Any]:
         except CitationError:
             results["checks"]["commit_sha_length"] = True
 
-        # 3. Valid external store
-        valid_sha = "a" * 40
+        # 3. Valid store. Honest local_generated: this harness has no
+        # external source, so it must not invent an external commit SHA.
         h1 = tcas.store(
             b"valid knowledge",
-            origin_type="external",
-            source_url="https://github.com/leanprover-community/mathlib4",
-            commit_sha=valid_sha,
-            license="Apache-2.0", verification_level="asserted",
+            origin_type="local_generated",
+            generator="redteam", generator_version="rt",
             kind="knowledge",
         )
         results["checks"]["valid_store"] = tcas.verify(h1)
@@ -49,10 +47,8 @@ def run_redteam(cas_root: Path) -> Dict[str, Any]:
         try:
             tcas.store(
                 b"valid knowledge",
-                origin_type="external",
-                source_url="https://evil.example",
-                commit_sha=valid_sha,
-                license="Apache-2.0", verification_level="asserted",
+                origin_type="local_generated",
+                generator="evil", generator_version="rt",
             )
             results["checks"]["citation_immutability"] = False
         except ValueError:
@@ -61,10 +57,9 @@ def run_redteam(cas_root: Path) -> Dict[str, Any]:
         # 5. Same citation allowed (returns same hash)
         h1b = tcas.store(
             b"valid knowledge",
-            origin_type="external",
-            source_url="https://github.com/leanprover-community/mathlib4",
-            commit_sha=valid_sha,
-            license="Apache-2.0", verification_level="asserted",
+            origin_type="local_generated",
+            generator="redteam", generator_version="rt",
+            kind="knowledge",
         )
         results["checks"]["same_content_same_hash"] = (h1 == h1b)
 
@@ -154,13 +149,17 @@ def run_redteam(cas_root: Path) -> Dict[str, Any]:
         except ValueError:
             results["checks"]["empty_rejected"] = True
 
-        # 20. Mutated pointer history detection (get_pointer_history filters unverified)
+        # 20. Mutated pointer history detection: hash chain must reject it,
+        # not silently filter/truncate.
         hist_path = tcas.history_file
         if hist_path.is_file():
             with open(hist_path, "a") as f:
                 f.write("deadbeef" * 8 + "\n")
-        hist_after = tcas.get_pointer_history()
-        results["checks"]["mutated_history_filtered"] = ("deadbeef"*8 not in hist_after)
+        try:
+            tcas.get_pointer_history()
+            results["checks"]["mutated_history_filtered"] = False
+        except ValueError:
+            results["checks"]["mutated_history_filtered"] = True
 
         # Aggregate
         results["all_passed"] = all(results["checks"].values())

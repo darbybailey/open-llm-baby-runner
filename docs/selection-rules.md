@@ -21,17 +21,23 @@ first.
    generation package) strictly beats the previous selected generation's
    task rate measured on that same set. Report counts (e.g. 41/200),
    not just rates.
-2. **Then fitness.** Among gate-passers only, fitness is
-   accuracy-weighted held-out performance per kilobyte plus speed:
-   higher task accuracy, lower held-out loss, smaller weights, and
-   higher tokens/sec all increase fitness. The exact formula is stated
-   in the generation script and results before selection is claimed.
+2. **Then fitness.** Among gate-passers only, fitness is deterministic
+   accuracy-weighted held-out performance per size (spawn/fitness.py):
+   higher task accuracy, lower held-out loss, and smaller weights
+   increase fitness. Tokens/sec is measured and reported but is NOT a
+   fitness term (wall-clock terms make selection irreproducible;
+   verifier finding, Gen3-Gen6 recorded fitness included one and is
+   not rewritten). The exact formula is stated in the generation
+   script and results before selection is claimed.
 3. **No pass = no winner.** If no baby passes the gate, the litter is
    culled honestly, the table is published, and the previous generation
    remains selected. That is a result, not a failure to hide.
 4. **Held-out discipline.** The held-out loss set and held-out task
    prompts are never trained on and never used for early stopping
-   (validation does that). Held-out loss is reported before/after on the
+   (validation does that). Before training, generation scripts must
+   pass spawn/leakage.py assert_no_leakage(task prompts, all training
+   texts incl. curricula) — Gen4 leaked 32/200 verbatim (see
+   docs/verifier-findings.md). Held-out loss is reported before/after on the
    same untouched set as previous generations for comparability.
 5. **Evidence.** A selected baby ships parent hash, recipe, data hashes,
    training metrics, weights + SHA-256, int8 export with measured delta,
