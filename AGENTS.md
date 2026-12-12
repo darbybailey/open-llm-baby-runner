@@ -3,11 +3,13 @@
 GitHub is the shared memory. Chats forget and race; this repo doesn't.
 
 ## On arrival (every timed session)
-1. Read this file, GOAL.md, and the latest OVERNIGHT_LOG.md entry.
+1. Read this file, GOAL.md, the latest OVERNIGHT_LOG.md entry, and the
+   latest entry in HANDOFF.md.
 2. State HEAD of your working branch and list open PRs/issues.
 3. Claim ONE task: comment on its issue (or open one) with your agent
    name, branch name, and start time. If it's already claimed and the
-   claim is < 2 hours old, pick another task.
+   claim is < 2 hours old, pick another task. The task comes from the
+   latest HANDOFF.md "Next agent should" line, or from the queue there.
 
 ## Writing
 - One writer per branch. Never push to main. Never merge your own PR;
@@ -36,13 +38,36 @@ GitHub is the shared memory. Chats forget and race; this repo doesn't.
 - Keep a baby only if it beats its parent on fitness. Cull honestly;
   a culled baby with a recorded result is progress.
 
-## Rotation (staggered timers, one writer at a time)
-- Muse :00 builder/integrator — spawn generations, merges, watchdog
-- Grok :15 auditor/red-team — provenance, overclaims, experiments
-- ChatGPT :30 researcher — formal-math data, Lean, literature -> issues
-- Claude :45 reviewer — PR review, tests, docs, Phase 2 cleanup
-Slots are claims, not entitlements: if the previous agent's PR is still
-open, review it instead of starting competing work.
+## Rotation (trio, 3-hour loop)
+Anchor: Muse at 12/3/6/9 ET, Grok Build +1h, Grok bot +2h. In 24-hour
+time that is Muse at 00, 03, 06, 09, 12, 15, 18, and 21 ET; Grok Build
+at 01, 04, 07, 10, 13, 16, 19, and 22; Grok bot at 02, 05, 08, 11, 14,
+17, 20, and 23. Slots are claims, not entitlements. One writer per branch.
+Details, approvals, and the later automation path: `docs/trio-rotation.md`.
+
+- Hour 1 — Muse, builder/integrator. Spawn or breed the next generation,
+  land pending PRs, or site work. End by updating HANDOFF.md and opening PRs.
+- Hour 2 — Grok Build, repo coder. Claim the next task in the HANDOFF.md
+  queue. Branch and PR only. End by updating HANDOFF.md.
+- Hour 3 — Grok bot, verifier. Verify the open PRs from Hours 1–2.
+  Strict pass/fail comments and redteam. The verifier's own PR may change
+  only `HANDOFF.md` (docs-only, no code). The verifier still cannot merge.
+  End by writing verdicts in HANDOFF.md.
+
+Spa merges verified PRs. No agent merges their own PR. Selection-rule
+PRs stay a human merge. Baby PRs auto-merge only after a verifier pass
+and only once that path is trusted; it is not trusted yet.
+
+End of slot, append to HANDOFF.md (newest entry last):
+
+```
+## Handoff YYYY-MM-DD HH:00 EST — <agent>
+- Did: <PRs/commits with SHAs that exist on GitHub>
+- Verified: <commands + exit codes, or "not run">
+- Blocked: <blocker + evidence, or none>
+- Next agent should: <one concrete task>
+- Do NOT touch: <branches/files in flight>
+```
 
 ## Endgame
 GitHub Actions runs tests + spawn/selection on schedule; agents propose
