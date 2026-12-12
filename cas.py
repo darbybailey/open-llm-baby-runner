@@ -24,6 +24,12 @@ VALID_SPDX = {
     "Unlicense", "CC0-1.0", "MPL-2.0", "CC-BY-4.0"
 }
 SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
+# Ported from main (Cycles 15-35): content-type sniffing. Binary kinds
+# (weights/parents/artifacts) may be non-UTF-8; text kinds may not.
+BINARY_KINDS = {"binary", "model", "weights", "blob", "model_weights", "model_artifact"}
+
+def _is_binary_kind(kind: str) -> bool:
+    return kind in BINARY_KINDS or kind.startswith("model_parent")
 
 class CitationError(ValueError):
     pass
@@ -35,6 +41,7 @@ class CAS:
         self.root = Path(root)
         self.blob_dir = self.root / "blobs"
         self.blob_dir.mkdir(parents=True, exist_ok=True)
+        self.history_file = self.root / "config_pointer_history.txt"
         self.db_path = self.root / "index.db"
         self.db = sqlite3.connect(self.db_path)
         self.db.row_factory = sqlite3.Row
@@ -130,17 +137,32 @@ class CAS:
 
         if not isinstance(content, bytes):
             raise TypeError("content must be bytes")
+        if len(content) == 0:
+            raise ValueError("empty content rejected")
         if len(content) > 10 * 1024 * 1024:
             raise ValueError("content exceeds 10 MiB prototype limit")
+        if not _is_binary_kind(kind):
+            try:
+                content.decode("utf-8")
+            except UnicodeDecodeError:
+                raise ValueError("non-UTF-8 content rejected for non-binary kind")
 
         for ph in (parent_hashes or []):
             if not self.verify(ph):
                 raise ValueError(f"parent {ph} not verified")
 
         h = hashlib.sha256(content).hexdigest()
-        existing = self.db.execute("SELECT origin_type FROM refs WHERE hash = ?", (h,)).fetchone()
-        if existing and existing["origin_type"] != origin_type:
-            raise CitationError("content already stored with different provenance; provenance is immutable")
+        existing = self.db.execute("SELECT * FROM refs WHERE hash = ?", (h,)).fetchone()
+        if existing:
+            # Ported from main: differing citation on identical content is
+            # rejected, not silently ignored (provenance is immutable).
+            checks = {"origin_type": origin_type, "source_url": source_url,
+                      "commit_sha": commit_sha, "license": license,
+                      "verification_level": verification_level, "generator": generator}
+            for field, new_val in checks.items():
+                if existing[field] != new_val:
+                    raise CitationError(
+                        f"content already stored with different {field}; provenance is immutable")
 
         path = self.blob_dir / h
         if not path.exists():
@@ -162,6 +184,8 @@ class CAS:
         return h
 
     def verify(self, h: str) -> bool:
+        if not h or not isinstance(h, str) or len(h) != 64:
+            return False
         row = self.db.execute("SELECT * FROM refs WHERE hash = ?", (h,)).fetchone()
         if not row or row["origin_type"] in (None, "quarantined"):
             return False
@@ -183,10 +207,16 @@ class CAS:
         return True
 
     def get(self, h: str) -> Optional[Dict[str, Any]]:
+        # Ported from main: anti-tamper re-verify on read. A mutated blob
+        # must not be served under its old address.
+        if not self.verify(h):
+            return None
         row = self.db.execute("SELECT * FROM refs WHERE hash = ?", (h,)).fetchone()
         if not row:
             return None
         d = dict(row)
+        d["hash"] = h
+        d["content_sha256"] = h
         d["parent_hashes"] = [p for p in (d.get("parent_hashes") or "").split(",") if p]
         try:
             d["metadata"] = json.loads(d.get("metadata") or "{}")
@@ -204,6 +234,37 @@ class CAS:
         now = datetime.now(timezone.utc).isoformat()
         self.db.execute("UPDATE config_pointer SET current_hash = ?, updated_at = ? WHERE id = 1", (h, now))
         self.db.commit()
+        # Ported from main (Cycles 28-35): append-only pointer history.
+        with open(self.history_file, "a", encoding="utf-8") as f:
+            f.write(h + "\n")
+
+    def get_pointer_history(self) -> List[str]:
+        """Historical config pointers, most recent last; unverified lines filtered."""
+        if not self.history_file.is_file():
+            return []
+        lines = self.history_file.read_text(encoding="utf-8").splitlines()
+        return [ln.strip() for ln in lines if ln.strip() and self.verify(ln.strip())]
+
+    def rollback_to(self, h: str) -> None:
+        """Roll pointer back to a hash that is in the verified history."""
+        if h not in self.get_pointer_history():
+            raise ValueError(f"hash {h} not in pointer history")
+        self.set_config_pointer(h)
+
+    def hash_pointer_history(self) -> Optional[str]:
+        """Store pointer history itself as a local_generated CAS artifact."""
+        hist = self.get_pointer_history()
+        if not hist:
+            return None
+        return self.store(
+            content="\n".join(hist).encode("utf-8"),
+            origin_type="local_generated",
+            parent_hashes=hist[-1:],
+            kind="pointer_history",
+            generator="open-llm-baby-runner/cas",
+            generator_version="port-grok-main",
+            metadata={"length": len(hist)},
+        )
 
     def get_config_pointer(self) -> Optional[str]:
         row = self.db.execute("SELECT current_hash FROM config_pointer WHERE id = 1").fetchone()

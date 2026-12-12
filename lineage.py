@@ -32,14 +32,29 @@ def summarize_lineage(cas: CAS, start_hash: str) -> str:
     tree = dump_lineage(cas, start_hash, max_depth=4)
     summary = {
         "root": start_hash[:16],
-        "kinds": [],
+        "kind_counts": {},
         "depth_estimate": 0,
     }
     def collect(node, d=0):
         summary["depth_estimate"] = max(summary["depth_estimate"], d)
         if "kind" in node:
-            summary["kinds"].append(node["kind"])
+            k = node["kind"]
+            summary["kind_counts"][k] = summary["kind_counts"].get(k, 0) + 1
         for p in node.get("parents", []):
             collect(p, d+1)
     collect(tree)
     return json.dumps(summary, sort_keys=True)
+
+def store_lineage_summary(cas: CAS, start_hash: str, generator_version: str = "port-grok-main") -> str:
+    """Store a compact lineage summary as a local_generated artifact in CAS."""
+    summary_str = summarize_lineage(cas, start_hash)
+    content = summary_str.encode("utf-8")
+    return cas.store(
+        content=content,
+        origin_type="local_generated",
+        parent_hashes=[start_hash] if cas.verify(start_hash) else [],
+        kind="lineage_summary",
+        generator="open-llm-baby-runner/lineage",
+        generator_version=generator_version,
+        metadata={"root_preview": start_hash[:16]},
+    )
