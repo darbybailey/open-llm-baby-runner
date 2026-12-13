@@ -1,0 +1,891 @@
+{
+  "schema": "llm-baby-library/v1",
+  "generated": "2026-12-13",
+  "entry_count": 47,
+  "policy": "Weights not in git. Catalog+hashes+links. Verify license+hash at enrollment.",
+  "entries": [
+    {
+      "name": "gen1-firstborn",
+      "family": "llm-baby",
+      "params": 60474,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~236KB float32",
+      "strengths": "held-out 3.7463->0.6573; grammar",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "bec139d3891d0802d138692c44c212956607f0272e8c5bf171cd9f82ae34b69f",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "gen2-h-small-context16-hidden64",
+      "family": "llm-baby",
+      "params": 19850,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~77KB float32",
+      "strengths": "held-out 0.6154",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "ba0fbee2a36548caca11ce1814b0a8c1f2c78c6bd50f6f5f5af2c415ace83e6c",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "gen3-f-c16e12h32",
+      "family": "llm-baby",
+      "params": 8066,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~31KB float32",
+      "strengths": "held-out 0.6027, 56k tok/s",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "04e54303b7605306939a87d48d380480d177fffed7fbec197bd1beadb867f076",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "gen4-j-c14e14h48-drill4",
+      "family": "llm-baby",
+      "params": 12102,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~47KB float32",
+      "strengths": "task 48/200 v1, 53/200 v2",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "0af277615046725921af91ca2bed91a4a4db8adebb98830b22abb6ce6b405d7e",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "gen5-s7-soup-j-j2-a90-baseft",
+      "family": "llm-baby",
+      "params": 12102,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~47KB float32",
+      "strengths": "task 55/200 v1, 58/200 v2, soup",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "gen6-d2-distill-c12e10h32-stretch",
+      "family": "llm-baby",
+      "params": 5678,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~22KB float32",
+      "strengths": "task 60/200 v2, int8 6205B",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "gen7-i1-identity-c10e10h32",
+      "family": "llm-baby",
+      "params": 5038,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~19KB float32",
+      "strengths": "task 109/200 v2, int8 121/200",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "gen8-a3-distill-c16e16h64",
+      "family": "llm-baby",
+      "params": 19850,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~77KB float32",
+      "strengths": "task 111/200 v2, held 0.5978",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "17e5a32abfefe6e3a39b15d3b5e2522ca13bc9bc8b27f34a664b68e64917adcc",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "gen9-d4-identity-c10e10h32",
+      "family": "llm-baby",
+      "params": 5038,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~19KB float32",
+      "strengths": "task 115/200 v2",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "58d47e2884579e2f7d7ed5f5d79df2a27710b6f65163a9bb51836e9d064b46cc",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "gen10-f3-distill-c10e12h48",
+      "family": "llm-baby",
+      "params": 8370,
+      "license": "MIT",
+      "license_verified": true,
+      "sources": {
+        "github": "https://github.com/darbybailey/open-llm-baby-runner"
+      },
+      "format": "numpy weights (.b64 in git) + int8 export",
+      "size": "~32KB float32",
+      "strengths": "task 116/200 v2, held 0.7172",
+      "teacher_suitability": "lineage parent / distillation teacher for next generation",
+      "baby_access_method": "in-repo: python3 spawn/infer.py; weights+recipe+model card in spawn/",
+      "shelf": "babies",
+      "sha256": "53f02e9d1d350b41977c435ef2b7232004cbfc9f84e0be4e74228bc3bba884d6",
+      "notes": "Char-level causal MLP LM. Honest limits in model card; arithmetic unreliable beyond drilled patterns."
+    },
+    {
+      "name": "SmolLM2-135M",
+      "family": "SmolLM",
+      "params": "135M",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M",
+        "ollama": "https://ollama.com/library/search?q=smollm2"
+      },
+      "format": "safetensors",
+      "size": "~270MB",
+      "strengths": "tiny general, on-device",
+      "teacher_suitability": "good small teacher / host body",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "SmolLM2-360M",
+      "family": "SmolLM",
+      "params": "360M",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M",
+        "ollama": "https://ollama.com/library/search?q=smollm2"
+      },
+      "format": "safetensors",
+      "size": "~720MB",
+      "strengths": "tiny general",
+      "teacher_suitability": "good",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "SmolLM2-1.7B",
+      "family": "SmolLM",
+      "params": "1.7B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B",
+        "ollama": "https://ollama.com/library/search?q=smollm2"
+      },
+      "format": "safetensors",
+      "size": "~3.4GB",
+      "strengths": "strong small general",
+      "teacher_suitability": "good",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Qwen2.5-0.5B-Instruct",
+      "family": "Qwen",
+      "params": "0.5B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=qwen2.5"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~1GB",
+      "strengths": "tiny multilingual, math",
+      "teacher_suitability": "excellent",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Qwen2.5-1.5B-Instruct",
+      "family": "Qwen",
+      "params": "1.5B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=qwen2.5"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~3GB",
+      "strengths": "small math/code",
+      "teacher_suitability": "excellent",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Qwen2.5-Math-1.5B-Instruct",
+      "family": "Qwen-Math",
+      "params": "1.5B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=qwen2.5"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~3GB",
+      "strengths": "math specialist",
+      "teacher_suitability": "prime math teacher",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Qwen2.5-Math-7B-Instruct",
+      "family": "Qwen-Math",
+      "params": "7B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/Qwen/Qwen2.5-Math-7B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=qwen2.5"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~15GB",
+      "strengths": "strong math",
+      "teacher_suitability": "prime math teacher",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Qwen2.5-Coder-1.5B",
+      "family": "Qwen-Coder",
+      "params": "1.5B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=qwen2.5"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~3GB",
+      "strengths": "code",
+      "teacher_suitability": "good code teacher",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Llama-3.2-1B-Instruct",
+      "family": "Llama",
+      "params": "1B",
+      "license": "Llama 3.2 Community License (not OSI)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=llama"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~2.5GB",
+      "strengths": "tiny general, edge",
+      "teacher_suitability": "good; license-restricted genes",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Llama-3.2-3B-Instruct",
+      "family": "Llama",
+      "params": "3B",
+      "license": "Llama 3.2 Community License (not OSI)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=llama"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~6.5GB",
+      "strengths": "small general",
+      "teacher_suitability": "good; license-restricted",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Llama-3.1-8B-Instruct",
+      "family": "Llama",
+      "params": "8B",
+      "license": "Llama 3.1 Community License (not OSI)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=llama"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~16GB",
+      "strengths": "general teacher",
+      "teacher_suitability": "good; license-restricted",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Phi-3-mini-4k-instruct",
+      "family": "Phi",
+      "params": "3.8B",
+      "license": "MIT",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct",
+        "ollama": "https://ollama.com/library/search?q=phi"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~7.6GB",
+      "strengths": "textbook-quality small",
+      "teacher_suitability": "excellent, MIT",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Phi-3.5-mini-instruct",
+      "family": "Phi",
+      "params": "3.8B",
+      "license": "MIT",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+        "ollama": "https://ollama.com/library/search?q=phi"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~7.6GB",
+      "strengths": "small reasoning",
+      "teacher_suitability": "excellent, MIT",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Gemma-2-2b-it",
+      "family": "Gemma",
+      "params": "2.6B",
+      "license": "Gemma Terms of Use (not OSI)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/google/gemma-2-2b-it",
+        "ollama": "https://ollama.com/library/search?q=gemma"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~5GB",
+      "strengths": "small general",
+      "teacher_suitability": "usable; license-restricted",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Gemma-2-9b-it",
+      "family": "Gemma",
+      "params": "9B",
+      "license": "Gemma Terms of Use (not OSI)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/google/gemma-2-9b-it",
+        "ollama": "https://ollama.com/library/search?q=gemma"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~18GB",
+      "strengths": "general",
+      "teacher_suitability": "usable; license-restricted",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Mistral-7B-Instruct-v0.3",
+      "family": "Mistral",
+      "params": "7B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+        "ollama": "https://ollama.com/library/search?q=mistral"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~15GB",
+      "strengths": "fast general",
+      "teacher_suitability": "excellent",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Mixtral-8x7B-Instruct",
+      "family": "Mistral MoE",
+      "params": "47B total / 13B active",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "ollama": "https://ollama.com/library/search?q=mixtral"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~90GB",
+      "strengths": "MoE general",
+      "teacher_suitability": "hosted teacher",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "DeepSeek-Math-7B-Instruct",
+      "family": "DeepSeek",
+      "params": "7B",
+      "license": "MIT (verify per-file)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/deepseek-ai/deepseek-math-7b-instruct",
+        "ollama": "https://ollama.com/library/search?q=deepseek"
+      },
+      "format": "safetensors",
+      "size": "~14GB",
+      "strengths": "math specialist",
+      "teacher_suitability": "prime math teacher",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "family": "DeepSeek-R1 distill",
+      "params": "1.5B",
+      "license": "MIT",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+        "ollama": "https://ollama.com/library/search?q=deepseek"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~3GB",
+      "strengths": "reasoning traces",
+      "teacher_suitability": "excellent trace teacher",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Llama-8B",
+      "family": "DeepSeek-R1 distill",
+      "params": "8B",
+      "license": "MIT (base Llama terms may apply - verify)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+        "ollama": "https://ollama.com/library/search?q=deepseek"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~16GB",
+      "strengths": "reasoning traces",
+      "teacher_suitability": "excellent; verify license",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Grok-1",
+      "family": "Grok (xAI)",
+      "params": "314B MoE",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://github.com/xai-org/grok-1",
+        "ollama": "https://ollama.com/library/search?q=grok"
+      },
+      "format": "JAX checkpoints",
+      "size": "~600GB",
+      "strengths": "open Grok base",
+      "teacher_suitability": "hosted/API teacher only; too big local",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "TinyLlama-1.1B-Chat",
+      "family": "TinyLlama",
+      "params": "1.1B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "ollama": "https://ollama.com/library/search?q=tinyllama"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~2.2GB",
+      "strengths": "tiny Llama-arch",
+      "teacher_suitability": "good host body",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "nanoGPT",
+      "family": "nanoGPT (Karpathy)",
+      "params": "~124M configs",
+      "license": "MIT",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://github.com/karpathy/nanoGPT",
+        "ollama": "https://ollama.com/library/search?q=nanogpt"
+      },
+      "format": "PyTorch code",
+      "size": "code only",
+      "strengths": "teaching/reference implementation",
+      "teacher_suitability": "reference, train own",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "RWKV-6-World-1.6B",
+      "family": "RWKV",
+      "params": "1.6B",
+      "license": "Apache-2.0 (verify)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://github.com/BlinkDL/RWKV-LM",
+        "ollama": "https://ollama.com/library/search?q=rwkv"
+      },
+      "format": "pth/GGUF",
+      "size": "~3GB",
+      "strengths": "linear-time RNN-LM",
+      "teacher_suitability": "alternative architecture host",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Mamba-2.8B",
+      "family": "Mamba (state space)",
+      "params": "2.8B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/state-spaces/mamba-2.8b-slimpj",
+        "ollama": "https://ollama.com/library/search?q=mamba"
+      },
+      "format": "safetensors",
+      "size": "~5.6GB",
+      "strengths": "SSM architecture",
+      "teacher_suitability": "alternative host",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "OLMo-2-7B-Instruct",
+      "family": "OLMo (AI2)",
+      "params": "7B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=olmo"
+      },
+      "format": "safetensors",
+      "size": "~15GB",
+      "strengths": "fully open data+code+weights",
+      "teacher_suitability": "excellent provenance teacher",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "OLMo-1B",
+      "family": "OLMo (AI2)",
+      "params": "1B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/allenai/OLMo-1B-hf",
+        "ollama": "https://ollama.com/library/search?q=olmo"
+      },
+      "format": "safetensors",
+      "size": "~2GB",
+      "strengths": "fully open tiny",
+      "teacher_suitability": "good",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Pythia-1.4B",
+      "family": "Pythia (EleutherAI)",
+      "params": "1.4B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/EleutherAI/pythia-1.4b",
+        "ollama": "https://ollama.com/library/search?q=pythia"
+      },
+      "format": "safetensors",
+      "size": "~2.8GB",
+      "strengths": "research checkpoints, data order known",
+      "teacher_suitability": "research/reference",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Pythia-160M",
+      "family": "Pythia",
+      "params": "160M",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/EleutherAI/pythia-160m",
+        "ollama": "https://ollama.com/library/search?q=pythia"
+      },
+      "format": "safetensors",
+      "size": "~320MB",
+      "strengths": "tiny research",
+      "teacher_suitability": "reference",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "GPT-2",
+      "family": "GPT-2 (OpenAI)",
+      "params": "124M",
+      "license": "MIT (code) / modified MIT weights - verify",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/openai-community/gpt2",
+        "ollama": "https://ollama.com/library/search?q=gpt"
+      },
+      "format": "safetensors",
+      "size": "~500MB",
+      "strengths": "classic tiny LM",
+      "teacher_suitability": "reference",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "DistilBERT-base-uncased",
+      "family": "DistilBERT",
+      "params": "66M",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/distilbert/distilbert-base-uncased",
+        "ollama": "https://ollama.com/library/search?q=distilbert"
+      },
+      "format": "safetensors",
+      "size": "~260MB",
+      "strengths": "encoder, classification/embeddings",
+      "teacher_suitability": "not generative; embedding teacher",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "BERT-base-uncased",
+      "family": "BERT",
+      "params": "110M",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/google-bert/bert-base-uncased",
+        "ollama": "https://ollama.com/library/search?q=bert"
+      },
+      "format": "safetensors",
+      "size": "~440MB",
+      "strengths": "encoder",
+      "teacher_suitability": "embedding reference",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "StableLM-2-1.6B",
+      "family": "StableLM",
+      "params": "1.6B",
+      "license": "Stability community license (verify)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/stabilityai/stablelm-2-1_6b",
+        "ollama": "https://ollama.com/library/search?q=stablelm"
+      },
+      "format": "safetensors",
+      "size": "~3.2GB",
+      "strengths": "small general",
+      "teacher_suitability": "verify license first",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "OpenELM-1.1B-Instruct",
+      "family": "OpenELM (Apple)",
+      "params": "1.1B",
+      "license": "Apple sample code license (verify)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/apple/OpenELM-1_1B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=openelm"
+      },
+      "format": "safetensors",
+      "size": "~2.2GB",
+      "strengths": "on-device",
+      "teacher_suitability": "verify license first",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Falcon3-1B-Instruct",
+      "family": "Falcon",
+      "params": "1B",
+      "license": "Falcon license (verify)",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/tiiuae/Falcon3-1B-Instruct",
+        "ollama": "https://ollama.com/library/search?q=falcon3"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~2GB",
+      "strengths": "tiny general",
+      "teacher_suitability": "verify license first",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Granite-3.0-2B-Instruct",
+      "family": "Granite (IBM)",
+      "params": "2B",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://huggingface.co/ibm-granite/granite-3.0-2b-instruct",
+        "ollama": "https://ollama.com/library/search?q=granite"
+      },
+      "format": "safetensors/GGUF",
+      "size": "~4GB",
+      "strengths": "enterprise small",
+      "teacher_suitability": "good",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "tiny-models",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    },
+    {
+      "name": "Lean / Mathlib",
+      "family": "formal math library",
+      "params": "n/a",
+      "license": "Apache-2.0",
+      "license_verified": false,
+      "sources": {
+        "primary": "https://github.com/leanprover-community/mathlib4",
+        "ollama": "https://ollama.com/library/search?q=lean / mathlib"
+      },
+      "format": "Lean source",
+      "size": "~GBs source",
+      "strengths": "verified theorems/proofs",
+      "teacher_suitability": "gene source, not a model",
+      "baby_access_method": "distill verified traces / curriculum genes; never train on task set; record provenance per gene",
+      "shelf": "teachers",
+      "sha256": null,
+      "notes": "License from project knowledge, NOT independently verified at catalog time - verify before use. Hash null: pin exact revision+sha256 when enrolled."
+    }
+  ]
+}
