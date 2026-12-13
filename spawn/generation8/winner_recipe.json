@@ -1,0 +1,40 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 16,
+    "hidden_dim": 64,
+    "vocab_size": 42
+  },
+  "baby": "gen8-a3-distill-c16e16h64",
+  "epigenetics": {
+    "curriculum": "identity50",
+    "init_source": "random seed 1003 (53431c34861e)",
+    "learning_rate": 0.005,
+    "max_steps": 8000,
+    "seed": 1003
+  },
+  "generation": 8,
+  "genes": {
+    "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+    "identity_reps": 50,
+    "teachers_weighted": [
+      "gen7",
+      "gen7",
+      "gen5"
+    ]
+  },
+  "license": "MIT",
+  "mechanism": "distillation",
+  "parent_sha256": [
+    "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+    "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+  ],
+  "parents": [
+    "gen7-i1-identity-c10e10h32 (champion)",
+    "gen5-s7-soup-j-j2-a90-baseft"
+  ],
+  "selected_winner": true,
+  "selection": "gate v2>109/200 or =109 at <5038 params, greedy probes not collapsed; then deterministic fitness vs gen7; no pass => no winner"
+}

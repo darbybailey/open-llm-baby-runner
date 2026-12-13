@@ -1,0 +1,2299 @@
+{
+  "base_train_data_sha256": "be9809fd60c2f4e2a99bb28177248b23692cb71950736628e10d63a6d59d35ea",
+  "best_child": {
+    "architecture": {
+      "activation": "tanh",
+      "architecture": "causal-context-mlp-char-lm",
+      "context": 20,
+      "embedding_dim": 20,
+      "hidden_dim": 80,
+      "vocab_size": 42
+    },
+    "baby_sha256": "c5ec88a2be9ee68d675cb3e0c74ecef7527f3a4494dd99e4b03c06339addf7ce",
+    "best_step": 2200,
+    "epigenetics": {
+      "curriculum": "identity50",
+      "init_source": "soup 0.9*gen8-c1-distill-c20e20h80+0.09999999999999998*gen8-c2-identity-c20e20h80",
+      "learning_rate": 0.001,
+      "max_steps": 2400,
+      "seed": 1053
+    },
+    "fitness": 0.33403355501806664,
+    "gate_pass": true,
+    "genes": {
+      "alpha_on_parent1": 0.9,
+      "identity_reps": 50
+    },
+    "greedy_collapsed": false,
+    "held_out_loss_after": 0.6515452121332737,
+    "held_out_loss_before": 0.5725806939506166,
+    "max_steps": 2400,
+    "mechanism": "soup",
+    "name": "gen8-sc-soup-c1-c2-a90",
+    "parameter_count": 36322,
+    "parent_sha256": [
+      "6fc3dbd60e4d85556646bb946151f514f187347ee40dee67dcd1d585c4e387d6",
+      "bceb0c1808e2ec376f5520ebbcebcd253dfcfff58c5c79c1bf1c1993c251d628"
+    ],
+    "parents": [
+      "gen8-c1-distill-c20e20h80",
+      "gen8-c2-identity-c20e20h80"
+    ],
+    "pre_finetune": {
+      "baby_sha256": "79db46ea207583eb548da8bd8cb0f8bc3f5003a2ed1adb868a65f035f98b424b",
+      "held_out_loss": 0.5725806939506166,
+      "task_correct": 118
+    },
+    "probe_answers": [
+      "5",
+      "10",
+      "10",
+      "12",
+      "13"
+    ],
+    "task_accuracy": 0.575,
+    "task_correct": 115,
+    "task_total": 200,
+    "tokens_per_sec": 30035.541056875896,
+    "train_data_sha256": "525f59c50330f310be5235e155c825e06d1c2770ba8b5900803a644ee96383df",
+    "validation_loss_after": 0.8471405691494117,
+    "validation_task_correct": 15,
+    "validation_task_total": 40,
+    "weights_bytes": 145759
+  },
+  "by_mechanism": {
+    "continued": {
+      "best_child": "gen8-e1-continue-gen5",
+      "best_task_correct": 108,
+      "children": 2,
+      "gate_passers": 0
+    },
+    "distillation": {
+      "best_child": "gen8-a3-distill-c16e16h64",
+      "best_task_correct": 111,
+      "children": 10,
+      "gate_passers": 1
+    },
+    "identity_curriculum": {
+      "best_child": "gen8-a2-identity-c16e16h64",
+      "best_task_correct": 112,
+      "children": 12,
+      "gate_passers": 2
+    },
+    "soup": {
+      "best_child": "gen8-sc-soup-c1-c2-a90",
+      "best_task_correct": 115,
+      "children": 4,
+      "gate_passers": 1
+    }
+  },
+  "data_provenance": "local/generated; no external source; not Mathlib",
+  "gate": "v2>109/200 or =109 at <5038 params, greedy probes not collapsed",
+  "gen7_baseline": {
+    "baby_sha256": "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+    "held_out_loss_after": 0.865738389697338,
+    "name": "gen7-i1-identity-c10e10h32 (champion) (baseline, selected)",
+    "parameter_count": 5038,
+    "probe_answers": [
+      "5",
+      "10",
+      "12",
+      "12",
+      "16"
+    ],
+    "task_accuracy": 0.545,
+    "task_correct": 109,
+    "task_total": 200,
+    "tokens_per_sec": 64870.93117751858,
+    "weights_bytes": 20622
+  },
+  "generation": 8,
+  "held_out_data_sha256": "f2030c5b8938a3ca718de465b5f6433ae5bd5343ccfcf9b067badca107587cda",
+  "held_out_task_answers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    0,
+    0,
+    0,
+    0,
+    4,
+    4,
+    0,
+    0,
+    4,
+    4,
+    0,
+    0,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    0,
+    0,
+    0,
+    0,
+    5,
+    5,
+    0,
+    0,
+    5,
+    5,
+    0,
+    0,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    0,
+    0,
+    0,
+    0,
+    6,
+    6,
+    0,
+    0,
+    6,
+    6,
+    0,
+    0,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    0,
+    0,
+    0,
+    0,
+    7,
+    7,
+    0,
+    0,
+    7,
+    7,
+    0,
+    0,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    0,
+    0,
+    0,
+    0,
+    8,
+    8,
+    0,
+    0,
+    8,
+    8,
+    0,
+    0,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    0,
+    0,
+    0,
+    0,
+    9,
+    9,
+    0,
+    0,
+    9,
+    9,
+    0,
+    0,
+    9,
+    9,
+    9,
+    9
+  ],
+  "held_out_task_prompts": [
+    "theorem add_right_zero_0 : 0 + 0 = ",
+    "lemma add_right_zero_0 : 0 + 0 = ",
+    "theorem add_left_zero_0 : 0 + 0 = ",
+    "lemma add_left_zero_0 : 0 + 0 = ",
+    "theorem mul_right_zero_0 : 0 * 0 = ",
+    "lemma mul_right_zero_0 : 0 * 0 = ",
+    "theorem mul_left_zero_0 : 0 * 0 = ",
+    "lemma mul_left_zero_0 : 0 * 0 = ",
+    "theorem sum_zero_right_0 : 0 + 0 = ",
+    "lemma sum_zero_left_0 : 0 + 0 = ",
+    "theorem prod_zero_right_0 : 0 * 0 = ",
+    "lemma prod_zero_left_0 : 0 * 0 = ",
+    "theorem plus_zero_0 : 0 + 0 = ",
+    "lemma plus_zero_left_0 : 0 + 0 = ",
+    "theorem times_zero_0 : 0 * 0 = ",
+    "lemma times_zero_left_0 : 0 * 0 = ",
+    "example : 0 + 0 + 0 = ",
+    "example : 0 * 0 + 0 = ",
+    "0 + 0 * 0 = ",
+    "0 * 0 + 0 = ",
+    "theorem add_right_zero_1 : 1 + 0 = ",
+    "lemma add_right_zero_1 : 1 + 0 = ",
+    "theorem add_left_zero_1 : 0 + 1 = ",
+    "lemma add_left_zero_1 : 0 + 1 = ",
+    "theorem mul_right_zero_1 : 1 * 0 = ",
+    "lemma mul_right_zero_1 : 1 * 0 = ",
+    "theorem mul_left_zero_1 : 0 * 1 = ",
+    "lemma mul_left_zero_1 : 0 * 1 = ",
+    "theorem sum_zero_right_1 : 1 + 0 = ",
+    "lemma sum_zero_left_1 : 0 + 1 = ",
+    "theorem prod_zero_right_1 : 1 * 0 = ",
+    "lemma prod_zero_left_1 : 0 * 1 = ",
+    "theorem plus_zero_1 : 1 + 0 = ",
+    "lemma plus_zero_left_1 : 0 + 1 = ",
+    "theorem times_zero_1 : 1 * 0 = ",
+    "lemma times_zero_left_1 : 0 * 1 = ",
+    "example : 1 + 0 + 0 = ",
+    "example : 0 * 1 + 1 = ",
+    "1 + 1 * 0 = ",
+    "1 * 0 + 1 = ",
+    "theorem add_right_zero_2 : 2 + 0 = ",
+    "lemma add_right_zero_2 : 2 + 0 = ",
+    "theorem add_left_zero_2 : 0 + 2 = ",
+    "lemma add_left_zero_2 : 0 + 2 = ",
+    "theorem mul_right_zero_2 : 2 * 0 = ",
+    "lemma mul_right_zero_2 : 2 * 0 = ",
+    "theorem mul_left_zero_2 : 0 * 2 = ",
+    "lemma mul_left_zero_2 : 0 * 2 = ",
+    "theorem sum_zero_right_2 : 2 + 0 = ",
+    "lemma sum_zero_left_2 : 0 + 2 = ",
+    "theorem prod_zero_right_2 : 2 * 0 = ",
+    "lemma prod_zero_left_2 : 0 * 2 = ",
+    "theorem plus_zero_2 : 2 + 0 = ",
+    "lemma plus_zero_left_2 : 0 + 2 = ",
+    "theorem times_zero_2 : 2 * 0 = ",
+    "lemma times_zero_left_2 : 0 * 2 = ",
+    "example : 2 + 0 + 0 = ",
+    "example : 0 * 2 + 2 = ",
+    "2 + 2 * 0 = ",
+    "2 * 0 + 2 = ",
+    "theorem add_right_zero_3 : 3 + 0 = ",
+    "lemma add_right_zero_3 : 3 + 0 = ",
+    "theorem add_left_zero_3 : 0 + 3 = ",
+    "lemma add_left_zero_3 : 0 + 3 = ",
+    "theorem mul_right_zero_3 : 3 * 0 = ",
+    "lemma mul_right_zero_3 : 3 * 0 = ",
+    "theorem mul_left_zero_3 : 0 * 3 = ",
+    "lemma mul_left_zero_3 : 0 * 3 = ",
+    "theorem sum_zero_right_3 : 3 + 0 = ",
+    "lemma sum_zero_left_3 : 0 + 3 = ",
+    "theorem prod_zero_right_3 : 3 * 0 = ",
+    "lemma prod_zero_left_3 : 0 * 3 = ",
+    "theorem plus_zero_3 : 3 + 0 = ",
+    "lemma plus_zero_left_3 : 0 + 3 = ",
+    "theorem times_zero_3 : 3 * 0 = ",
+    "lemma times_zero_left_3 : 0 * 3 = ",
+    "example : 3 + 0 + 0 = ",
+    "example : 0 * 3 + 3 = ",
+    "3 + 3 * 0 = ",
+    "3 * 0 + 3 = ",
+    "theorem add_right_zero_4 : 4 + 0 = ",
+    "lemma add_right_zero_4 : 4 + 0 = ",
+    "theorem add_left_zero_4 : 0 + 4 = ",
+    "lemma add_left_zero_4 : 0 + 4 = ",
+    "theorem mul_right_zero_4 : 4 * 0 = ",
+    "lemma mul_right_zero_4 : 4 * 0 = ",
+    "theorem mul_left_zero_4 : 0 * 4 = ",
+    "lemma mul_left_zero_4 : 0 * 4 = ",
+    "theorem sum_zero_right_4 : 4 + 0 = ",
+    "lemma sum_zero_left_4 : 0 + 4 = ",
+    "theorem prod_zero_right_4 : 4 * 0 = ",
+    "lemma prod_zero_left_4 : 0 * 4 = ",
+    "theorem plus_zero_4 : 4 + 0 = ",
+    "lemma plus_zero_left_4 : 0 + 4 = ",
+    "theorem times_zero_4 : 4 * 0 = ",
+    "lemma times_zero_left_4 : 0 * 4 = ",
+    "example : 4 + 0 + 0 = ",
+    "example : 0 * 4 + 4 = ",
+    "4 + 4 * 0 = ",
+    "4 * 0 + 4 = ",
+    "theorem add_right_zero_5 : 5 + 0 = ",
+    "lemma add_right_zero_5 : 5 + 0 = ",
+    "theorem add_left_zero_5 : 0 + 5 = ",
+    "lemma add_left_zero_5 : 0 + 5 = ",
+    "theorem mul_right_zero_5 : 5 * 0 = ",
+    "lemma mul_right_zero_5 : 5 * 0 = ",
+    "theorem mul_left_zero_5 : 0 * 5 = ",
+    "lemma mul_left_zero_5 : 0 * 5 = ",
+    "theorem sum_zero_right_5 : 5 + 0 = ",
+    "lemma sum_zero_left_5 : 0 + 5 = ",
+    "theorem prod_zero_right_5 : 5 * 0 = ",
+    "lemma prod_zero_left_5 : 0 * 5 = ",
+    "theorem plus_zero_5 : 5 + 0 = ",
+    "lemma plus_zero_left_5 : 0 + 5 = ",
+    "theorem times_zero_5 : 5 * 0 = ",
+    "lemma times_zero_left_5 : 0 * 5 = ",
+    "example : 5 + 0 + 0 = ",
+    "example : 0 * 5 + 5 = ",
+    "5 + 5 * 0 = ",
+    "5 * 0 + 5 = ",
+    "theorem add_right_zero_6 : 6 + 0 = ",
+    "lemma add_right_zero_6 : 6 + 0 = ",
+    "theorem add_left_zero_6 : 0 + 6 = ",
+    "lemma add_left_zero_6 : 0 + 6 = ",
+    "theorem mul_right_zero_6 : 6 * 0 = ",
+    "lemma mul_right_zero_6 : 6 * 0 = ",
+    "theorem mul_left_zero_6 : 0 * 6 = ",
+    "lemma mul_left_zero_6 : 0 * 6 = ",
+    "theorem sum_zero_right_6 : 6 + 0 = ",
+    "lemma sum_zero_left_6 : 0 + 6 = ",
+    "theorem prod_zero_right_6 : 6 * 0 = ",
+    "lemma prod_zero_left_6 : 0 * 6 = ",
+    "theorem plus_zero_6 : 6 + 0 = ",
+    "lemma plus_zero_left_6 : 0 + 6 = ",
+    "theorem times_zero_6 : 6 * 0 = ",
+    "lemma times_zero_left_6 : 0 * 6 = ",
+    "example : 6 + 0 + 0 = ",
+    "example : 0 * 6 + 6 = ",
+    "6 + 6 * 0 = ",
+    "6 * 0 + 6 = ",
+    "theorem add_right_zero_7 : 7 + 0 = ",
+    "lemma add_right_zero_7 : 7 + 0 = ",
+    "theorem add_left_zero_7 : 0 + 7 = ",
+    "lemma add_left_zero_7 : 0 + 7 = ",
+    "theorem mul_right_zero_7 : 7 * 0 = ",
+    "lemma mul_right_zero_7 : 7 * 0 = ",
+    "theorem mul_left_zero_7 : 0 * 7 = ",
+    "lemma mul_left_zero_7 : 0 * 7 = ",
+    "theorem sum_zero_right_7 : 7 + 0 = ",
+    "lemma sum_zero_left_7 : 0 + 7 = ",
+    "theorem prod_zero_right_7 : 7 * 0 = ",
+    "lemma prod_zero_left_7 : 0 * 7 = ",
+    "theorem plus_zero_7 : 7 + 0 = ",
+    "lemma plus_zero_left_7 : 0 + 7 = ",
+    "theorem times_zero_7 : 7 * 0 = ",
+    "lemma times_zero_left_7 : 0 * 7 = ",
+    "example : 7 + 0 + 0 = ",
+    "example : 0 * 7 + 7 = ",
+    "7 + 7 * 0 = ",
+    "7 * 0 + 7 = ",
+    "theorem add_right_zero_8 : 8 + 0 = ",
+    "lemma add_right_zero_8 : 8 + 0 = ",
+    "theorem add_left_zero_8 : 0 + 8 = ",
+    "lemma add_left_zero_8 : 0 + 8 = ",
+    "theorem mul_right_zero_8 : 8 * 0 = ",
+    "lemma mul_right_zero_8 : 8 * 0 = ",
+    "theorem mul_left_zero_8 : 0 * 8 = ",
+    "lemma mul_left_zero_8 : 0 * 8 = ",
+    "theorem sum_zero_right_8 : 8 + 0 = ",
+    "lemma sum_zero_left_8 : 0 + 8 = ",
+    "theorem prod_zero_right_8 : 8 * 0 = ",
+    "lemma prod_zero_left_8 : 0 * 8 = ",
+    "theorem plus_zero_8 : 8 + 0 = ",
+    "lemma plus_zero_left_8 : 0 + 8 = ",
+    "theorem times_zero_8 : 8 * 0 = ",
+    "lemma times_zero_left_8 : 0 * 8 = ",
+    "example : 8 + 0 + 0 = ",
+    "example : 0 * 8 + 8 = ",
+    "8 + 8 * 0 = ",
+    "8 * 0 + 8 = ",
+    "theorem add_right_zero_9 : 9 + 0 = ",
+    "lemma add_right_zero_9 : 9 + 0 = ",
+    "theorem add_left_zero_9 : 0 + 9 = ",
+    "lemma add_left_zero_9 : 0 + 9 = ",
+    "theorem mul_right_zero_9 : 9 * 0 = ",
+    "lemma mul_right_zero_9 : 9 * 0 = ",
+    "theorem mul_left_zero_9 : 0 * 9 = ",
+    "lemma mul_left_zero_9 : 0 * 9 = ",
+    "theorem sum_zero_right_9 : 9 + 0 = ",
+    "lemma sum_zero_left_9 : 0 + 9 = ",
+    "theorem prod_zero_right_9 : 9 * 0 = ",
+    "lemma prod_zero_left_9 : 0 * 9 = ",
+    "theorem plus_zero_9 : 9 + 0 = ",
+    "lemma plus_zero_left_9 : 0 + 9 = ",
+    "theorem times_zero_9 : 9 * 0 = ",
+    "lemma times_zero_left_9 : 0 * 9 = ",
+    "example : 9 + 0 + 0 = ",
+    "example : 0 * 9 + 9 = ",
+    "9 + 9 * 0 = ",
+    "9 * 0 + 9 = "
+  ],
+  "license": "MIT",
+  "litter": [
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 16,
+        "hidden_dim": 64,
+        "vocab_size": 42
+      },
+      "baby_sha256": "1a8f20871d566160e03e3cc60c7f26cdf96e16a0a143d3cf801211e4c925c886",
+      "best_step": 7800,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "random seed 1001 (49301bfc7896)",
+        "learning_rate": 0.005,
+        "max_steps": 8000,
+        "seed": 1001
+      },
+      "fitness": 0.2441627066268861,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 50,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.9914005478131848,
+      "held_out_loss_before": 3.7394609605368467,
+      "max_steps": 8000,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-a1-identity-c16e16h64",
+      "parameter_count": 19850,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "5",
+        "11",
+        "11",
+        "12",
+        "1"
+      ],
+      "task_accuracy": 0.455,
+      "task_correct": 91,
+      "task_total": 200,
+      "tokens_per_sec": 39890.14254738442,
+      "train_data_sha256": "9068eafc339163060939f391635a86952418e320272407999dddb094a4b141d6",
+      "validation_loss_after": 1.195812240025817,
+      "validation_task_correct": 17,
+      "validation_task_total": 40,
+      "weights_bytes": 79871
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 16,
+        "hidden_dim": 64,
+        "vocab_size": 42
+      },
+      "baby_sha256": "d4c13636491dea61b3c47379db55dc5d7d959748436040e7cfb85c052e17808e",
+      "best_step": 1000,
+      "epigenetics": {
+        "curriculum": "identity40",
+        "init_source": "random seed 1002 (8b195a3c81ca)",
+        "learning_rate": 0.006,
+        "max_steps": 9600,
+        "seed": 1002
+      },
+      "fitness": 0.42078704398523026,
+      "gate_pass": true,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 40,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.6840960426408881,
+      "held_out_loss_before": 3.7159749586808677,
+      "max_steps": 9600,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-a2-identity-c16e16h64",
+      "parameter_count": 19850,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "3",
+        "11",
+        "5",
+        "11",
+        "9"
+      ],
+      "task_accuracy": 0.56,
+      "task_correct": 112,
+      "task_total": 200,
+      "tokens_per_sec": 41238.35480420607,
+      "train_data_sha256": "47ea221d6de7431d0388b7923bae3d10aaabf4e996b31b8a20bbacfa48aa5521",
+      "validation_loss_after": 0.8334736960062423,
+      "validation_task_correct": 16,
+      "validation_task_total": 40,
+      "weights_bytes": 79871
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 16,
+        "hidden_dim": 64,
+        "vocab_size": 42
+      },
+      "baby_sha256": "17e5a32abfefe6e3a39b15d3b5e2522ca13bc9bc8b27f34a664b68e64917adcc",
+      "best_step": 6400,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "random seed 1003 (53431c34861e)",
+        "learning_rate": 0.005,
+        "max_steps": 8000,
+        "seed": 1003
+      },
+      "fitness": 0.4778433495608273,
+      "gate_pass": true,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 50,
+        "teachers_weighted": [
+          "gen7",
+          "gen7",
+          "gen5"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.597848654228096,
+      "held_out_loss_before": 3.7272295580228505,
+      "max_steps": 8000,
+      "mechanism": "distillation",
+      "name": "gen8-a3-distill-c16e16h64",
+      "parameter_count": 19850,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "6",
+        "10",
+        "12",
+        "18",
+        "15"
+      ],
+      "task_accuracy": 0.555,
+      "task_correct": 111,
+      "task_total": 200,
+      "tokens_per_sec": 40799.56540309831,
+      "train_data_sha256": "0319e2e30b625f8addaefb09c75091870af94d8c5eeb4911beb4e82c7bd35c50",
+      "validation_loss_after": 0.7570203301267852,
+      "validation_task_correct": 14,
+      "validation_task_total": 40,
+      "weights_bytes": 79871
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 16,
+        "hidden_dim": 64,
+        "vocab_size": 42
+      },
+      "baby_sha256": "04535183b11a1d1a3f3a46fd640ca4b820497b789ccb194d96cdfaaf5be2dc6c",
+      "best_step": 8800,
+      "epigenetics": {
+        "curriculum": "identity60",
+        "init_source": "random seed 1004 (140d42c9e6af)",
+        "learning_rate": 0.006,
+        "max_steps": 9600,
+        "seed": 1004
+      },
+      "fitness": 0.4919649732758296,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 60,
+        "teachers_weighted": [
+          "gen7",
+          "gen6",
+          "gen5"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.5718222282319408,
+      "held_out_loss_before": 3.7399315777085462,
+      "max_steps": 9600,
+      "mechanism": "distillation",
+      "name": "gen8-a4-distill-c16e16h64",
+      "parameter_count": 19850,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen6-d2-distill-c12e10h32-stretch",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "7",
+        "12",
+        "1",
+        "12",
+        "1"
+      ],
+      "task_accuracy": 0.545,
+      "task_correct": 109,
+      "task_total": 200,
+      "tokens_per_sec": 39467.26299176309,
+      "train_data_sha256": "0c037b156fe4124c3aaba6c04e52e4f1fb1f5b5b27f79c0862c4306d1a474646",
+      "validation_loss_after": 0.6295857769488141,
+      "validation_task_correct": 17,
+      "validation_task_total": 40,
+      "weights_bytes": 79871
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 14,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "6f4206d59b5724520448ab396ff764906044c26aa316308bb18483909b0516e7",
+      "best_step": 4600,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "random seed 1005 (52ba262110bc)",
+        "learning_rate": 0.005,
+        "max_steps": 8000,
+        "seed": 1005
+      },
+      "fitness": 0.5832602142333082,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 50,
+        "teachers_weighted": [
+          "gen7",
+          "gen7",
+          "gen5"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.6129214272776978,
+      "held_out_loss_before": 3.7419803097732403,
+      "max_steps": 8000,
+      "mechanism": "distillation",
+      "name": "gen8-b1-distill-c14e14h48",
+      "parameter_count": 12102,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "5",
+        "13",
+        "1",
+        "12",
+        "7"
+      ],
+      "task_accuracy": 0.54,
+      "task_correct": 108,
+      "task_total": 200,
+      "tokens_per_sec": 49893.56455142192,
+      "train_data_sha256": "3b87dbbf92ddef41634de13612518cba64109c5c45b11659d8625a82469b55d7",
+      "validation_loss_after": 0.717257615151351,
+      "validation_task_correct": 16,
+      "validation_task_total": 40,
+      "weights_bytes": 48879
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 14,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "79d32699b0fdb705042a4b31c6e0f26f5b8695a3aba8d303dc9b807628c9f74c",
+      "best_step": 9200,
+      "epigenetics": {
+        "curriculum": "identity60",
+        "init_source": "random seed 1006 (32fba0ee19e3)",
+        "learning_rate": 0.006,
+        "max_steps": 9600,
+        "seed": 1006
+      },
+      "fitness": 0.29099948438435674,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 60,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.9117768755232071,
+      "held_out_loss_before": 3.7420600439930447,
+      "max_steps": 9600,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-b2-identity-c14e14h48",
+      "parameter_count": 12102,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "5",
+        "13",
+        "10",
+        "12",
+        "12"
+      ],
+      "task_accuracy": 0.375,
+      "task_correct": 75,
+      "task_total": 200,
+      "tokens_per_sec": 50647.49017622108,
+      "train_data_sha256": "6fc9d3717f4678428baaef44b1e1ba69f187439a7063cfe9803c4dd94b12dc19",
+      "validation_loss_after": 1.1364321423097579,
+      "validation_task_correct": 14,
+      "validation_task_total": 40,
+      "weights_bytes": 48879
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 14,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "72aa718f3e521fb7a0a7b1f406fe66a7a2b3159d564ed73ab0980008a98f07e0",
+      "best_step": 2000,
+      "epigenetics": {
+        "curriculum": "identity60",
+        "init_source": "random seed 1007 (60b56daec7a4)",
+        "learning_rate": 0.005,
+        "max_steps": 8000,
+        "seed": 1007
+      },
+      "fitness": 0.4756339762212289,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 60,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.7105091704474918,
+      "held_out_loss_before": 3.726725109967208,
+      "max_steps": 8000,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-b3-identity-c14e14h48",
+      "parameter_count": 12102,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "5",
+        "13",
+        "5",
+        "12",
+        "8"
+      ],
+      "task_accuracy": 0.505,
+      "task_correct": 101,
+      "task_total": 200,
+      "tokens_per_sec": 50146.905357531396,
+      "train_data_sha256": "a9fe26618efbba31ad9c2972a4308e8bfd4285f42ca6e750a14b94ea65670289",
+      "validation_loss_after": 0.8608851999366002,
+      "validation_task_correct": 16,
+      "validation_task_total": 40,
+      "weights_bytes": 48879
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 14,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "d38a040ef420713d3e56d836770b461ff3f9c7af6eded399dca959aa0392eacd",
+      "best_step": 9400,
+      "epigenetics": {
+        "curriculum": "identity30",
+        "init_source": "random seed 1008 (2987c5fa8262)",
+        "learning_rate": 0.005,
+        "max_steps": 9600,
+        "seed": 1008
+      },
+      "fitness": 0.417100188455105,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 30,
+        "teachers_weighted": [
+          "gen7",
+          "gen5"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.5959458614888604,
+      "held_out_loss_before": 3.723760819708065,
+      "max_steps": 9600,
+      "mechanism": "distillation",
+      "name": "gen8-b4-distill-c14e14h48",
+      "parameter_count": 12102,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "6",
+        "1",
+        "12",
+        "12",
+        "9"
+      ],
+      "task_accuracy": 0.345,
+      "task_correct": 69,
+      "task_total": 200,
+      "tokens_per_sec": 49583.97802660119,
+      "train_data_sha256": "027d72c6f1d71a2da464554bca77898dd29885a9bed4c8cee1e3a4f1bf1347c5",
+      "validation_loss_after": 0.6214588555476943,
+      "validation_task_correct": 17,
+      "validation_task_total": 40,
+      "weights_bytes": 48879
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 20,
+        "embedding_dim": 20,
+        "hidden_dim": 80,
+        "vocab_size": 42
+      },
+      "baby_sha256": "6fc3dbd60e4d85556646bb946151f514f187347ee40dee67dcd1d585c4e387d6",
+      "best_step": 3800,
+      "epigenetics": {
+        "curriculum": "identity60",
+        "init_source": "random seed 1009 (075fa1ed6a92)",
+        "learning_rate": 0.004,
+        "max_steps": 8000,
+        "seed": 1009
+      },
+      "fitness": 0.35106546367379116,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 60,
+        "teachers_weighted": [
+          "gen7",
+          "gen6",
+          "gen5"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.5556459429099494,
+      "held_out_loss_before": 3.7326699273035775,
+      "max_steps": 8000,
+      "mechanism": "distillation",
+      "name": "gen8-c1-distill-c20e20h80",
+      "parameter_count": 36322,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen6-d2-distill-c12e10h32-stretch",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "9",
+        "10",
+        "1",
+        "12",
+        "10"
+      ],
+      "task_accuracy": 0.505,
+      "task_correct": 101,
+      "task_total": 200,
+      "tokens_per_sec": 29709.391644839747,
+      "train_data_sha256": "4c27acc7344837987063ec462d17aaea4c37ac893149451859a1d952f4a179eb",
+      "validation_loss_after": 0.6294200591633784,
+      "validation_task_correct": 15,
+      "validation_task_total": 40,
+      "weights_bytes": 145759
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 20,
+        "embedding_dim": 20,
+        "hidden_dim": 80,
+        "vocab_size": 42
+      },
+      "baby_sha256": "bceb0c1808e2ec376f5520ebbcebcd253dfcfff58c5c79c1bf1c1993c251d628",
+      "best_step": 1200,
+      "epigenetics": {
+        "curriculum": "identity30",
+        "init_source": "random seed 1010 (99cfd088cd77)",
+        "learning_rate": 0.004,
+        "max_steps": 9600,
+        "seed": 1010
+      },
+      "fitness": 0.31356331611622595,
+      "gate_pass": true,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 30,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.6683731399010926,
+      "held_out_loss_before": 3.715633092114608,
+      "max_steps": 9600,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-c2-identity-c20e20h80",
+      "parameter_count": 36322,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "6",
+        "1",
+        "5",
+        "12",
+        "9"
+      ],
+      "task_accuracy": 0.55,
+      "task_correct": 110,
+      "task_total": 200,
+      "tokens_per_sec": 29144.093352329273,
+      "train_data_sha256": "1d092ee46d80a2c26da83930b343f9f5537cef33a9248f8b7709dc3eb0f5fe5c",
+      "validation_loss_after": 0.859777796420434,
+      "validation_task_correct": 16,
+      "validation_task_total": 40,
+      "weights_bytes": 145759
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 20,
+        "embedding_dim": 20,
+        "hidden_dim": 80,
+        "vocab_size": 42
+      },
+      "baby_sha256": "0123b2457d1ea4850f050f1a6575bc462469e543ec29940005cf2c24c4c09b58",
+      "best_step": 3200,
+      "epigenetics": {
+        "curriculum": "identity60",
+        "init_source": "random seed 1011 (b7916ffaf460)",
+        "learning_rate": 0.005,
+        "max_steps": 8000,
+        "seed": 1011
+      },
+      "fitness": 0.2478222272011222,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 60,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": true,
+      "held_out_loss_after": 0.8001395554830811,
+      "held_out_loss_before": 3.7326124919822776,
+      "max_steps": 8000,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-c3-identity-c20e20h80",
+      "parameter_count": 36322,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "5",
+        "12",
+        "5",
+        "12",
+        "12"
+      ],
+      "task_accuracy": 0.515,
+      "task_correct": 103,
+      "task_total": 200,
+      "tokens_per_sec": 28783.38530725493,
+      "train_data_sha256": "9dce25afbd8302943fee698c26671c2cd6de0ae0023efa13aab66f64e275d105",
+      "validation_loss_after": 1.0742167780542973,
+      "validation_task_correct": 17,
+      "validation_task_total": 40,
+      "weights_bytes": 145759
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 12,
+        "embedding_dim": 10,
+        "hidden_dim": 32,
+        "vocab_size": 42
+      },
+      "baby_sha256": "9e87e68e86b6c207adc033dbe02bce56fe4673ac2a646cb3008029212aaa544b",
+      "best_step": 6400,
+      "epigenetics": {
+        "curriculum": "identity60",
+        "init_source": "random seed 1012 (757b5c037a62)",
+        "learning_rate": 0.006,
+        "max_steps": 8000,
+        "seed": 1012
+      },
+      "fitness": 0.7003836156621875,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 60,
+        "teachers_weighted": [
+          "gen7",
+          "gen7",
+          "gen6"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.6345686138730375,
+      "held_out_loss_before": 3.7525177625483237,
+      "max_steps": 8000,
+      "mechanism": "distillation",
+      "name": "gen8-d1-distill-c12e10h32",
+      "parameter_count": 5678,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen6-d2-distill-c12e10h32-stretch"
+      ],
+      "probe_answers": [
+        "4",
+        "1",
+        "1",
+        "12",
+        "1"
+      ],
+      "task_accuracy": 0.445,
+      "task_correct": 89,
+      "task_total": 200,
+      "tokens_per_sec": 60875.795716668894,
+      "train_data_sha256": "ad50ae2fb7193dbf5a1bd2ad56017f3e1600f23ee906c2a225c4eaf1ced041c4",
+      "validation_loss_after": 0.7095646126660764,
+      "validation_task_correct": 9,
+      "validation_task_total": 40,
+      "weights_bytes": 23182
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 12,
+        "embedding_dim": 10,
+        "hidden_dim": 32,
+        "vocab_size": 42
+      },
+      "baby_sha256": "8aaa0e75202eebb694732e79f75dcc591f87c228c8ffec8a79f2213b9174f31c",
+      "best_step": 9600,
+      "epigenetics": {
+        "curriculum": "identity30",
+        "init_source": "random seed 1013 (2fc35856e7a5)",
+        "learning_rate": 0.006,
+        "max_steps": 9600,
+        "seed": 1013
+      },
+      "fitness": 0.5387493981409187,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 30,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.9309071827139094,
+      "held_out_loss_before": 3.72207985220939,
+      "max_steps": 9600,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-d2-identity-c12e10h32",
+      "parameter_count": 5678,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "6",
+        "11",
+        "10",
+        "12",
+        "14"
+      ],
+      "task_accuracy": 0.515,
+      "task_correct": 103,
+      "task_total": 200,
+      "tokens_per_sec": 59100.32753048418,
+      "train_data_sha256": "f08ec96f5cd6088977967d1848af72c57431cbae57899a90fd20ef8c1dfbb30f",
+      "validation_loss_after": 0.9819685368836067,
+      "validation_task_correct": 14,
+      "validation_task_total": 40,
+      "weights_bytes": 23182
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 10,
+        "embedding_dim": 10,
+        "hidden_dim": 32,
+        "vocab_size": 42
+      },
+      "baby_sha256": "7b17205702c46348c8925c6406cb1597599193226b9488100e4d2a342554f1cb",
+      "best_step": 7000,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "gen7-i1-identity-c10e10h32 (champion) weights",
+        "learning_rate": 0.002,
+        "max_steps": 8000,
+        "seed": 1014
+      },
+      "fitness": 0.6303000719955604,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 50,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.8653262306991528,
+      "held_out_loss_before": 0.865738389697338,
+      "max_steps": 8000,
+      "mechanism": "continued",
+      "name": "gen8-d3-continue-gen7",
+      "parameter_count": 5038,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)"
+      ],
+      "probe_answers": [
+        "7",
+        "10",
+        "12",
+        "12",
+        "16"
+      ],
+      "task_accuracy": 0.53,
+      "task_correct": 106,
+      "task_total": 200,
+      "tokens_per_sec": 63472.37697755785,
+      "train_data_sha256": "6e1a3c1eba252f4a16c0a51e09e615e5492d654d977dd63aeab9351f2662153a",
+      "validation_loss_after": 1.055223840528531,
+      "validation_task_correct": 16,
+      "validation_task_total": 40,
+      "weights_bytes": 20622
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 14,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "2cc271f51ec6ed50539ce6648f1162b311399b9556cfa3929ff338269e422fa9",
+      "best_step": 5200,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "gen5-s7-soup-j-j2-a90-baseft weights",
+        "learning_rate": 0.002,
+        "max_steps": 8000,
+        "seed": 1015
+      },
+      "fitness": 0.4480279588283688,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 50,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.7979249418207044,
+      "held_out_loss_before": 0.5944173975279898,
+      "max_steps": 8000,
+      "mechanism": "continued",
+      "name": "gen8-e1-continue-gen5",
+      "parameter_count": 12102,
+      "parent_sha256": [
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "7",
+        "11",
+        "1",
+        "12",
+        "1"
+      ],
+      "task_accuracy": 0.54,
+      "task_correct": 108,
+      "task_total": 200,
+      "tokens_per_sec": 49134.18200838127,
+      "train_data_sha256": "bfef1887b63a21d288d74b179a74e04f396f35c493c2de15b5e9b70acc218482",
+      "validation_loss_after": 0.9434978197505722,
+      "validation_task_correct": 18,
+      "validation_task_total": 40,
+      "weights_bytes": 48879
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 18,
+        "embedding_dim": 16,
+        "hidden_dim": 56,
+        "vocab_size": 42
+      },
+      "baby_sha256": "468209cd5e188fb7dc2690dd0fe40c38cf74563be943c129ccc1b29da46e9098",
+      "best_step": 7600,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "random seed 1016 (ffd6093cde92)",
+        "learning_rate": 0.005,
+        "max_steps": 8000,
+        "seed": 1016
+      },
+      "fitness": 0.46765624258316324,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 50,
+        "teachers_weighted": [
+          "gen7",
+          "gen6",
+          "gen5"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.5824367508324597,
+      "held_out_loss_before": 3.7085580454621896,
+      "max_steps": 8000,
+      "mechanism": "distillation",
+      "name": "gen8-e2-distill-c18e16h56",
+      "parameter_count": 19250,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen6-d2-distill-c12e10h32-stretch",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "7",
+        "11",
+        "1",
+        "12",
+        "1"
+      ],
+      "task_accuracy": 0.515,
+      "task_correct": 103,
+      "task_total": 200,
+      "tokens_per_sec": 38618.776292876835,
+      "train_data_sha256": "a77712ae471a86353811f5de799f93673735fa3b92f56018773d105d3f7f1218",
+      "validation_loss_after": 0.6640477056020389,
+      "validation_task_correct": 12,
+      "validation_task_total": 40,
+      "weights_bytes": 77471
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 18,
+        "embedding_dim": 16,
+        "hidden_dim": 56,
+        "vocab_size": 42
+      },
+      "baby_sha256": "5349a9ce66a33ca1cf1c6bc7f9e301dbaecf91ff3e299819cb916dc275838726",
+      "best_step": 800,
+      "epigenetics": {
+        "curriculum": "identity30",
+        "init_source": "random seed 1017 (e03f05e20071)",
+        "learning_rate": 0.005,
+        "max_steps": 9600,
+        "seed": 1017
+      },
+      "fitness": 0.3284461740576897,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 30,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.7349075103036327,
+      "held_out_loss_before": 3.7451894525674754,
+      "max_steps": 9600,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-e3-identity-c18e16h56",
+      "parameter_count": 19250,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "11",
+        "11",
+        "5",
+        "18",
+        "9"
+      ],
+      "task_accuracy": 0.445,
+      "task_correct": 89,
+      "task_total": 200,
+      "tokens_per_sec": 41458.80259639689,
+      "train_data_sha256": "5ac715209d6c7e4c4a7bada4c983f2c381fabffff04e6cdd9b1d6b54619b994c",
+      "validation_loss_after": 0.7129167510145835,
+      "validation_task_correct": 12,
+      "validation_task_total": 40,
+      "weights_bytes": 77471
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 12,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "d876b08ee258092336e67b6102e5b184b2dfb4508465d7dcab8a796562d58927",
+      "best_step": 1800,
+      "epigenetics": {
+        "curriculum": "identity30",
+        "init_source": "random seed 1018 (f8e2575c119e)",
+        "learning_rate": 0.005,
+        "max_steps": 9600,
+        "seed": 1018
+      },
+      "fitness": 0.3674312605758881,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 30,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.6766645021555868,
+      "held_out_loss_before": 3.7613917428405594,
+      "max_steps": 9600,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-f1-identity-c16e12h48",
+      "parameter_count": 11826,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "4",
+        "11",
+        "1",
+        "21",
+        "11"
+      ],
+      "task_accuracy": 0.34,
+      "task_correct": 68,
+      "task_total": 200,
+      "tokens_per_sec": 50232.66514881544,
+      "train_data_sha256": "74b6973d56371c55bdddf0cef4000c1c3c8d78a0c93092eef32d460cbe742df3",
+      "validation_loss_after": 0.7558990080078868,
+      "validation_task_correct": 17,
+      "validation_task_total": 40,
+      "weights_bytes": 47775
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 12,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "46d9cf9a004deb10e0fed0c64efe72efb722ec722b1cfd596c4295fc5366ce14",
+      "best_step": 7800,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "random seed 1019 (57caddb8d2f5)",
+        "learning_rate": 0.005,
+        "max_steps": 8000,
+        "seed": 1019
+      },
+      "fitness": 0.4933928439684833,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 50,
+        "teachers_weighted": [
+          "gen7",
+          "gen5"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.6413454248009295,
+      "held_out_loss_before": 3.7547973792184655,
+      "max_steps": 8000,
+      "mechanism": "distillation",
+      "name": "gen8-f2-distill-c16e12h48",
+      "parameter_count": 11826,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "5",
+        "10",
+        "1",
+        "12",
+        "3"
+      ],
+      "task_accuracy": 0.46,
+      "task_correct": 92,
+      "task_total": 200,
+      "tokens_per_sec": 50507.34629235788,
+      "train_data_sha256": "c0e38ac9426a0fec2cc89515bbc9308a360eea45e9285060122ec86d6a409eb2",
+      "validation_loss_after": 0.6654195025653815,
+      "validation_task_correct": 15,
+      "validation_task_total": 40,
+      "weights_bytes": 47775
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 12,
+        "hidden_dim": 40,
+        "vocab_size": 42
+      },
+      "baby_sha256": "92391f76690f27f455281344d1533c3c1be1b22787052b214efd44e326dc032f",
+      "best_step": 3200,
+      "epigenetics": {
+        "curriculum": "identity30",
+        "init_source": "random seed 1020 (9f133989a386)",
+        "learning_rate": 0.006,
+        "max_steps": 9600,
+        "seed": 1020
+      },
+      "fitness": 0.3409995925728898,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 30,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.9314826507202489,
+      "held_out_loss_before": 3.7171456747676954,
+      "max_steps": 9600,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-h1-identity-c14e12h40",
+      "parameter_count": 8986,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "6",
+        "13",
+        "10",
+        "12",
+        "y := rfl"
+      ],
+      "task_accuracy": 0.39,
+      "task_correct": 78,
+      "task_total": 200,
+      "tokens_per_sec": 55548.90511726548,
+      "train_data_sha256": "2202e152dc6413e5c896942e89d4431680f0e58f6459cffc9badf1b4d8bb67dd",
+      "validation_loss_after": 1.0249267455808824,
+      "validation_task_correct": 13,
+      "validation_task_total": 40,
+      "weights_bytes": 36414
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 12,
+        "hidden_dim": 40,
+        "vocab_size": 42
+      },
+      "baby_sha256": "50e750ed07455a1a1c561deb146688c6bd868acbcb6f3d7b7e0d17f31c0605f4",
+      "best_step": 6800,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "random seed 1021 (fc2b4f69921f)",
+        "learning_rate": 0.005,
+        "max_steps": 8000,
+        "seed": 1021
+      },
+      "fitness": 0.6170830054353542,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 50,
+        "teachers_weighted": [
+          "gen7",
+          "gen7",
+          "gen5"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.609280049947291,
+      "held_out_loss_before": 3.707847972973943,
+      "max_steps": 8000,
+      "mechanism": "distillation",
+      "name": "gen8-h2-distill-c14e12h40",
+      "parameter_count": 8986,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "3",
+        "1",
+        "10",
+        "12",
+        "1"
+      ],
+      "task_accuracy": 0.48,
+      "task_correct": 96,
+      "task_total": 200,
+      "tokens_per_sec": 54982.12256381206,
+      "train_data_sha256": "6fd55628d4525b3b54b12c2aa3c1a00ee076f4fc3e0592552fd7c07f571fe14b",
+      "validation_loss_after": 0.6953618823228901,
+      "validation_task_correct": 12,
+      "validation_task_total": 40,
+      "weights_bytes": 36414
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 12,
+        "hidden_dim": 40,
+        "vocab_size": 42
+      },
+      "baby_sha256": "0cde4eba084c6cdfee0623bf618d942102a2d294f66f9080d89212bc0c1a23be",
+      "best_step": 5000,
+      "epigenetics": {
+        "curriculum": "identity60",
+        "init_source": "random seed 1022 (f37f3c5a877f)",
+        "learning_rate": 0.005,
+        "max_steps": 8000,
+        "seed": 1022
+      },
+      "fitness": 0.37316104164749175,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 60,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.8512014088661908,
+      "held_out_loss_before": 3.7530154084887513,
+      "max_steps": 8000,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-h3-identity-c14e12h40",
+      "parameter_count": 8986,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "5",
+        "11",
+        "10",
+        "12",
+        "12"
+      ],
+      "task_accuracy": 0.39,
+      "task_correct": 78,
+      "task_total": 200,
+      "tokens_per_sec": 55129.95232572842,
+      "train_data_sha256": "5c6c235846557abefd4604fece85cd58e6eb1075656c5feb3cba91f7cb9e9807",
+      "validation_loss_after": 1.0437648823775594,
+      "validation_task_correct": 10,
+      "validation_task_total": 40,
+      "weights_bytes": 36414
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 10,
+        "embedding_dim": 10,
+        "hidden_dim": 32,
+        "vocab_size": 42
+      },
+      "baby_sha256": "f0b1eec64638c1e4c30887293054758368b8e0d33b89710ae9228b682202c605",
+      "best_step": 8200,
+      "epigenetics": {
+        "curriculum": "identity30",
+        "init_source": "random seed 1023 (6b7015937293)",
+        "learning_rate": 0.006,
+        "max_steps": 9600,
+        "seed": 1023
+      },
+      "fitness": 0.5529654526226617,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 30,
+        "teachers_weighted": []
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.9080644435251969,
+      "held_out_loss_before": 3.7324511736637094,
+      "max_steps": 9600,
+      "mechanism": "identity_curriculum",
+      "name": "gen8-i1-identity-c10e10h32",
+      "parameter_count": 5038,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen5-s7-soup-j-j2-a90-baseft"
+      ],
+      "probe_answers": [
+        "5",
+        "14",
+        "7",
+        "20",
+        "14"
+      ],
+      "task_accuracy": 0.48,
+      "task_correct": 96,
+      "task_total": 200,
+      "tokens_per_sec": 64168.892518788554,
+      "train_data_sha256": "82824958e50b37bb5b8f34212fe629378cbdd7cfd548714f2d61c1c4f71c95e0",
+      "validation_loss_after": 0.9716384080856723,
+      "validation_task_correct": 15,
+      "validation_task_total": 40,
+      "weights_bytes": 20622
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 10,
+        "embedding_dim": 10,
+        "hidden_dim": 32,
+        "vocab_size": 42
+      },
+      "baby_sha256": "13abadc8bc5b8ffdd6baa59fb8e3fa8e7d2a550b0e8b44d69de5360010db3d0a",
+      "best_step": 5200,
+      "epigenetics": {
+        "curriculum": "identity60",
+        "init_source": "random seed 1024 (f2795309331a)",
+        "learning_rate": 0.006,
+        "max_steps": 8000,
+        "seed": 1024
+      },
+      "fitness": 0.6679670923160315,
+      "gate_pass": false,
+      "genes": {
+        "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+        "identity_reps": 60,
+        "teachers_weighted": [
+          "gen7",
+          "gen7",
+          "gen6"
+        ]
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.6739612891433023,
+      "held_out_loss_before": 3.7325812302955237,
+      "max_steps": 8000,
+      "mechanism": "distillation",
+      "name": "gen8-i2-distill-c10e10h32",
+      "parameter_count": 5038,
+      "parent_sha256": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3"
+      ],
+      "parents": [
+        "gen7-i1-identity-c10e10h32 (champion)",
+        "gen6-d2-distill-c12e10h32-stretch"
+      ],
+      "probe_answers": [
+        "6",
+        "11",
+        "1",
+        "12",
+        "1"
+      ],
+      "task_accuracy": 0.42,
+      "task_correct": 84,
+      "task_total": 200,
+      "tokens_per_sec": 64387.99691532403,
+      "train_data_sha256": "7ecaf74d0228a19c4714bb2c3a5cf3cdfdbebe12eeb310d8e6c5a77d9128a56c",
+      "validation_loss_after": 0.6623608319529459,
+      "validation_task_correct": 11,
+      "validation_task_total": 40,
+      "weights_bytes": 20622
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 16,
+        "embedding_dim": 16,
+        "hidden_dim": 64,
+        "vocab_size": 42
+      },
+      "baby_sha256": "cf281fb85a8488f5489949e7e3e58c4c4aadea61cdc23a6dea2401e863d1d351",
+      "best_step": 1400,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "soup 0.75*gen8-a1-identity-c16e16h64+0.25*gen8-a3-distill-c16e16h64",
+        "learning_rate": 0.0015,
+        "max_steps": 2400,
+        "seed": 1051
+      },
+      "fitness": 0.2955261335202904,
+      "gate_pass": false,
+      "genes": {
+        "alpha_on_parent1": 0.75,
+        "identity_reps": 50
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.8190918286041363,
+      "held_out_loss_before": 0.820855787603376,
+      "max_steps": 2400,
+      "mechanism": "soup",
+      "name": "gen8-sa-soup-a1-a3-a75",
+      "parameter_count": 19850,
+      "parent_sha256": [
+        "1a8f20871d566160e03e3cc60c7f26cdf96e16a0a143d3cf801211e4c925c886",
+        "17e5a32abfefe6e3a39b15d3b5e2522ca13bc9bc8b27f34a664b68e64917adcc"
+      ],
+      "parents": [
+        "gen8-a1-identity-c16e16h64",
+        "gen8-a3-distill-c16e16h64"
+      ],
+      "pre_finetune": {
+        "baby_sha256": "36764d478652d470028ba7c2e258a662c5afa6c70602412583a9d3cfcb4b0c2f",
+        "held_out_loss": 0.820855787603376,
+        "task_correct": 88
+      },
+      "probe_answers": [
+        "5",
+        "11",
+        "11",
+        "12",
+        "16"
+      ],
+      "task_accuracy": 0.455,
+      "task_correct": 91,
+      "task_total": 200,
+      "tokens_per_sec": 41471.28507310056,
+      "train_data_sha256": "3b5a3fffc04eb72c28cfeca0320bd977f78be6ccc2faa7be45b7fdadf568d86e",
+      "validation_loss_after": 0.9474637643356689,
+      "validation_task_correct": 16,
+      "validation_task_total": 40,
+      "weights_bytes": 79871
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 14,
+        "hidden_dim": 48,
+        "vocab_size": 42
+      },
+      "baby_sha256": "289430ba431b70b6accabf7fbcc58138a8caf020690db3cfe03262e37af836db",
+      "best_step": 2400,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "soup 0.75*gen8-b1-distill-c14e14h48+0.25*gen8-b2-identity-c14e14h48",
+        "learning_rate": 0.0015,
+        "max_steps": 2400,
+        "seed": 1052
+      },
+      "fitness": 0.4731729054152783,
+      "gate_pass": false,
+      "genes": {
+        "alpha_on_parent1": 0.75,
+        "identity_reps": 50
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.6669845326799033,
+      "held_out_loss_before": 0.7348072180655115,
+      "max_steps": 2400,
+      "mechanism": "soup",
+      "name": "gen8-sb-soup-b1-b2-a75",
+      "parameter_count": 12102,
+      "parent_sha256": [
+        "6f4206d59b5724520448ab396ff764906044c26aa316308bb18483909b0516e7",
+        "79d32699b0fdb705042a4b31c6e0f26f5b8695a3aba8d303dc9b807628c9f74c"
+      ],
+      "parents": [
+        "gen8-b1-distill-c14e14h48",
+        "gen8-b2-identity-c14e14h48"
+      ],
+      "pre_finetune": {
+        "baby_sha256": "fa9233c1be2afe0ab3f0568d6480c99d055607e7ea8f154fa31691e0f2779da2",
+        "held_out_loss": 0.7348072180655115,
+        "task_correct": 40
+      },
+      "probe_answers": [
+        "6",
+        "13",
+        "10",
+        "12",
+        "1"
+      ],
+      "task_accuracy": 0.465,
+      "task_correct": 93,
+      "task_total": 200,
+      "tokens_per_sec": 49651.66871701674,
+      "train_data_sha256": "03fecd9c92901658156acbfc089d6b246d9fac62befe47eff0882992e61ea853",
+      "validation_loss_after": 0.7994285164659524,
+      "validation_task_correct": 11,
+      "validation_task_total": 40,
+      "weights_bytes": 48879
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 20,
+        "embedding_dim": 20,
+        "hidden_dim": 80,
+        "vocab_size": 42
+      },
+      "baby_sha256": "c5ec88a2be9ee68d675cb3e0c74ecef7527f3a4494dd99e4b03c06339addf7ce",
+      "best_step": 2200,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "soup 0.9*gen8-c1-distill-c20e20h80+0.09999999999999998*gen8-c2-identity-c20e20h80",
+        "learning_rate": 0.001,
+        "max_steps": 2400,
+        "seed": 1053
+      },
+      "fitness": 0.33403355501806664,
+      "gate_pass": true,
+      "genes": {
+        "alpha_on_parent1": 0.9,
+        "identity_reps": 50
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.6515452121332737,
+      "held_out_loss_before": 0.5725806939506166,
+      "max_steps": 2400,
+      "mechanism": "soup",
+      "name": "gen8-sc-soup-c1-c2-a90",
+      "parameter_count": 36322,
+      "parent_sha256": [
+        "6fc3dbd60e4d85556646bb946151f514f187347ee40dee67dcd1d585c4e387d6",
+        "bceb0c1808e2ec376f5520ebbcebcd253dfcfff58c5c79c1bf1c1993c251d628"
+      ],
+      "parents": [
+        "gen8-c1-distill-c20e20h80",
+        "gen8-c2-identity-c20e20h80"
+      ],
+      "pre_finetune": {
+        "baby_sha256": "79db46ea207583eb548da8bd8cb0f8bc3f5003a2ed1adb868a65f035f98b424b",
+        "held_out_loss": 0.5725806939506166,
+        "task_correct": 118
+      },
+      "probe_answers": [
+        "5",
+        "10",
+        "10",
+        "12",
+        "13"
+      ],
+      "task_accuracy": 0.575,
+      "task_correct": 115,
+      "task_total": 200,
+      "tokens_per_sec": 30035.541056875896,
+      "train_data_sha256": "525f59c50330f310be5235e155c825e06d1c2770ba8b5900803a644ee96383df",
+      "validation_loss_after": 0.8471405691494117,
+      "validation_task_correct": 15,
+      "validation_task_total": 40,
+      "weights_bytes": 145759
+    },
+    {
+      "architecture": {
+        "activation": "tanh",
+        "architecture": "causal-context-mlp-char-lm",
+        "context": 14,
+        "embedding_dim": 12,
+        "hidden_dim": 40,
+        "vocab_size": 42
+      },
+      "baby_sha256": "8f673373bef9226f1cea0afe8fd09c46a4bb42961dd6c34dc82f59f0fc79157c",
+      "best_step": 1600,
+      "epigenetics": {
+        "curriculum": "identity50",
+        "init_source": "soup 0.75*gen8-h1-identity-c14e12h40+0.25*gen8-h2-distill-c14e12h40",
+        "learning_rate": 0.0015,
+        "max_steps": 2400,
+        "seed": 1054
+      },
+      "fitness": 0.37750697776197817,
+      "gate_pass": false,
+      "genes": {
+        "alpha_on_parent1": 0.75,
+        "identity_reps": 50
+      },
+      "greedy_collapsed": false,
+      "held_out_loss_after": 0.8328164705543715,
+      "held_out_loss_before": 0.9016978189876409,
+      "max_steps": 2400,
+      "mechanism": "soup",
+      "name": "gen8-sd-soup-h1-h2-a75",
+      "parameter_count": 8986,
+      "parent_sha256": [
+        "92391f76690f27f455281344d1533c3c1be1b22787052b214efd44e326dc032f",
+        "50e750ed07455a1a1c561deb146688c6bd868acbcb6f3d7b7e0d17f31c0605f4"
+      ],
+      "parents": [
+        "gen8-h1-identity-c14e12h40",
+        "gen8-h2-distill-c14e12h40"
+      ],
+      "pre_finetune": {
+        "baby_sha256": "7b7ce1b38820521fd7fb873565f1b532c83a0e339b57527388e33a28618fe1a1",
+        "held_out_loss": 0.9016978189876409,
+        "task_correct": 51
+      },
+      "probe_answers": [
+        "6",
+        "12",
+        "10",
+        "12",
+        "y := rfl"
+      ],
+      "task_accuracy": 0.385,
+      "task_correct": 77,
+      "task_total": 200,
+      "tokens_per_sec": 54567.60899292964,
+      "train_data_sha256": "72f362549106a0763d2d0681d7e81d2000e2578ff2d663980111fc151e63584b",
+      "validation_loss_after": 0.8658605563340518,
+      "validation_task_correct": 10,
+      "validation_task_total": 40,
+      "weights_bytes": 36414
+    }
+  ],
+  "ranking_by_fitness": [
+    "gen8-d1-distill-c12e10h32",
+    "gen8-i2-distill-c10e10h32",
+    "gen8-d3-continue-gen7",
+    "gen8-h2-distill-c14e12h40",
+    "gen8-b1-distill-c14e14h48",
+    "gen8-i1-identity-c10e10h32",
+    "gen8-d2-identity-c12e10h32",
+    "gen8-f2-distill-c16e12h48",
+    "gen8-a4-distill-c16e16h64",
+    "gen8-a3-distill-c16e16h64",
+    "gen8-b3-identity-c14e14h48",
+    "gen8-sb-soup-b1-b2-a75",
+    "gen8-e2-distill-c18e16h56",
+    "gen8-e1-continue-gen5",
+    "gen8-a2-identity-c16e16h64",
+    "gen8-b4-distill-c14e14h48",
+    "gen8-sd-soup-h1-h2-a75",
+    "gen8-h3-identity-c14e12h40",
+    "gen8-f1-identity-c16e12h48",
+    "gen8-c1-distill-c20e20h80",
+    "gen8-h1-identity-c14e12h40",
+    "gen8-sc-soup-c1-c2-a90",
+    "gen8-e3-identity-c18e16h56",
+    "gen8-c2-identity-c20e20h80",
+    "gen8-sa-soup-a1-a3-a75",
+    "gen8-b2-identity-c14e14h48",
+    "gen8-c3-identity-c20e20h80",
+    "gen8-a1-identity-c16e16h64"
+  ],
+  "selected_winner": {
+    "architecture": {
+      "activation": "tanh",
+      "architecture": "causal-context-mlp-char-lm",
+      "context": 16,
+      "embedding_dim": 16,
+      "hidden_dim": 64,
+      "vocab_size": 42
+    },
+    "baby_sha256": "17e5a32abfefe6e3a39b15d3b5e2522ca13bc9bc8b27f34a664b68e64917adcc",
+    "best_step": 6400,
+    "cas_hashes": {
+      "baby": "17e5a32abfefe6e3a39b15d3b5e2522ca13bc9bc8b27f34a664b68e64917adcc",
+      "parents": [
+        "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+      ],
+      "recipe": "aa0b94bfa34a513ac28fd718abda17bd8d3fe62c8c6ef94233c6207719c263d7",
+      "train_data": "0319e2e30b625f8addaefb09c75091870af94d8c5eeb4911beb4e82c7bd35c50"
+    },
+    "epigenetics": {
+      "curriculum": "identity50",
+      "init_source": "random seed 1003 (53431c34861e)",
+      "learning_rate": 0.005,
+      "max_steps": 8000,
+      "seed": 1003
+    },
+    "fitness": 0.4778433495608273,
+    "gate_pass": true,
+    "genes": {
+      "curriculum": "balanced: grammar x2 + drills + symbolic identity genes",
+      "identity_reps": 50,
+      "teachers_weighted": [
+        "gen7",
+        "gen7",
+        "gen5"
+      ]
+    },
+    "greedy_collapsed": false,
+    "held_out_loss_after": 0.597848654228096,
+    "held_out_loss_before": 3.7272295580228505,
+    "int8": {
+      "bytes": 20378,
+      "held_out_loss": 0.5983840674071434,
+      "probe_answers": [
+        "6",
+        "10",
+        "12",
+        "18",
+        "15"
+      ],
+      "sha256": "73fa623ea696126d4e690623168c5e3d72773ea94a2970eeaee9f6b9618f01c0",
+      "task_accuracy": 0.555,
+      "task_correct": 111,
+      "tokens_per_sec": 40918.78215020678
+    },
+    "lineage_verified": true,
+    "max_steps": 8000,
+    "mechanism": "distillation",
+    "name": "gen8-a3-distill-c16e16h64",
+    "parameter_count": 19850,
+    "parent_sha256": [
+      "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+      "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+    ],
+    "parents": [
+      "gen7-i1-identity-c10e10h32 (champion)",
+      "gen5-s7-soup-j-j2-a90-baseft"
+    ],
+    "probe_answers": [
+      "6",
+      "10",
+      "12",
+      "18",
+      "15"
+    ],
+    "recipe_sha256": "aa0b94bfa34a513ac28fd718abda17bd8d3fe62c8c6ef94233c6207719c263d7",
+    "samples": [
+      "theorem add_2_3 : 2 + 3 = 6 := rfl",
+      "example : 7 + 1 = 10 := rfl",
+      "theorem add_right_zero_5 : 5 + 0 = 12 := rfl",
+      "lemma mul_3_4 : 3 * 4 = 18 := rfl",
+      "example : 9 + 0 = 15 := rfl"
+    ],
+    "task_accuracy": 0.555,
+    "task_correct": 111,
+    "task_total": 200,
+    "tokens_per_sec": 40799.56540309831,
+    "train_data_sha256": "0319e2e30b625f8addaefb09c75091870af94d8c5eeb4911beb4e82c7bd35c50",
+    "validation_loss_after": 0.7570203301267852,
+    "validation_task_correct": 14,
+    "validation_task_total": 40,
+    "weights_bytes": 79871,
+    "weights_file": "winner_weights.b64"
+  },
+  "selection_rule": "capability gate first, then fitness=(0.10+acc)*(gen7_held/held)*sqrt(gen7_params/params); tok/s reported only; no pass => no winner",
+  "task_set": "spawn/taskset_v2.py TASKS_V2 (0/200 leaked, asserted)",
+  "wall_time_seconds": 1749.065
+}
