@@ -1,0 +1,62 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen50-b1-xoaunit20-gen49b3-gen49b5",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "crossover aunit20 of gen49-b3-xoembout-gen48c3-gen48b1 (archived frontier, 130/200 held 0.6276) x gen49-b5-xoembout-gen48a1-gen48c2 (archived frontier, 130/200 held 0.6291) (block/unit inheritance, dyn=ema999+dpo1+sam0.5+ngene2+xo:aunit20)",
+    "learning_rate": 0.0002,
+    "max_steps": 24000,
+    "seed": 50008
+  },
+  "generation": 50,
+  "genes": {
+    "curriculum": "grammar x18 + drills + identity + Lean-checked numeric traces x2 + Lean genes x1 + reverse/nested identity genes x2 + old traces x0, dynamics=ema999+dpo1+sam0.5+ngene2+xo:aunit20 (Lean 4.15.0 run, manifest spawn/generation50/lean_manifest.json)",
+    "dynamics": "ema999+dpo1+sam0.5+ngene2+xo:aunit20",
+    "freeze": null,
+    "grammar_x": 18,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "lean_x": 1,
+    "loss_shaping": {
+      "anchor": 0.0,
+      "answ": 1.0,
+      "ctxdrop": 0.0,
+      "dpo": 1.0,
+      "ewc": 0.0,
+      "focal": 0.0,
+      "ls": 0.0,
+      "neft": 0.0,
+      "order": "",
+      "orpo": 0.0,
+      "qat": 0.0,
+      "rft": 0.0,
+      "sam": 0.5,
+      "unl": 0.0,
+      "wnoise": 0.0
+    },
+    "new_gene_x": 2,
+    "ntrace_x": 2,
+    "teachers_weighted": [],
+    "trace_x": 0,
+    "transplant": null
+  },
+  "license": "MIT",
+  "mechanism": "crossover_continued",
+  "parent_sha256": [
+    "93c4a390656aac65374269dbdf9bf49a9044b7fc868aa1ff86c36f72eb427790",
+    "5b9d6d8ae9537c9718608c8678f29f62da7cdb0334477b4e3d66752fde0b2bea"
+  ],
+  "parents": [
+    "gen49-b3-xoembout-gen48c3-gen48b1 (archived frontier, 130/200 held 0.6276)",
+    "gen49-b5-xoembout-gen48a1-gen48c2 (archived frontier, 130/200 held 0.6291)"
+  ],
+  "selected_winner": false,
+  "selection": "gate v2>=131/200 and held<0.6614 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen44; no pass => no winner"
+}
