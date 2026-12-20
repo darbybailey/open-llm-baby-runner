@@ -1,0 +1,32 @@
+{
+  "canary_exit_code": 1,
+  "canary_false_line": "theorem canary_false : 2 + 2 = 5 := rfl",
+  "canary_rejected": true,
+  "chunk_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "exit_code": 0,
+  "gene_block_lines": 604,
+  "lean_binary": "/home/hatch/workspace/tools/lean/lean-4.15.0-linux/bin/lean",
+  "lean_version": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)",
+  "ntrace_block_lines": 3004,
+  "pinned_tarball_sha256": "af71a2569a9f68337de2434829b3008cd8e32c436e9cb6bd8c84a2c2ba3585c9",
+  "pinned_url": "https://github.com/leanprover/lean4/releases/download/v4.15.0/lean-4.15.0-linux.tar.zst",
+  "pinned_version": "4.15.0",
+  "scope": "all unique complete theorem/lemma/example lines (with := proof) in the Gen40 curriculum except legacy base grammar corpus lines (unchanged for comparability; contains false-proof zero_add := rfl, flagged)",
+  "stderr_tail": "\n\n\n",
+  "transformation": "leading lemma -> theorem (Mathlib syntax, not Lean core); statement+proof exact",
+  "unique_lines_verified": 4262,
+  "verified": true,
+  "wrapped_bytes": 275093,
+  "wrapped_files": [
+    "lean_genes_0.lean",
+    "lean_genes_1.lean",
+    "lean_genes_2.lean",
+    "lean_genes_3.lean"
+  ],
+  "wrapped_sha256": "424f00bb0e11e7b42b0ca73d64c940ecedc4f948a8e5ca08b159eea261c2d121"
+}

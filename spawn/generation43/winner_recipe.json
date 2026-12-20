@@ -1,0 +1,41 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen43-sb-soup-b1-c1-a85",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "soup 0.85*gen43-b1-dpo1ls-gen39best+0.15000000000000002*gen43-c1-dpo1-gen32best",
+    "learning_rate": 0.0002,
+    "max_steps": 20000,
+    "seed": 43052
+  },
+  "generation": 41,
+  "genes": {
+    "alpha_on_parent1": 0.85,
+    "dynamics": "ema999+dpo1",
+    "grammar_x": 36,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "lean_x": 0.5,
+    "ntrace_x": 1,
+    "trace_x": 0
+  },
+  "license": "MIT",
+  "mechanism": "soup",
+  "parent_sha256": [
+    "b6d0fe059bb164b60b6f5573acffbda9b0f2a265d93198199d17813f6d95ff7e",
+    "84279e462330328fcbb0633e2dc2142fe0c14cce6f28cd7ac0ba9f15e89b434a"
+  ],
+  "parents": [
+    "gen43-b1-dpo1ls-gen39best",
+    "gen43-c1-dpo1-gen32best"
+  ],
+  "selected_winner": true,
+  "selection": "gate v2>=127/200 and held<0.6708 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen21; no pass => no winner"
+}
