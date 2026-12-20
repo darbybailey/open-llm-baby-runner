@@ -1,0 +1,43 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 48,
+    "vocab_size": 42
+  },
+  "baby": "gen17-c1-distill-c16e12h48",
+  "epigenetics": {
+    "curriculum": "identity18",
+    "init_source": "random seed 10007 (d45f22f684ad)",
+    "learning_rate": 0.004,
+    "max_steps": 20000,
+    "seed": 10007
+  },
+  "generation": 17,
+  "genes": {
+    "curriculum": "grammar-heavy: grammar x6 + drills + identity + verified traces + math genes v2 (assoc/distrib/double, Python-asserted)",
+    "grammar_x": 6,
+    "identity_reps": 18,
+    "teachers_weighted": [
+      "gen15",
+      "gen16best",
+      "gen14best"
+    ]
+  },
+  "license": "MIT",
+  "mechanism": "distillation",
+  "parent_sha256": [
+    "9290a058dd73379dd95ff4b436d8feaaf3193efe79e48da9816685cc45fa5f2d",
+    "6a0f840ed3c328462918e22d87ae040f18980380c31324e8bfdc246624f38c6e",
+    "dc78a3a281e279ff1c4fd2fa72aa835584da0a5fdc3c4ca924a2f2cfb11e7a2c"
+  ],
+  "parents": [
+    "gen15-sf-soup-gen11-gen14best-a93 (champion)",
+    "gen16-a3-continue-gen14best-g14 (culled best child, 122/200)",
+    "gen14-a3-continue-gen13best-g10 (culled best child, 128/200)"
+  ],
+  "selected_winner": false,
+  "selection": "gate v2>=124/200 and held<0.6902 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen15; no pass => no winner"
+}

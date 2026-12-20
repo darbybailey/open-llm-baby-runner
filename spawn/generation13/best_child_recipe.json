@@ -1,0 +1,35 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen13-b2-continue-gen12best-g8",
+  "epigenetics": {
+    "curriculum": "identity10",
+    "init_source": "gen12-d2-continue-gen11 (culled best child, 122/200) weights",
+    "learning_rate": 0.0007,
+    "max_steps": 8000,
+    "seed": 6007
+  },
+  "generation": 13,
+  "genes": {
+    "curriculum": "grammar-heavy: grammar x8 + drills + identity + verified traces",
+    "grammar_x": 8,
+    "identity_reps": 10,
+    "teachers_weighted": []
+  },
+  "license": "MIT",
+  "mechanism": "continued",
+  "parent_sha256": [
+    "1c0473f502d3f739fbcaa64fa68a131480939de5f61f5a88d2e2ad29e8934f50"
+  ],
+  "parents": [
+    "gen12-d2-continue-gen11 (culled best child, 122/200)"
+  ],
+  "selected_winner": false,
+  "selection": "gate v2>=120/200 and held<0.7075 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen11; no pass => no winner"
+}
