@@ -684,6 +684,16 @@ def main() -> int:
         weights, int8 = SPAWN_DIR / "generation66/winner_weights_int8.b64", True
         if not weights.exists():
             weights = SPAWN_DIR / "generation66/best_child_weights_int8.b64"
+    if "--gen67" in args:
+        args.remove("--gen67")
+        weights = SPAWN_DIR / "generation67/winner_weights.b64"
+        if not weights.exists():
+            weights = SPAWN_DIR / "generation67/best_child_weights.b64"
+    if "--gen67-int8" in args:
+        args.remove("--gen67-int8")
+        weights, int8 = SPAWN_DIR / "generation67/winner_weights_int8.b64", True
+        if not weights.exists():
+            weights = SPAWN_DIR / "generation67/best_child_weights_int8.b64"
     if "--weights" in args:
         i = args.index("--weights")
         weights = Path(args[i + 1]); del args[i:i + 2]
