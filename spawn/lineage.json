@@ -1,0 +1,648 @@
+{
+  "family_registry": {
+    "snapshot": "real-registry.json (Gen2-67 litter records + Gen1 ancestor)",
+    "count_litter_records": 1388,
+    "total_family_including_gen1": 1389,
+    "champion": "gen67-t07s6-campjgeneqat",
+    "champion_status": "local, pending Grok bot verifier",
+    "registry_root_sha256": "68180d018c6c654aa238caf767331ae6a1bf0683a22fb5986c5ff9d06227804c",
+    "rule": "append-only; every baby preserved forever, archived, adoptable, still in the family; records are never altered or deleted"
+  },
+  "lineage_chains": {
+    "gen67": [
+      {
+        "gen": 67,
+        "name": "gen67-t07s6-campjgeneqat",
+        "sha256": "5c6ae74de8535c270e6f5df43237189f73f4e1fc91010a90875c140be22b7429",
+        "parents_recorded": [
+          "gen66-t07s-camp1500s6 (archived frontier, 138/200 held 0.6202, 9,946p)"
+        ]
+      },
+      {
+        "gen": 66,
+        "name": "gen66-t07s-camp1500s6",
+        "sha256": "bffef1435dcb5f273b9bf2f64c7ee1845f1f948ac343540e95ec015d1a5d43d4",
+        "parents_recorded": [
+          "gen65-t07-std-ctrl1 (archived, 138/200 held 0.6204, 9,946p)"
+        ]
+      },
+      {
+        "gen": 65,
+        "name": "gen65-t07-std-ctrl1",
+        "sha256": "28cd2728362fc7c0a329d2bd8c105a44e19d8fa02ca9ae97243bfed93b0c9486",
+        "parents_recorded": [
+          "gen61-ctrl1-std6000-regrowc16ggene1-g59b3 (archived litter-best by task, 157/200 held 0.6394, 9,946p)"
+        ]
+      },
+      {
+        "gen": 61,
+        "name": "gen61-ctrl1-std6000-regrowc16ggene1-g59b3",
+        "sha256": "15e1bb041718b4c7b9036c8dd3d2b9d56fe7059c7b43f555a2adcdb2688ef77b",
+        "parents_recorded": [
+          "gen59-b3-slicec12fgene1-g58c2 (archived c12h40, 150/200 held 0.6415)"
+        ]
+      },
+      {
+        "gen": 59,
+        "name": "gen59-b3-slicec12fgene1-g58c2",
+        "sha256": "319018f079dda30c4e4658f3d5b68bdbae42a3516e1c52beb77551c3e8a8f8eb",
+        "parents_recorded": [
+          "gen58-c2-egene1-g56b3 (archived c20h40, 133/200 held 0.6292)"
+        ]
+      },
+      {
+        "gen": 58,
+        "name": "gen58-c2-egene1-g56b3",
+        "sha256": "385aba3996384532b88da3318ed99e286279f3ddfa65fc3ea0229f942203862a",
+        "parents_recorded": [
+          "gen56-b3-transc20ugene1-g55c1 (archived c20, 133/200 held 0.6277)"
+        ]
+      },
+      {
+        "gen": 56,
+        "name": "gen56-b3-transc20ugene1-g55c1",
+        "sha256": "db93ee708379cb3733890908be4dcc48e05006d1d389e793dd5d563153581ec5",
+        "parents_recorded": [
+          "gen55-c1-vgene1-gen50b1 (archived, 133/200 held 0.6294)"
+        ]
+      },
+      {
+        "gen": 55,
+        "name": "gen55-c1-vgene1-gen50b1",
+        "sha256": "4b2b518154313f86193f3568bb488b5cdcc50864cae935256e75584dbd2d8473",
+        "parents_recorded": [
+          "gen50-b1-xoaunit20-gen49b3-gen49b5 (archived frontier, 130/200 held 0.6278)"
+        ]
+      },
+      {
+        "gen": 50,
+        "name": "gen50-b1-xoaunit20-gen49b3-gen49b5",
+        "sha256": "e27ac72e630a59282b30e20af23628b94ae17a49c9af720bf2e9c45d5e79c888",
+        "parents_recorded": [
+          "gen49-b3-xoembout-gen48c3-gen48b1 (archived frontier, 130/200 held 0.6276)",
+          "gen49-b5-xoembout-gen48a1-gen48c2 (archived frontier, 130/200 held 0.6291)"
+        ]
+      },
+      {
+        "gen": 49,
+        "name": "gen49-b3-xoembout-gen48c3-gen48b1",
+        "sha256": "93c4a390656aac65374269dbdf9bf49a9044b7fc868aa1ff86c36f72eb427790",
+        "parents_recorded": [
+          "gen48-c3-dietdpo1sam1ngene2-gen47a2 (archived, 130/200 held 0.6578)",
+          "gen48-b1-xoemboutdiet-gen47a2-gen32best (archived frontier, 130/200 held 0.6259)"
+        ]
+      },
+      {
+        "gen": 48,
+        "name": "gen48-c3-dietdpo1sam1ngene2-gen47a2",
+        "sha256": "7fb8fb7ab5631700f49ba8f6013ce8d9d9019b3bafeafc097d88bbc2e1a167e8",
+        "parents_recorded": [
+          "gen47-a2-ngene2dietdpo1sam05-gen44 (archived, 130/200 held 0.6576)"
+        ]
+      },
+      {
+        "gen": 47,
+        "name": "gen47-a2-ngene2dietdpo1sam05-gen44",
+        "sha256": "1550981e68cf8db154d83025982d12f4def32b864c05fbd14776bb99355b7117",
+        "parents_recorded": [
+          "gen44-a2-dpo1-gen43 (champion, 130/200 held 0.6614)"
+        ]
+      },
+      {
+        "gen": 44,
+        "name": "gen44-a2-dpo1-gen43",
+        "sha256": "2606ab12b341bd7aab784bd368b4cbb9ee4c6098f7a228dbf146d437c6f081f1",
+        "parents_recorded": [
+          "gen43-sb-soup-b1-c1-a85"
+        ]
+      },
+      {
+        "gen": 43,
+        "name": "gen43-sb-soup-b1-c1-a85",
+        "sha256": "e25270be01b6e5ef5bfdc569591771a08c792398658132891e6726f57e968129",
+        "parents_recorded": [
+          "gen43-b1-dpo1ls-gen39best",
+          "gen43-c1-dpo1-gen32best"
+        ]
+      },
+      {
+        "gen": 43,
+        "name": "gen43-b1-dpo1ls-gen39best",
+        "sha256": "b6d0fe059bb164b60b6f5573acffbda9b0f2a265d93198199d17813f6d95ff7e",
+        "parents_recorded": [
+          "gen39-c3-wnanch1ls-gen36best (culled best child, 131/200 held 0.7051)"
+        ]
+      },
+      {
+        "gen": 39,
+        "name": "gen39-c3-wnanch1ls-gen36best",
+        "sha256": "84614f04ba589d506177053e38da9e554c4b4a35605c4351543b26faabc1053e",
+        "parents_recorded": [
+          "gen36-h2-anch03ls005-gen35best (culled best child, 132/200 held 0.7065)"
+        ]
+      },
+      {
+        "gen": 36,
+        "name": "gen36-h2-anch03ls005-gen35best",
+        "sha256": "523a0eb48f0beb61ad850bd8c0621747d51063e836801cf998688a1da6e92418",
+        "parents_recorded": [
+          "gen35-a1-frz2out-gen34best (culled best child, 129/200 held 0.7163)"
+        ]
+      },
+      {
+        "gen": 35,
+        "name": "gen35-a1-frz2out-gen34best",
+        "sha256": "90a868a541b4b581afd27f328f29c061a01d451c8bdd98b1133dbd01e1acdefa",
+        "parents_recorded": [
+          "gen34-e2-frzembout-gen26best (culled best child, 129/200 held 0.7160)"
+        ]
+      },
+      {
+        "gen": 34,
+        "name": "gen34-e2-frzembout-gen26best",
+        "sha256": "9684c4b7b4e23d63e51e5742c6cd4168f680d3197ef82d96e94de48d24d04a00",
+        "parents_recorded": [
+          "gen26-c2-trace-gen25best-t1 (culled best child, 128/200)"
+        ]
+      },
+      {
+        "gen": 26,
+        "name": "gen26-c2-trace-gen25best-t1",
+        "sha256": "520a38f20badc65b681293081211920bd03ab2e8930bb72f202b747beb494925",
+        "parents_recorded": [
+          "gen25-c2-trace-gen24best-t1 (culled best child, 128/200)"
+        ]
+      },
+      {
+        "gen": 25,
+        "name": "gen25-c2-trace-gen24best-t1",
+        "sha256": "04333de091e53baf218bd381e6a4468ed17283b99d30706655f300cec7906718",
+        "parents_recorded": [
+          "gen24-e1-trace-gen14best-t1 (culled best child, 129/200)"
+        ]
+      },
+      {
+        "gen": 24,
+        "name": "gen24-e1-trace-gen14best-t1",
+        "sha256": "824efe5a766464cb8f27225fd21c110df295afb4fbc015aa4ff3979055006c09",
+        "parents_recorded": [
+          "gen14-a3-continue-gen13best-g10 (culled best child, 128/200)"
+        ]
+      },
+      {
+        "gen": 14,
+        "name": "gen14-a3-continue-gen13best-g10",
+        "sha256": "dc78a3a281e279ff1c4fd2fa72aa835584da0a5fdc3c4ca924a2f2cfb11e7a2c",
+        "parents_recorded": [
+          "gen13-b2-continue-gen12best-g8 (culled best child, 128/200)"
+        ]
+      },
+      {
+        "gen": 13,
+        "name": "gen13-b2-continue-gen12best-g8",
+        "sha256": "32df9e53cdb54bd9a876529d653d9644d12d695444313bbfa0b31d19d91c766e",
+        "parents_recorded": [
+          "gen12-d2-continue-gen11 (culled best child, 122/200)"
+        ]
+      },
+      {
+        "gen": 12,
+        "name": "gen12-d2-continue-gen11",
+        "sha256": "1c0473f502d3f739fbcaa64fa68a131480939de5f61f5a88d2e2ad29e8934f50",
+        "parents_recorded": [
+          "gen11-c4-identity-c16e12h40 (champion)"
+        ]
+      },
+      {
+        "gen": 11,
+        "name": "gen11-c4-identity-c16e12h40",
+        "sha256": "a67d94b6cf057ae2725877550042c6b7deff039fb32697f6b07d8c3cdbbb103d",
+        "parents_recorded": [
+          "gen10-f3-distill-c10e12h48 (champion)",
+          "gen8-a3-distill-c16e16h64"
+        ]
+      },
+      {
+        "gen": 10,
+        "name": "gen10-f3-distill-c10e12h48",
+        "sha256": "53f02e9d1d350b41977c435ef2b7232004cbfc9f84e0be4e74228bc3bba884d6",
+        "parents_recorded": [
+          "gen9-d4-identity-c10e10h32 (champion)",
+          "gen8-a3-distill-c16e16h64",
+          "gen7-i1-identity-c10e10h32"
+        ]
+      },
+      {
+        "gen": 9,
+        "name": "gen9-d4-identity-c10e10h32",
+        "sha256": "58d47e2884579e2f7d7ed5f5d79df2a27710b6f65163a9bb51836e9d064b46cc",
+        "parents_recorded": [
+          "gen8-a3-distill-c16e16h64 (champion)",
+          "gen7-i1-identity-c10e10h32"
+        ]
+      },
+      {
+        "gen": 8,
+        "name": "gen8-a3-distill-c16e16h64",
+        "sha256": "17e5a32abfefe6e3a39b15d3b5e2522ca13bc9bc8b27f34a664b68e64917adcc",
+        "parents_recorded": [
+          "gen7-i1-identity-c10e10h32 (champion)",
+          "gen5-s7-soup-j-j2-a90-baseft"
+        ]
+      },
+      {
+        "gen": 7,
+        "name": "gen7-i1-identity-c10e10h32",
+        "sha256": "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "parents_recorded": [
+          "gen6-d2-distill-c12e10h32-stretch (champion)",
+          "gen5-s7-soup-j-j2-a90-baseft"
+        ]
+      },
+      {
+        "gen": 6,
+        "name": "gen6-d2-distill-c12e10h32-stretch",
+        "sha256": "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3",
+        "parents_recorded": [
+          "gen5-s7-soup-j-j2-a90-baseft (teacher)",
+          "gen4-j-c14e14h48-drill4 (teacher)",
+          "gen3-f-c16e12h32 (teacher)"
+        ]
+      },
+      {
+        "gen": 5,
+        "name": "gen5-s7-soup-j-j2-a90-baseft",
+        "sha256": "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87",
+        "parents_recorded": [
+          "gen4-j-c14e14h48-drill4 (retrained, exact recipe)",
+          "gen4-j arch, seed101 drill4"
+        ]
+      },
+      {
+        "gen": 4,
+        "name": "gen4-j-c14e14h48-drill4",
+        "sha256": "0af277615046725921af91ca2bed91a4a4db8adebb98830b22abb6ce6b405d7e",
+        "parents_recorded": null
+      },
+      {
+        "gen": 3,
+        "name": "gen3-f-c16e12h32",
+        "sha256": "04e54303b7605306939a87d48d380480d177fffed7fbec197bd1beadb867f076",
+        "parents_recorded": null,
+        "note": "selected winner of its generation; parent link not recorded in registry"
+      },
+      {
+        "gen": 2,
+        "name": "gen2-h-small-context16-hidden64",
+        "sha256": "ba0fbee2a36548caca11ce1814b0a8c1f2c78c6bd50f6f5f5af2c415ace83e6c",
+        "parents_recorded": null,
+        "note": "selected winner of its generation; parent link not recorded in registry"
+      },
+      {
+        "gen": 1,
+        "name": "gen1-ancestor",
+        "sha256": "bec139d3891d0802d138692c44c212956607f0272e8c5bf171cd9f82ae34b69f",
+        "parents_recorded": null,
+        "note": "original ancestor; CAS lineage verified at spawn (MODEL_CARD.md)"
+      }
+    ],
+    "gen61": [
+      {
+        "gen": 61,
+        "name": "gen61-l3-camp1500-champggene1-g60sb",
+        "sha256": "c376fd735f6b1bea3aaf4dedc6875beef9375b0d2274dda9f2c098c9d1d4aae9",
+        "parents_recorded": [
+          "gen60-sb-alignsoup-a3-a5-a90 (champion, 135/200 held 0.6176, 9,946p)"
+        ]
+      },
+      {
+        "gen": 60,
+        "name": "gen60-sb-alignsoup-a3-a5-a90",
+        "sha256": "b8ee36b0b998480579f31cee04cd1f13c93c13dfeffb93a109a8404cad4641c0",
+        "parents_recorded": [
+          "gen60-a3-regrowc16ggene1-g59b3",
+          "gen60-a5-regrowc16ggene1-g59a5"
+        ]
+      },
+      {
+        "gen": 60,
+        "name": "gen60-a3-regrowc16ggene1-g59b3",
+        "sha256": "a7c1a5d295e9dfebaf3db8c237a74e69e817d1a40b2607311a43b16c36ee5017",
+        "parents_recorded": [
+          "gen59-b3-slicec12fgene1-g58c2 (archived c12h40, 150/200 held 0.6415)"
+        ]
+      },
+      {
+        "gen": 59,
+        "name": "gen59-b3-slicec12fgene1-g58c2",
+        "sha256": "319018f079dda30c4e4658f3d5b68bdbae42a3516e1c52beb77551c3e8a8f8eb",
+        "parents_recorded": [
+          "gen58-c2-egene1-g56b3 (archived c20h40, 133/200 held 0.6292)"
+        ]
+      },
+      {
+        "gen": 58,
+        "name": "gen58-c2-egene1-g56b3",
+        "sha256": "385aba3996384532b88da3318ed99e286279f3ddfa65fc3ea0229f942203862a",
+        "parents_recorded": [
+          "gen56-b3-transc20ugene1-g55c1 (archived c20, 133/200 held 0.6277)"
+        ]
+      },
+      {
+        "gen": 56,
+        "name": "gen56-b3-transc20ugene1-g55c1",
+        "sha256": "db93ee708379cb3733890908be4dcc48e05006d1d389e793dd5d563153581ec5",
+        "parents_recorded": [
+          "gen55-c1-vgene1-gen50b1 (archived, 133/200 held 0.6294)"
+        ]
+      },
+      {
+        "gen": 55,
+        "name": "gen55-c1-vgene1-gen50b1",
+        "sha256": "4b2b518154313f86193f3568bb488b5cdcc50864cae935256e75584dbd2d8473",
+        "parents_recorded": [
+          "gen50-b1-xoaunit20-gen49b3-gen49b5 (archived frontier, 130/200 held 0.6278)"
+        ]
+      },
+      {
+        "gen": 50,
+        "name": "gen50-b1-xoaunit20-gen49b3-gen49b5",
+        "sha256": "e27ac72e630a59282b30e20af23628b94ae17a49c9af720bf2e9c45d5e79c888",
+        "parents_recorded": [
+          "gen49-b3-xoembout-gen48c3-gen48b1 (archived frontier, 130/200 held 0.6276)",
+          "gen49-b5-xoembout-gen48a1-gen48c2 (archived frontier, 130/200 held 0.6291)"
+        ]
+      },
+      {
+        "gen": 49,
+        "name": "gen49-b3-xoembout-gen48c3-gen48b1",
+        "sha256": "93c4a390656aac65374269dbdf9bf49a9044b7fc868aa1ff86c36f72eb427790",
+        "parents_recorded": [
+          "gen48-c3-dietdpo1sam1ngene2-gen47a2 (archived, 130/200 held 0.6578)",
+          "gen48-b1-xoemboutdiet-gen47a2-gen32best (archived frontier, 130/200 held 0.6259)"
+        ]
+      },
+      {
+        "gen": 48,
+        "name": "gen48-c3-dietdpo1sam1ngene2-gen47a2",
+        "sha256": "7fb8fb7ab5631700f49ba8f6013ce8d9d9019b3bafeafc097d88bbc2e1a167e8",
+        "parents_recorded": [
+          "gen47-a2-ngene2dietdpo1sam05-gen44 (archived, 130/200 held 0.6576)"
+        ]
+      },
+      {
+        "gen": 47,
+        "name": "gen47-a2-ngene2dietdpo1sam05-gen44",
+        "sha256": "1550981e68cf8db154d83025982d12f4def32b864c05fbd14776bb99355b7117",
+        "parents_recorded": [
+          "gen44-a2-dpo1-gen43 (champion, 130/200 held 0.6614)"
+        ]
+      },
+      {
+        "gen": 44,
+        "name": "gen44-a2-dpo1-gen43",
+        "sha256": "2606ab12b341bd7aab784bd368b4cbb9ee4c6098f7a228dbf146d437c6f081f1",
+        "parents_recorded": [
+          "gen43-sb-soup-b1-c1-a85"
+        ]
+      },
+      {
+        "gen": 43,
+        "name": "gen43-sb-soup-b1-c1-a85",
+        "sha256": "e25270be01b6e5ef5bfdc569591771a08c792398658132891e6726f57e968129",
+        "parents_recorded": [
+          "gen43-b1-dpo1ls-gen39best",
+          "gen43-c1-dpo1-gen32best"
+        ]
+      },
+      {
+        "gen": 43,
+        "name": "gen43-b1-dpo1ls-gen39best",
+        "sha256": "b6d0fe059bb164b60b6f5573acffbda9b0f2a265d93198199d17813f6d95ff7e",
+        "parents_recorded": [
+          "gen39-c3-wnanch1ls-gen36best (culled best child, 131/200 held 0.7051)"
+        ]
+      },
+      {
+        "gen": 39,
+        "name": "gen39-c3-wnanch1ls-gen36best",
+        "sha256": "84614f04ba589d506177053e38da9e554c4b4a35605c4351543b26faabc1053e",
+        "parents_recorded": [
+          "gen36-h2-anch03ls005-gen35best (culled best child, 132/200 held 0.7065)"
+        ]
+      },
+      {
+        "gen": 36,
+        "name": "gen36-h2-anch03ls005-gen35best",
+        "sha256": "523a0eb48f0beb61ad850bd8c0621747d51063e836801cf998688a1da6e92418",
+        "parents_recorded": [
+          "gen35-a1-frz2out-gen34best (culled best child, 129/200 held 0.7163)"
+        ]
+      },
+      {
+        "gen": 35,
+        "name": "gen35-a1-frz2out-gen34best",
+        "sha256": "90a868a541b4b581afd27f328f29c061a01d451c8bdd98b1133dbd01e1acdefa",
+        "parents_recorded": [
+          "gen34-e2-frzembout-gen26best (culled best child, 129/200 held 0.7160)"
+        ]
+      },
+      {
+        "gen": 34,
+        "name": "gen34-e2-frzembout-gen26best",
+        "sha256": "9684c4b7b4e23d63e51e5742c6cd4168f680d3197ef82d96e94de48d24d04a00",
+        "parents_recorded": [
+          "gen26-c2-trace-gen25best-t1 (culled best child, 128/200)"
+        ]
+      },
+      {
+        "gen": 26,
+        "name": "gen26-c2-trace-gen25best-t1",
+        "sha256": "520a38f20badc65b681293081211920bd03ab2e8930bb72f202b747beb494925",
+        "parents_recorded": [
+          "gen25-c2-trace-gen24best-t1 (culled best child, 128/200)"
+        ]
+      },
+      {
+        "gen": 25,
+        "name": "gen25-c2-trace-gen24best-t1",
+        "sha256": "04333de091e53baf218bd381e6a4468ed17283b99d30706655f300cec7906718",
+        "parents_recorded": [
+          "gen24-e1-trace-gen14best-t1 (culled best child, 129/200)"
+        ]
+      },
+      {
+        "gen": 24,
+        "name": "gen24-e1-trace-gen14best-t1",
+        "sha256": "824efe5a766464cb8f27225fd21c110df295afb4fbc015aa4ff3979055006c09",
+        "parents_recorded": [
+          "gen14-a3-continue-gen13best-g10 (culled best child, 128/200)"
+        ]
+      },
+      {
+        "gen": 14,
+        "name": "gen14-a3-continue-gen13best-g10",
+        "sha256": "dc78a3a281e279ff1c4fd2fa72aa835584da0a5fdc3c4ca924a2f2cfb11e7a2c",
+        "parents_recorded": [
+          "gen13-b2-continue-gen12best-g8 (culled best child, 128/200)"
+        ]
+      },
+      {
+        "gen": 13,
+        "name": "gen13-b2-continue-gen12best-g8",
+        "sha256": "32df9e53cdb54bd9a876529d653d9644d12d695444313bbfa0b31d19d91c766e",
+        "parents_recorded": [
+          "gen12-d2-continue-gen11 (culled best child, 122/200)"
+        ]
+      },
+      {
+        "gen": 12,
+        "name": "gen12-d2-continue-gen11",
+        "sha256": "1c0473f502d3f739fbcaa64fa68a131480939de5f61f5a88d2e2ad29e8934f50",
+        "parents_recorded": [
+          "gen11-c4-identity-c16e12h40 (champion)"
+        ]
+      },
+      {
+        "gen": 11,
+        "name": "gen11-c4-identity-c16e12h40",
+        "sha256": "a67d94b6cf057ae2725877550042c6b7deff039fb32697f6b07d8c3cdbbb103d",
+        "parents_recorded": [
+          "gen10-f3-distill-c10e12h48 (champion)",
+          "gen8-a3-distill-c16e16h64"
+        ]
+      },
+      {
+        "gen": 10,
+        "name": "gen10-f3-distill-c10e12h48",
+        "sha256": "53f02e9d1d350b41977c435ef2b7232004cbfc9f84e0be4e74228bc3bba884d6",
+        "parents_recorded": [
+          "gen9-d4-identity-c10e10h32 (champion)",
+          "gen8-a3-distill-c16e16h64",
+          "gen7-i1-identity-c10e10h32"
+        ]
+      },
+      {
+        "gen": 9,
+        "name": "gen9-d4-identity-c10e10h32",
+        "sha256": "58d47e2884579e2f7d7ed5f5d79df2a27710b6f65163a9bb51836e9d064b46cc",
+        "parents_recorded": [
+          "gen8-a3-distill-c16e16h64 (champion)",
+          "gen7-i1-identity-c10e10h32"
+        ]
+      },
+      {
+        "gen": 8,
+        "name": "gen8-a3-distill-c16e16h64",
+        "sha256": "17e5a32abfefe6e3a39b15d3b5e2522ca13bc9bc8b27f34a664b68e64917adcc",
+        "parents_recorded": [
+          "gen7-i1-identity-c10e10h32 (champion)",
+          "gen5-s7-soup-j-j2-a90-baseft"
+        ]
+      },
+      {
+        "gen": 7,
+        "name": "gen7-i1-identity-c10e10h32",
+        "sha256": "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482",
+        "parents_recorded": [
+          "gen6-d2-distill-c12e10h32-stretch (champion)",
+          "gen5-s7-soup-j-j2-a90-baseft"
+        ]
+      },
+      {
+        "gen": 6,
+        "name": "gen6-d2-distill-c12e10h32-stretch",
+        "sha256": "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3",
+        "parents_recorded": [
+          "gen5-s7-soup-j-j2-a90-baseft (teacher)",
+          "gen4-j-c14e14h48-drill4 (teacher)",
+          "gen3-f-c16e12h32 (teacher)"
+        ]
+      },
+      {
+        "gen": 5,
+        "name": "gen5-s7-soup-j-j2-a90-baseft",
+        "sha256": "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87",
+        "parents_recorded": [
+          "gen4-j-c14e14h48-drill4 (retrained, exact recipe)",
+          "gen4-j arch, seed101 drill4"
+        ]
+      },
+      {
+        "gen": 4,
+        "name": "gen4-j-c14e14h48-drill4",
+        "sha256": "0af277615046725921af91ca2bed91a4a4db8adebb98830b22abb6ce6b405d7e",
+        "parents_recorded": null
+      },
+      {
+        "gen": 3,
+        "name": "gen3-f-c16e12h32",
+        "sha256": "04e54303b7605306939a87d48d380480d177fffed7fbec197bd1beadb867f076",
+        "parents_recorded": null,
+        "note": "selected winner of its generation; parent link not recorded in registry"
+      },
+      {
+        "gen": 2,
+        "name": "gen2-h-small-context16-hidden64",
+        "sha256": "ba0fbee2a36548caca11ce1814b0a8c1f2c78c6bd50f6f5f5af2c415ace83e6c",
+        "parents_recorded": null,
+        "note": "selected winner of its generation; parent link not recorded in registry"
+      },
+      {
+        "gen": 1,
+        "name": "gen1-ancestor",
+        "sha256": "bec139d3891d0802d138692c44c212956607f0272e8c5bf171cd9f82ae34b69f",
+        "parents_recorded": null,
+        "note": "original ancestor; CAS lineage verified at spawn (MODEL_CARD.md)"
+      }
+    ],
+    "gen6": [
+      {
+        "gen": 6,
+        "name": "gen6-d2-distill-c12e10h32-stretch",
+        "sha256": "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3",
+        "parents_recorded": [
+          "gen5-s7-soup-j-j2-a90-baseft (teacher)",
+          "gen4-j-c14e14h48-drill4 (teacher)",
+          "gen3-f-c16e12h32 (teacher)"
+        ]
+      },
+      {
+        "gen": 5,
+        "name": "gen5-s7-soup-j-j2-a90-baseft",
+        "sha256": "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87",
+        "parents_recorded": [
+          "gen4-j-c14e14h48-drill4 (retrained, exact recipe)",
+          "gen4-j arch, seed101 drill4"
+        ]
+      },
+      {
+        "gen": 4,
+        "name": "gen4-j-c14e14h48-drill4",
+        "sha256": "0af277615046725921af91ca2bed91a4a4db8adebb98830b22abb6ce6b405d7e",
+        "parents_recorded": null
+      },
+      {
+        "gen": 3,
+        "name": "gen3-f-c16e12h32",
+        "sha256": "04e54303b7605306939a87d48d380480d177fffed7fbec197bd1beadb867f076",
+        "parents_recorded": null,
+        "note": "selected winner of its generation; parent link not recorded in registry"
+      },
+      {
+        "gen": 2,
+        "name": "gen2-h-small-context16-hidden64",
+        "sha256": "ba0fbee2a36548caca11ce1814b0a8c1f2c78c6bd50f6f5f5af2c415ace83e6c",
+        "parents_recorded": null,
+        "note": "selected winner of its generation; parent link not recorded in registry"
+      },
+      {
+        "gen": 1,
+        "name": "gen1-ancestor",
+        "sha256": "bec139d3891d0802d138692c44c212956607f0272e8c5bf171cd9f82ae34b69f",
+        "parents_recorded": null,
+        "note": "original ancestor; CAS lineage verified at spawn (MODEL_CARD.md)"
+      }
+    ]
+  }
+}
