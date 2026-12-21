@@ -1,0 +1,123 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 14,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen62-b2-scamp1500-m2ggene1-g61m2",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "gen61-m2-camp3000mix-regrowc14ggene1-g59a5 (archived c14h40, 142/200 held 0.6201, 8,986p) weights",
+    "learning_rate": 0.0002,
+    "max_steps": 24000,
+    "seed": 62021
+  },
+  "generation": 62,
+  "genes": {
+    "bool_gene_x": 1,
+    "camp": {
+      "camp_dose": 0,
+      "camp_manifest": {
+        "dose_total_lines": 1500,
+        "escalation": 1.15,
+        "formal_lines": 1464,
+        "games": [
+          "lemonade-stand",
+          "firefly-doubles",
+          "campfire-stories",
+          "lake-splash",
+          "kite-strings"
+        ],
+        "leakage_task_v2": "0/200",
+        "per_game_lines": {
+          "campfire-stories": 301,
+          "firefly-doubles": 300,
+          "kite-strings": 299,
+          "lake-splash": 300,
+          "lemonade-stand": 300
+        },
+        "pool_sizes": {
+          "campfire-stories": 352,
+          "firefly-doubles": 361,
+          "kite-strings": 448,
+          "lake-splash": 264,
+          "lemonade-stand": 720
+        },
+        "rounds": 6,
+        "schedule_lines_per_round": [
+          171,
+          197,
+          226,
+          261,
+          300,
+          345
+        ],
+        "season": "summer",
+        "seed": 62021,
+        "sha256": "b134ba4c64c6c519b9edc92ebdb855921674df0bf1395f21ec6ba294c6215c84",
+        "skills": {
+          "campfire-stories": "grammar-trace",
+          "firefly-doubles": "doubling",
+          "kite-strings": "multiplication-arrays",
+          "lake-splash": "subtraction-missing-addend",
+          "lemonade-stand": "two-step"
+        },
+        "unique_lines": 1464
+      },
+      "scamp_dose": 1500,
+      "std_dose": 0
+    },
+    "carry_gene_x": 0,
+    "conditional_gene_x": 0,
+    "curriculum": "grammar x24 + drills + identity + Lean-checked numeric traces x2 + Lean genes x1 + reverse/nested identity genes x2 + place-value genes x2 + three-digit genes x0 + distributive genes x0 + carry genes x0 + square genes x0 + minmax genes x0 + weighted genes x0 + equation genes x0 + conditional genes x0 + bool genes x1 + winter-camp dose 0 + summer-camp dose 1500 + std-control dose 0 + old traces x0, dynamics=ema999+dpo1+sam0.5+ngene2+pgene2+ggene1+scamp1500 (Lean 4.15.0 run, manifest spawn/generation62/lean_manifest.json)",
+    "distributive_gene_x": 0,
+    "dynamics": "ema999+dpo1+sam0.5+ngene2+pgene2+ggene1+scamp1500",
+    "equation_gene_x": 0,
+    "freeze": null,
+    "grammar_x": 24,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "lean_x": 1,
+    "loss_shaping": {
+      "anchor": 0.0,
+      "answ": 1.0,
+      "ctxdrop": 0.0,
+      "dpo": 1.0,
+      "ewc": 0.0,
+      "focal": 0.0,
+      "ls": 0.0,
+      "neft": 0.0,
+      "order": "",
+      "orpo": 0.0,
+      "qat": 0.0,
+      "rft": 0.0,
+      "sam": 0.5,
+      "unl": 0.0,
+      "wnoise": 0.0
+    },
+    "minmax_gene_x": 0,
+    "new_gene_x": 2,
+    "ntrace_x": 2,
+    "place_gene_x": 2,
+    "slice": null,
+    "square_gene_x": 0,
+    "teachers_weighted": [],
+    "three_digit_gene_x": 0,
+    "trace_x": 0,
+    "transplant": null,
+    "weighted_gene_x": 0
+  },
+  "license": "MIT",
+  "mechanism": "continued",
+  "parent_sha256": [
+    "6dd88a94c1e1d74bef347d99995c1d707d1711547db9257b7a2d110c272fcd3e"
+  ],
+  "parents": [
+    "gen61-m2-camp3000mix-regrowc14ggene1-g59a5 (archived c14h40, 142/200 held 0.6201, 8,986p)"
+  ],
+  "selected_winner": false,
+  "selection": "gate (v2>=138/200 and held<0.6175) or (v2==137/200 at <=8,000 params and held<=0.6175), params<=12102, greedy probes not collapsed; then deterministic fitness vs gen61; no pass => no winner"
+}
