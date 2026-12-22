@@ -1,0 +1,42 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen34-e2-frzembout-gen26best",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "gen26-c2-trace-gen25best-t1 (culled best child, 128/200) weights, frozen subspace embout (only those params train)",
+    "learning_rate": 0.0003,
+    "max_steps": 24000,
+    "seed": 34010
+  },
+  "generation": 34,
+  "genes": {
+    "curriculum": "grammar x18 + drills + identity + Lean-checked numeric traces x1 + Lean genes x0.5 + old traces x0, dynamics=ema999+frz:embout (Lean 4.15.0 run, manifest spawn/generation34/lean_manifest.json)",
+    "dynamics": "ema999+frz:embout",
+    "freeze": "embout",
+    "grammar_x": 18,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "lean_x": 0.5,
+    "ntrace_x": 1,
+    "teachers_weighted": [],
+    "trace_x": 0,
+    "transplant": null
+  },
+  "license": "MIT",
+  "mechanism": "freeze_continued",
+  "parent_sha256": [
+    "520a38f20badc65b681293081211920bd03ab2e8930bb72f202b747beb494925"
+  ],
+  "parents": [
+    "gen26-c2-trace-gen25best-t1 (culled best child, 128/200)"
+  ],
+  "selected_winner": false,
+  "selection": "gate v2>=127/200 and held<0.6708 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen21; no pass => no winner"
+}

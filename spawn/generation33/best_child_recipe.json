@@ -1,0 +1,41 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 17,
+    "embedding_dim": 12,
+    "hidden_dim": 46,
+    "vocab_size": 42
+  },
+  "baby": "gen33-e2-c17h46-gen24best",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "exact transplant of gen24-e1-trace-gen14best-t1 (culled best child, 129/200) c16h40->c17h46 (zero extra-context rows, zero-output extra hidden units; identical function at init)",
+    "learning_rate": 5e-05,
+    "max_steps": 24000,
+    "seed": 33010
+  },
+  "generation": 33,
+  "genes": {
+    "curriculum": "grammar x18 + drills + identity + Lean-checked numeric traces x1 + Lean genes x0.5 + old traces x0, dynamics=ema999 (Lean 4.15.0 run, manifest spawn/generation33/lean_manifest.json)",
+    "dynamics": "ema999",
+    "grammar_x": 18,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "lean_x": 0.5,
+    "ntrace_x": 1,
+    "teachers_weighted": [],
+    "trace_x": 0,
+    "transplant": "c17h46"
+  },
+  "license": "MIT",
+  "mechanism": "transplant_continued",
+  "parent_sha256": [
+    "824efe5a766464cb8f27225fd21c110df295afb4fbc015aa4ff3979055006c09"
+  ],
+  "parents": [
+    "gen24-e1-trace-gen14best-t1 (culled best child, 129/200)"
+  ],
+  "selected_winner": false,
+  "selection": "gate v2>=127/200 and held<0.6708 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen21; no pass => no winner"
+}

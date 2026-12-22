@@ -1,0 +1,59 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen45-b4-dpo1sam05-gen39best",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "gen39-c3-wnanch1ls-gen36best (archived litter-best child, 131/200 held 0.7051) weights, loss shaping {'answ': 1.0, 'anchor': 0.0, 'ls': 0.0, 'focal': 0.0, 'unl': 0.0, 'wnoise': 0.0, 'qat': 0.0, 'order': '', 'ewc': 0.0, 'sam': 0.5, 'neft': 0.0, 'ctxdrop': 0.0, 'rft': 0.0, 'dpo': 1.0, 'orpo': 0.0} (dyn=ema999+dpo1+sam0.5)",
+    "learning_rate": 0.0002,
+    "max_steps": 24000,
+    "seed": 45013
+  },
+  "generation": 45,
+  "genes": {
+    "curriculum": "grammar x36 + drills + identity + Lean-checked numeric traces x1 + Lean genes x0.5 + old traces x0, dynamics=ema999+dpo1+sam0.5 (Lean 4.15.0 run, manifest spawn/generation45/lean_manifest.json)",
+    "dynamics": "ema999+dpo1+sam0.5",
+    "freeze": null,
+    "grammar_x": 36,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "lean_x": 0.5,
+    "loss_shaping": {
+      "anchor": 0.0,
+      "answ": 1.0,
+      "ctxdrop": 0.0,
+      "dpo": 1.0,
+      "ewc": 0.0,
+      "focal": 0.0,
+      "ls": 0.0,
+      "neft": 0.0,
+      "order": "",
+      "orpo": 0.0,
+      "qat": 0.0,
+      "rft": 0.0,
+      "sam": 0.5,
+      "unl": 0.0,
+      "wnoise": 0.0
+    },
+    "ntrace_x": 1,
+    "teachers_weighted": [],
+    "trace_x": 0,
+    "transplant": null
+  },
+  "license": "MIT",
+  "mechanism": "loss_continued",
+  "parent_sha256": [
+    "84614f04ba589d506177053e38da9e554c4b4a35605c4351543b26faabc1053e"
+  ],
+  "parents": [
+    "gen39-c3-wnanch1ls-gen36best (archived litter-best child, 131/200 held 0.7051)"
+  ],
+  "selected_winner": false,
+  "selection": "gate v2>=131/200 and held<0.6614 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen44; no pass => no winner"
+}

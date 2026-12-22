@@ -1,0 +1,213 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen65-t07-wmath-ctrl1",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "gen61-ctrl1-std6000-regrowc16ggene1-g59b3 (archived litter-best by task, 157/200 held 0.6394, 9,946p) weights",
+    "learning_rate": 0.0002,
+    "max_steps": 12000,
+    "seed": 65007
+  },
+  "generation": 65,
+  "genes": {
+    "bool_gene_x": 0,
+    "camp": {
+      "camp_dose": 0,
+      "camp_manifest": {
+        "dose_actual_lines": 1503,
+        "dose_target_lines": 1500,
+        "families": [
+          {
+            "depends_on": [],
+            "game": "snowball-relay",
+            "name": "add-identity",
+            "statement": "n + 0 = n and 0 + n = n, in composite context",
+            "tier": 0
+          },
+          {
+            "depends_on": [
+              "add-identity"
+            ],
+            "game": "snowball-relay",
+            "name": "add-commutativity",
+            "statement": "n + x = x + n; chains reorder freely",
+            "tier": 1
+          },
+          {
+            "depends_on": [
+              "add-commutativity"
+            ],
+            "game": "snowball-relay",
+            "name": "add-associativity",
+            "statement": "(n + x) + y = n + (x + y)",
+            "tier": 2
+          },
+          {
+            "depends_on": [
+              "add-associativity"
+            ],
+            "game": "gift-wrap",
+            "name": "place-value",
+            "statement": "10*n + x decomposition; regroup ones into tens",
+            "tier": 5
+          },
+          {
+            "depends_on": [
+              "add-associativity"
+            ],
+            "game": "ice-rink",
+            "name": "add-inverse",
+            "statement": "n + x = y + x implies n = y (missing addend)",
+            "tier": 4
+          },
+          {
+            "depends_on": [
+              "add-inverse"
+            ],
+            "game": "ice-rink",
+            "name": "coeff-mul-inverse",
+            "statement": "a*n = a*x implies n = x for literal a >= 2",
+            "tier": 4
+          },
+          {
+            "depends_on": [
+              "add-associativity"
+            ],
+            "game": "cocoa-stand",
+            "name": "distributivity",
+            "statement": "a*(n + x) = a*n + a*x for literal a (vocab-safe form)",
+            "tier": 3
+          },
+          {
+            "depends_on": [
+              "distributivity"
+            ],
+            "game": "cocoa-stand",
+            "name": "two-step-composite",
+            "statement": "a*(n + x) + y evaluated in named steps",
+            "tier": 5
+          },
+          {
+            "depends_on": [
+              "add-commutativity"
+            ],
+            "game": "sled-race",
+            "name": "comparison-min-max",
+            "statement": "min n x + max n x = n + x; bool verdicts",
+            "tier": 5
+          }
+        ],
+        "leakage_task_v2": "0/200",
+        "per_family_lines": {
+          "add-associativity": 461,
+          "add-commutativity": 169,
+          "add-identity": 150,
+          "add-inverse": 143,
+          "coeff-mul-inverse": 40,
+          "comparison-min-max": 50,
+          "distributivity": 310,
+          "place-value": 150,
+          "two-step-composite": 30
+        },
+        "per_game_lines": {
+          "cocoa-stand": 340,
+          "gift-wrap": 150,
+          "ice-rink": 183,
+          "sled-race": 50,
+          "snowball-relay": 780
+        },
+        "per_kind_lines": {
+          "numeric-trace": 808,
+          "symbolic-lemma": 552,
+          "symbolic-trace": 143
+        },
+        "per_tier_lines": {
+          "0": 150,
+          "1": 169,
+          "2": 461,
+          "3": 310,
+          "4": 183,
+          "5": 230
+        },
+        "pool_blocks": 1432,
+        "pool_unique_lines": 2792,
+        "rounds": 6,
+        "schedule_lines_per_round": [
+          250,
+          252,
+          250,
+          250,
+          250,
+          251
+        ],
+        "season": "winter",
+        "seed": 65007,
+        "sha256": "786756b7eaf7d85c3f7904149c410f5385e54bc72b788be8433339be55b04fa4",
+        "unique_lines": 895,
+        "version": "camp-math-v2"
+      },
+      "scamp_dose": 0,
+      "smath_dose": 0,
+      "std_dose": 0,
+      "wmath_dose": 1500
+    },
+    "carry_gene_x": 0,
+    "conditional_gene_x": 0,
+    "curriculum": "grammar x24 + drills + identity + Lean-checked numeric traces x2 + Lean genes x1 + reverse/nested identity genes x2 + place-value genes x2 + three-digit genes x0 + distributive genes x0 + carry genes x0 + square genes x0 + minmax genes x0 + weighted genes x0 + equation genes x0 + conditional genes x0 + bool genes x0 + rearrangement genes x0 + implication genes x0 + camp-math-v2 winter dose 1500 + winter-camp dose 0 + summer-camp dose 0 + std-control dose 0 + old traces x0, dynamics=ema999+dpo1+sam0.5+ngene2+pgene2+wmath1500 (Lean 4.15.0 run, manifest spawn/generation65/lean_manifest.json)",
+    "distributive_gene_x": 0,
+    "dynamics": "ema999+dpo1+sam0.5+ngene2+pgene2+wmath1500",
+    "equation_gene_x": 0,
+    "freeze": null,
+    "grammar_x": 24,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "implication_gene_x": 0,
+    "lean_x": 1,
+    "loss_shaping": {
+      "anchor": 0.0,
+      "answ": 1.0,
+      "ctxdrop": 0.0,
+      "dpo": 1.0,
+      "ewc": 0.0,
+      "focal": 0.0,
+      "ls": 0.0,
+      "neft": 0.0,
+      "order": "",
+      "orpo": 0.0,
+      "qat": 0.0,
+      "rft": 0.0,
+      "sam": 0.5,
+      "unl": 0.0,
+      "wnoise": 0.0
+    },
+    "minmax_gene_x": 0,
+    "new_gene_x": 2,
+    "ntrace_x": 2,
+    "place_gene_x": 2,
+    "rearrange_gene_x": 0,
+    "slice": null,
+    "square_gene_x": 0,
+    "teachers_weighted": [],
+    "three_digit_gene_x": 0,
+    "trace_x": 0,
+    "transplant": null,
+    "weighted_gene_x": 0
+  },
+  "license": "MIT",
+  "mechanism": "continued",
+  "parent_sha256": [
+    "15e1bb041718b4c7b9036c8dd3d2b9d56fe7059c7b43f555a2adcdb2688ef77b"
+  ],
+  "parents": [
+    "gen61-ctrl1-std6000-regrowc16ggene1-g59b3 (archived litter-best by task, 157/200 held 0.6394, 9,946p)"
+  ],
+  "selected_winner": false,
+  "selection": "gate (v2>=138/200 and held<0.6175) or (v2==137/200 at <=8,000 params and held<=0.6175), params<=12102, greedy probes not collapsed; then deterministic fitness vs gen61; no pass => no winner"
+}

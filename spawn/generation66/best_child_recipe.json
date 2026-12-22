@@ -1,0 +1,127 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen66-t07s-camp1500s6",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "gen65-t07-std-ctrl1 (archived, 138/200 held 0.6204, 9,946p) weights",
+    "learning_rate": 0.0001,
+    "max_steps": 6000,
+    "seed": 66013
+  },
+  "generation": 66,
+  "genes": {
+    "bool_gene_x": 0,
+    "camp": {
+      "camp_dose": 1500,
+      "camp_manifest": {
+        "dose_total_lines": 1500,
+        "escalation": 1.15,
+        "formal_lines": 1500,
+        "games": [
+          "snowball-relay",
+          "gift-wrap",
+          "ice-rink",
+          "cocoa-stand",
+          "sled-race"
+        ],
+        "leakage_task_v2": "0/200",
+        "per_game_lines": {
+          "cocoa-stand": 300,
+          "gift-wrap": 300,
+          "ice-rink": 301,
+          "sled-race": 299,
+          "snowball-relay": 300
+        },
+        "pool_sizes": {
+          "cocoa-stand": 800,
+          "gift-wrap": 1584,
+          "ice-rink": 328,
+          "sled-race": 666,
+          "snowball-relay": 1986
+        },
+        "rounds": 6,
+        "schedule_lines_per_round": [
+          171,
+          197,
+          226,
+          261,
+          300,
+          345
+        ],
+        "season": "winter",
+        "seed": 66013,
+        "sha256": "84abbf4ac0d5f082b37a33f5e4c69d3e2b500922cb961a021968885948c1f9a3",
+        "skills": {
+          "cocoa-stand": "two-step",
+          "gift-wrap": "place-value",
+          "ice-rink": "inverse-ops",
+          "sled-race": "comparison-order",
+          "snowball-relay": "chained-addition"
+        },
+        "unique_lines": 1500
+      },
+      "scamp_dose": 0,
+      "smath_dose": 0,
+      "std_dose": 0,
+      "wmath_dose": 0
+    },
+    "carry_gene_x": 0,
+    "conditional_gene_x": 0,
+    "curriculum": "grammar x24 + drills + identity + Lean-checked numeric traces x2 + Lean genes x1 + reverse/nested identity genes x2 + place-value genes x2 + three-digit genes x0 + distributive genes x0 + carry genes x0 + square genes x0 + minmax genes x0 + weighted genes x0 + equation genes x0 + conditional genes x0 + bool genes x0 + rearrangement genes x0 + implication genes x0 + camp-math-v2 winter dose 0 + winter-camp dose 1500 + summer-camp dose 0 + std-control dose 0 + old traces x0, dynamics=ema999+dpo1+sam0.5+ngene2+pgene2+camp1500 (Lean 4.15.0 run, manifest spawn/generation66/lean_manifest.json)",
+    "distributive_gene_x": 0,
+    "dynamics": "ema999+dpo1+sam0.5+ngene2+pgene2+camp1500",
+    "equation_gene_x": 0,
+    "freeze": null,
+    "grammar_x": 24,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "implication_gene_x": 0,
+    "lean_x": 1,
+    "loss_shaping": {
+      "anchor": 0.0,
+      "answ": 1.0,
+      "ctxdrop": 0.0,
+      "dpo": 1.0,
+      "ewc": 0.0,
+      "focal": 0.0,
+      "ls": 0.0,
+      "neft": 0.0,
+      "order": "",
+      "orpo": 0.0,
+      "qat": 0.0,
+      "rft": 0.0,
+      "sam": 0.5,
+      "unl": 0.0,
+      "wnoise": 0.0
+    },
+    "minmax_gene_x": 0,
+    "new_gene_x": 2,
+    "ntrace_x": 2,
+    "place_gene_x": 2,
+    "rearrange_gene_x": 0,
+    "slice": null,
+    "square_gene_x": 0,
+    "teachers_weighted": [],
+    "three_digit_gene_x": 0,
+    "trace_x": 0,
+    "transplant": null,
+    "weighted_gene_x": 0
+  },
+  "license": "MIT",
+  "mechanism": "continued",
+  "parent_sha256": [
+    "28cd2728362fc7c0a329d2bd8c105a44e19d8fa02ca9ae97243bfed93b0c9486"
+  ],
+  "parents": [
+    "gen65-t07-std-ctrl1 (archived, 138/200 held 0.6204, 9,946p)"
+  ],
+  "selected_winner": false,
+  "selection": "gate (v2>=138/200 and held<0.6175) or (v2==137/200 at <=8,000 params and held<=0.6175), params<=12102, greedy probes not collapsed; then deterministic fitness vs gen61; no pass => no winner"
+}

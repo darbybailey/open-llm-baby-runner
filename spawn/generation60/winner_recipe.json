@@ -1,0 +1,53 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen60-sb-alignsoup-a3-a5-a90",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "soup 0.9*gen60-a3-regrowc16ggene1-g59b3+0.09999999999999998*gen60-a5-regrowc16ggene1-g59a5 (parent2 hidden units permutation-aligned to parent1)",
+    "learning_rate": 0.0002,
+    "max_steps": 20000,
+    "seed": 60052
+  },
+  "generation": 60,
+  "genes": {
+    "alpha_on_parent1": 0.9,
+    "bool_gene_x": 1,
+    "carry_gene_x": 0,
+    "conditional_gene_x": 0,
+    "distributive_gene_x": 0,
+    "dynamics": "ema999+dpo1+sam0.5+align+ngene2+pgene2+ggene1",
+    "equation_gene_x": 0,
+    "grammar_x": 24,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "lean_x": 1,
+    "minmax_gene_x": 0,
+    "new_gene_x": 2,
+    "ntrace_x": 2,
+    "permutation_aligned": true,
+    "place_gene_x": 2,
+    "square_gene_x": 0,
+    "three_digit_gene_x": 0,
+    "trace_x": 0,
+    "weighted_gene_x": 0
+  },
+  "license": "MIT",
+  "mechanism": "soup",
+  "parent_sha256": [
+    "a7c1a5d295e9dfebaf3db8c237a74e69e817d1a40b2607311a43b16c36ee5017",
+    "ff7d740a826140dafc9c0e9c27f4c55b55c4d711f9d66a7a8a1e6961b49b357a"
+  ],
+  "parents": [
+    "gen60-a3-regrowc16ggene1-g59b3",
+    "gen60-a5-regrowc16ggene1-g59a5"
+  ],
+  "selected_winner": true,
+  "selection": "gate v2>=134/200 and held<0.6293 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen51; no pass => no winner"
+}

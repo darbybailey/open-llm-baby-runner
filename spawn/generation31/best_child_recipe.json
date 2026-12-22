@@ -1,0 +1,39 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen31-j1-cosine-gen27best",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "gen27-a3-lean-gen15-l2 (culled best child, 123/200 held 0.6221) weights",
+    "learning_rate": 8e-05,
+    "max_steps": 24000,
+    "seed": 31018
+  },
+  "generation": 31,
+  "genes": {
+    "curriculum": "grammar x18 + drills + identity + Lean-checked numeric traces x1 + Lean genes x1 + old traces x0, dynamics=cosine_ema (Lean 4.15.0 run, manifest spawn/generation31/lean_manifest.json)",
+    "dynamics": "cosine_ema",
+    "grammar_x": 18,
+    "identity_reps": 80,
+    "lean_x": 1,
+    "ntrace_x": 1,
+    "teachers_weighted": [],
+    "trace_x": 0
+  },
+  "license": "MIT",
+  "mechanism": "ntrace_continued",
+  "parent_sha256": [
+    "543362360f4ce01ff958831c9e86cb254438985238525bc4cb04c63e8204c275"
+  ],
+  "parents": [
+    "gen27-a3-lean-gen15-l2 (culled best child, 123/200 held 0.6221)"
+  ],
+  "selected_winner": false,
+  "selection": "gate v2>=127/200 and held<0.6708 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen21; no pass => no winner"
+}

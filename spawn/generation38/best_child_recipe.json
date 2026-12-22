@@ -1,0 +1,51 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen38-e2-wnoise0015-gen37best",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "gen37-c2-anch1ls005-gen36best (culled best child, 130/200 held 0.7061) weights, loss shaping {'answ': 1.0, 'anchor': 0.0, 'ls': 0.0, 'focal': 0.0, 'unl': 0.0, 'wnoise': 0.0015, 'qat': 0.0} (dyn=ema999+wnoise0.0015)",
+    "learning_rate": 0.0005,
+    "max_steps": 24000,
+    "seed": 38012
+  },
+  "generation": 38,
+  "genes": {
+    "curriculum": "grammar x36 + drills + identity + Lean-checked numeric traces x1 + Lean genes x0.5 + old traces x0, dynamics=ema999+wnoise0.0015 (Lean 4.15.0 run, manifest spawn/generation38/lean_manifest.json)",
+    "dynamics": "ema999+wnoise0.0015",
+    "freeze": null,
+    "grammar_x": 36,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "lean_x": 0.5,
+    "loss_shaping": {
+      "anchor": 0.0,
+      "answ": 1.0,
+      "focal": 0.0,
+      "ls": 0.0,
+      "qat": 0.0,
+      "unl": 0.0,
+      "wnoise": 0.0015
+    },
+    "ntrace_x": 1,
+    "teachers_weighted": [],
+    "trace_x": 0,
+    "transplant": null
+  },
+  "license": "MIT",
+  "mechanism": "loss_continued",
+  "parent_sha256": [
+    "11d49410d6bd73021fb85526afd773cfecd4f1f0a0d512a12ec8678a21d8e322"
+  ],
+  "parents": [
+    "gen37-c2-anch1ls005-gen36best (culled best child, 130/200 held 0.7061)"
+  ],
+  "selected_winner": false,
+  "selection": "gate v2>=127/200 and held<0.6708 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen21; no pass => no winner"
+}

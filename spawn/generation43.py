@@ -1,0 +1,1201 @@
+#!/usr/bin/env python3
+"""Generation 43: RAPID litter 37 -- PIVOT 12, DPO/EWC dose + ORPO.
+
+Gen21 champion: 126/200 v2, held 0.6708, 9,946p. Gen42 DPO bent
+the tradeoff best (128/200 held 0.6889), EWC0.3 129/0.7022, best
+132/0.7059, zero gate passers (21st straight culled). Gen43:
+DPO beta dose 0.3/0.5/2/5 + DPO combos (ls/anchor/EWC) + DPO
+from balanced parents (gen32best, gen21) + ORPO (orpo<lambda>:
+odds-ratio preference vs own most-probable wrong digit, no
+reference; new mechanism) + EWC dose. All Lean-checked numeric
+traces ntrace_x=1. 1 plain control, 2 soups alpha 0.85. Gate
+unchanged: v2 >=127/200 (or 126 at <=8,000p) AND held <0.6708
+AND params <=12,102. Checkpoint selection unchanged pending
+verifier.
+Run: python3 spawn/generation43.py
+"""
+from __future__ import annotations
+import base64, copy, json, re, sys, tempfile, time
+from multiprocessing import Pool
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+SPAWN_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(SPAWN_DIR))
+from baby_model import BabyConfig, BabyLM  # noqa: E402
+from cas import CAS  # noqa: E402
+from generation3 import benchmark_tok_per_sec  # noqa: E402
+from generation5 import distill_grads, soup  # noqa: E402
+from lean_genes import idtrace_lines, lean_gene_lines, numeric_trace_lines, verify_lines  # noqa: E402
+from taskset_v2 import TASKS_V2, assert_no_leakage, task_accuracy_v2  # noqa: E402
+from train_and_spawn import build_corpus, encode, evaluate, sha256, windows  # noqa: E402
+
+GENERATOR = "open-llm-baby-runner/generation43"
+GENERATOR_VERSION = "gen43-v1"
+GEN42BEST_SHA = "13d0b63349fc5b22d55873fdf7757cd22c1d4176304c82fb115be5b35716be2e"
+GEN41BEST_SHA = "9c4cde2a86f540454a309daab021ba51e519f3dcf613d00296a2c1ec210a6e6f"
+GEN40BEST_SHA = "46a1d4989f95d050073d9d936a88f75452f54402a8e6fd0a605d53f212018337"
+GEN39BEST_SHA = "84614f04ba589d506177053e38da9e554c4b4a35605c4351543b26faabc1053e"
+GEN38BEST_SHA = "867ee3a7f0354b93bd14a6ba2a0c63885d60f7b03037ac7cc565834366933623"
+GEN37BEST_SHA = "11d49410d6bd73021fb85526afd773cfecd4f1f0a0d512a12ec8678a21d8e322"
+GEN36BEST_SHA = "523a0eb48f0beb61ad850bd8c0621747d51063e836801cf998688a1da6e92418"
+GEN35BEST_SHA = "90a868a541b4b581afd27f328f29c061a01d451c8bdd98b1133dbd01e1acdefa"
+GEN34BEST_SHA = "9684c4b7b4e23d63e51e5742c6cd4168f680d3197ef82d96e94de48d24d04a00"
+GEN33BEST_SHA = "5740b954e251b8ae3a6a4a08cfec51064e30b63bb318e3da7905736b59b68886"
+GEN32BEST_SHA = "6e9e4f3293a58ef45f1f20ab84e248b10fb8621492b6902191b824bd772e277f"
+GEN31BEST_SHA = "f8f3434472d7a5d9c25b6b79c4351bcaa2ed3c12773ee350f3731af46eca7b0f"
+GEN30BEST_SHA = "5ce2c8aee5fb6938cfa594d94e3bface21e5ebfd23d5908d4372c6342e010ece"
+GEN29BEST_SHA = "ba835b375f15c96a4db431e055b2007926a0755c8ee83c7aa1a85f3bef9803a0"
+GEN28BEST_SHA = "9f2491784531730993ba4c97614bab012d421edf374991e901c27e3964c909af"
+GEN27BEST_SHA = "543362360f4ce01ff958831c9e86cb254438985238525bc4cb04c63e8204c275"
+GEN26BEST_SHA = "520a38f20badc65b681293081211920bd03ab2e8930bb72f202b747beb494925"
+GEN25BEST_SHA = "04333de091e53baf218bd381e6a4468ed17283b99d30706655f300cec7906718"
+GEN24BEST_SHA = "824efe5a766464cb8f27225fd21c110df295afb4fbc015aa4ff3979055006c09"
+GEN23BEST_SHA = "f609dc3c8f6916b236be44527e7ee43d6134c986d386af5becc794ec6be4cdc2"
+GEN22BEST_SHA = "ca57307e798163128c2e52add7800c1fd2a091c2d55537d73a5c46889de66efb"
+GEN21_SHA = "c902860e7f886b0e9e3becf390a938602d706ff6481a7799b3e272c475bc48a9"
+GEN20BEST_SHA = "da8be92406fd84db7338e926f85ab3008cbab9202f2abd055818f3a6288b5f72"
+GEN19BEST_SHA = "06244f702f874f8865bf32d65e708a2ba22169089a7c6763da0f213dab5ea9fc"
+GEN18BEST_SHA = "44b8dc948a81d1144dfaa5651d70d529a1facdeaf70b4c23da27f12901b094f8"
+GEN17BEST_SHA = "ca5ed678079e1e08e127ac2819b29249d4c42dacc47372ac1d6678e0607804f2"
+GEN16BEST_SHA = "6a0f840ed3c328462918e22d87ae040f18980380c31324e8bfdc246624f38c6e"
+GEN15_SHA = "9290a058dd73379dd95ff4b436d8feaaf3193efe79e48da9816685cc45fa5f2d"
+GEN14BEST_SHA = "dc78a3a281e279ff1c4fd2fa72aa835584da0a5fdc3c4ca924a2f2cfb11e7a2c"
+GEN13BEST_SHA = "32df9e53cdb54bd9a876529d653d9644d12d695444313bbfa0b31d19d91c766e"
+GEN12BEST_SHA = "1c0473f502d3f739fbcaa64fa68a131480939de5f61f5a88d2e2ad29e8934f50"
+GEN11_SHA = "a67d94b6cf057ae2725877550042c6b7deff039fb32697f6b07d8c3cdbbb103d"
+GEN10_SHA = "53f02e9d1d350b41977c435ef2b7232004cbfc9f84e0be4e74228bc3bba884d6"
+GEN9_SHA = "58d47e2884579e2f7d7ed5f5d79df2a27710b6f65163a9bb51836e9d064b46cc"
+GEN8_SHA = "17e5a32abfefe6e3a39b15d3b5e2522ca13bc9bc8b27f34a664b68e64917adcc"
+GEN7_SHA = "5913b62d93821d00d38f0325649ae4e14e6e9ba62e72fa44cea9eaabdb929482"
+GEN6_SHA = "bc0a08cf62cad65228a82a2c5292b7cc096fd5ae23d0b28d3dfac12a60de39a3"
+GEN5_SHA = "679790f01e78543bd5cd263ae34c956e48f6a12505eda82d9bc9765c5ec81e87"
+GEN4_SHA = "0af277615046725921af91ca2bed91a4a4db8adebb98830b22abb6ce6b405d7e"
+GATE_TASK = 127  # beat Gen21 126/200, held < Gen21, params <=12,102
+GEN11_HELD = 0.6707639423367765  # Gen21 champion held (name kept)
+MAX_PARAMS = 12102
+GEN11_PARAMS = 9946
+PARENT_LABELS = {"gen42best": "gen42-a4-ewc01ls-gen36best (culled best child, 132/200 held 0.7059)",
+                 "gen41best": "gen41-a4-ewc01ls-gen36best (culled best child, 129/200 held 0.7094; Gen41 training contexts were blanked by ctx shadowing bug)",
+                 "gen40best": "gen40-i1-ctrl-gen39best (culled best child, 120/200 held 0.6667)",
+                 "gen39best": "gen39-c3-wnanch1ls-gen36best (culled best child, 131/200 held 0.7051)",
+                 "gen38best": "gen38-e2-wnoise0015-gen37best (culled best child, 129/200 held 0.7029)",
+                 "gen37best": "gen37-c2-anch1ls005-gen36best (culled best child, 130/200 held 0.7061)",
+                 "gen36best": "gen36-h2-anch03ls005-gen35best (culled best child, 132/200 held 0.7065)",
+                 "gen35best": "gen35-a1-frz2out-gen34best (culled best child, 129/200 held 0.7163)",
+                 "gen34best": "gen34-e2-frzembout-gen26best (culled best child, 129/200 held 0.7160)",
+                 "gen33best": "gen33-e2-c17h46-gen24best (culled best child, 129/200 held 0.7332)",
+                 "gen32best": "gen32-i1-ctrl-noid-gen31best (culled best child, 123/200 held 0.6241)",
+                 "gen31best": "gen31-j1-cosine-gen27best (culled best child, 123/200 held 0.6231)",
+                 "gen30best": "gen30-e1-dilute-gen26best (culled best child, 127/200 held 0.7307)",
+                 "gen29best": "gen29-e2-ntrace-gen26best (culled best child, 128/200 held 0.7309)",
+                 "gen28best": "gen28-sb-soup-gen27best-gen26best-a90l1 (culled best child, 123/200 held 0.6251)",
+                 "gen27best": "gen27-a3-lean-gen15-l2 (culled best child, 123/200 held 0.6221)",
+                 "gen26best": "gen26-c2-trace-gen25best-t1 (culled best child, 128/200)",
+                 "gen25best": "gen25-c2-trace-gen24best-t1 (culled best child, 128/200)",
+                 "gen24best": "gen24-e1-trace-gen14best-t1 (culled best child, 129/200)",
+                 "gen23best": "gen23-e1-trace-gen14best-t1 (culled best child, 128/200)",
+                 "gen22best": "gen22-e2-trace-gen16best-t1 (culled best child, 127/200)",
+                 "gen21": "gen21-b1-trace-gen15-t1 (champion)",
+                 "gen20best": "gen20-a2-continue-gen19best-g14 (culled best child, 126/200)",
+                 "gen19best": "gen19-c1-continue-gen14best-g16 (culled best child, 125/200)",
+                 "gen18best": "gen18-a3-continue-gen17best-g16 (culled best child, 125/200)",
+                 "gen17best": "gen17-c1-distill-c16e12h48 (culled best child, 125/200)",
+                 "gen16best": "gen16-a3-continue-gen14best-g14 (culled best child, 122/200)",
+                 "gen15": "gen15-sf-soup-gen11-gen14best-a93 (former champion)",
+                 "gen14best": "gen14-a3-continue-gen13best-g10 (culled best child, 128/200)",
+                 "gen13best": "gen13-b2-continue-gen12best-g8 (culled best child, 128/200)",
+                 "gen12best": "gen12-d2-continue-gen11 (culled best child, 122/200)",
+                 "gen11": "gen11-c4-identity-c16e12h40",
+                 "gen10": "gen10-f3-distill-c10e12h48",
+                 "gen9": "gen9-d4-identity-c10e10h32",
+                 "gen8": "gen8-a3-distill-c16e16h64",
+                 "gen7": "gen7-i1-identity-c10e10h32",
+                 "gen6": "gen6-d2-distill-c12e10h32-stretch",
+                 "gen5": "gen5-s7-soup-j-j2-a90-baseft",
+                 "gen4": "gen4-j-c14e14h48-drill4"}
+PARENT_SHAS = {"gen42best": GEN42BEST_SHA, "gen41best": GEN41BEST_SHA, "gen40best": GEN40BEST_SHA, "gen39best": GEN39BEST_SHA, "gen38best": GEN38BEST_SHA, "gen37best": GEN37BEST_SHA, "gen36best": GEN36BEST_SHA, "gen35best": GEN35BEST_SHA, "gen34best": GEN34BEST_SHA, "gen33best": GEN33BEST_SHA, "gen32best": GEN32BEST_SHA, "gen31best": GEN31BEST_SHA, "gen30best": GEN30BEST_SHA, "gen29best": GEN29BEST_SHA, "gen28best": GEN28BEST_SHA, "gen27best": GEN27BEST_SHA, "gen26best": GEN26BEST_SHA, "gen25best": GEN25BEST_SHA, "gen24best": GEN24BEST_SHA, "gen23best": GEN23BEST_SHA, "gen22best": GEN22BEST_SHA, "gen21": GEN21_SHA, "gen20best": GEN20BEST_SHA, "gen19best": GEN19BEST_SHA, "gen18best": GEN18BEST_SHA, "gen17best": GEN17BEST_SHA, "gen16best": GEN16BEST_SHA, "gen15": GEN15_SHA, "gen14best": GEN14BEST_SHA, "gen13best": GEN13BEST_SHA, "gen12best": GEN12BEST_SHA, "gen11": GEN11_SHA, "gen10": GEN10_SHA, "gen9": GEN9_SHA, "gen8": GEN8_SHA, "gen7": GEN7_SHA, "gen6": GEN6_SHA, "gen5": GEN5_SHA, "gen4": GEN4_SHA}
+PROBES = ["theorem add_2_3 : 2 + 3 = ", "example : 7 + 1 = ",
+          "theorem add_right_zero_5 : 5 + 0 = ",
+          "lemma mul_3_4 : 3 * 4 = ", "example : 9 + 0 = "]
+
+# Bucket-1 validation tasks for checkpoint choice (never trained).
+VAL_TASKS = [(t.format(a=a), f(a)) for a in range(10) for t, f in [
+    ("theorem add_right_one_{a} : {a} + 1 = ", lambda a: a + 1),
+    ("lemma mul_right_one_{a} : {a} * 1 = ", lambda a: a),
+    ("theorem add_left_one_{a} : 1 + {a} = ", lambda a: a + 1),
+    ("lemma mul_left_one_{a} : 1 * {a} = ", lambda a: a)]]
+
+
+def curriculum_text(train_text, seed=0, identity_reps=40, trace_x=0, lean_x=0, ntrace_x=0, idtrace_x=0):
+    lines = []
+    for a in range(10):
+        for b in range(2, 10):  # train buckets only
+            lines += [f"{a} + {b} = {a+b}\n", f"{a} * {b} = {a*b}\n",
+                      f"theorem add_{a}_{b} : {a} + {b} = {a+b} := rfl\n",
+                      f"lemma mul_{a}_{b} : {a} * {b} = {a*b} := rfl\n",
+                      f"theorem plus_{a}_{b} : {a} + {b} = {a+b} := rfl\n",
+                      f"lemma sum_{a}_{b} : {a} + {b} = {a+b} := rfl\n",
+                      f"theorem times_{a}_{b} : {a} * {b} = {a*b} := rfl\n",
+                      f"lemma prod_{a}_{b} : {a} * {b} = {a*b} := rfl\n",
+                      f"example : {a} + {b} = {b} + {a} := by omega\n",
+                      f"example : {a} * {b} = {b} * {a} := rfl\n",
+                      f"example : {a} + {b} = {a+b} := rfl\n"]
+            if a >= 2:
+                lines += [f"example : {a} + {b} + {b} = {a+2*b}\n",
+                          f"{a} * {b} + {a} = {a*b+a}\n",
+                          f"{a} + {a} * {b} = {a+a*b}\n"]
+    for a in range(2, 10):  # left identity, train buckets
+        lines += [f"0 + {a} = {a}\n", f"0 * {a} = 0\n",
+                  f"theorem zero_add_{a} : 0 + {a} = {a} := rfl\n",
+                  f"lemma zero_mul_{a} : 0 * {a} = 0 := rfl\n",
+                  f"example : 0 + {a} = {a} := rfl\n",
+                  f"example : 0 * {a} = 0 := rfl\n"] * 4
+    for a in range(10):  # copy / reflexivity genes
+        lines += [f"{a} = {a}\n", f"example : {a} = {a} := rfl\n",
+                  f"theorem same_{a} : {a} = {a} := rfl\n"] * 4
+    for a in range(2, 10):  # verified traces (answers checked here)
+        for b in range(2, 10):
+            assert a + b == b + a and a * b == b * a
+            lines += [f"example : {a} + {b} = {a+b} := by omega\n",
+                      f"example : {a} + {b} + {b} = {a+2*b} := by omega\n",
+                      f"example : {a} * {b} + {a} = {a*b+a} := by omega\n",
+                      f"theorem sum_{a}_{b} : {a} + {b} = {b} + {a} := by omega\n"]
+    identity = []
+    for v in ("n", "x", "y"):
+        identity += [f"lemma zero_add ({v} : Nat) : 0 + {v} = {v} := by simp\n",
+                     f"lemma add_zero ({v} : Nat) : {v} + 0 = {v} := by simp\n",
+                     f"lemma zero_mul ({v} : Nat) : 0 * {v} = 0 := by simp\n",
+                     f"lemma mul_zero ({v} : Nat) : {v} * 0 = 0 := by simp\n",
+                     f"example ({v} : Nat) : {v} + 0 = {v} := rfl\n",
+                     f"example ({v} : Nat) : {v} * 0 = 0 := by simp\n"]
+    lines += identity * identity_reps
+    if trace_x:  # verified traces, existing templates only (pivot)
+        traces = []
+        for v in ("n", "x", "y"):  # symbolic identity composition
+            traces += [f"lemma add_zero ({v} : Nat) : {v} + 0 = {v} := by omega\n",
+                       f"lemma zero_add ({v} : Nat) : 0 + {v} = {v} := by simp\n",
+                       f"lemma mul_zero ({v} : Nat) : {v} * 0 = 0 := by simp\n",
+                       f"lemma zero_mul ({v} : Nat) : 0 * {v} = 0 := by simp\n",
+                       f"example ({v} : Nat) : {v} + 0 + 0 = {v} := by simp\n",
+                       f"example ({v} : Nat) : 0 * {v} + {v} = {v} := by simp\n",
+                       f"example ({v} : Nat) : {v} + {v} * 0 = {v} := by simp\n",
+                       f"example ({v} : Nat) : {v} * 0 + {v} = {v} := by simp\n",
+                       f"example ({v} : Nat) : {v} + 0 = 0 + {v} := by omega\n",
+                       f"example ({v} : Nat) : {v} * 0 = 0 * {v} := by simp\n"]
+        for v in ("n", "x", "y"):  # NEW: mul_one/one_mul/add_one, symbolic only
+            traces += [f"lemma mul_one ({v} : Nat) : {v} * 1 = {v} := by simp\n",
+                       f"lemma one_mul ({v} : Nat) : 1 * {v} = {v} := by simp\n",
+                       f"lemma add_one ({v} : Nat) : {v} + 1 = 1 + {v} := by omega\n",
+                       f"example ({v} : Nat) : {v} * 1 + 0 = {v} := by simp\n",
+                       f"example ({v} : Nat) : 1 * {v} + 0 = {v} := by simp\n",
+                       f"example ({v} : Nat) : {v} + 0 * 1 = {v} := by simp\n",
+                       f"example ({v} : Nat) : {v} * 1 = 1 * {v} := by simp\n",
+                       f"example ({v} : Nat) : {v} + 1 + 0 = {v} + 1 := by omega\n",
+                       f"example ({v} : Nat) : 1 + {v} + 0 = 1 + {v} := by omega\n",
+                       f"example ({v} : Nat) : {v} * 1 + {v} * 0 = {v} := by simp\n"]
+        for v in ("n", "x", "y"):  # NEW: add2/mul2/double, symbolic only
+            traces += [f"lemma add2 ({v} : Nat) : {v} + 2 = 2 + {v} := by omega\n",
+                       f"lemma mul2 ({v} : Nat) : {v} * 2 = 2 * {v} := by omega\n",
+                       f"lemma double_add ({v} : Nat) : {v} + {v} = 2 * {v} := by omega\n",
+                       f"example ({v} : Nat) : {v} + 1 + 1 = {v} + 2 := by omega\n",
+                       f"example ({v} : Nat) : 1 + 1 + {v} = 2 + {v} := by omega\n",
+                       f"example ({v} : Nat) : {v} + 2 + 0 = {v} + 2 := by simp\n",
+                       f"example ({v} : Nat) : {v} * 2 + 0 = {v} * 2 := by simp\n",
+                       f"example ({v} : Nat) : {v} + {v} + 0 = {v} + {v} := by simp\n",
+                       f"example ({v} : Nat) : {v} * 2 = {v} + {v} := by omega\n",
+                       f"example ({v} : Nat) : {v} + 2 = {v} + 1 + 1 := by omega\n"]
+        for a in range(2, 10):  # numeric two-step, train buckets b>=2
+            for b in range(2, 10):
+                if b == a:
+                    continue
+                assert a + b + 0 == a + b and 0 * a + b == b
+                assert a + 0 + b == a + b and a * b + 0 == a * b
+                assert a + b == b + a and a * b == b * a
+                traces += [f"example : {a} + {b} + 0 = {a+b} := by omega\n",
+                           f"example : 0 * {a} + {b} = {b} := by omega\n",
+                           f"example : {a} + 0 + {b} = {a+b} := by omega\n",
+                           f"example : {a} * {b} + 0 = {a*b} := by omega\n",
+                           f"theorem add_{a}_{b} : {a} + {b} = {b} + {a} := by omega\n",
+                           f"lemma mul_{a}_{b} : {a} * {b} = {b} * {a} := rfl\n"]
+        lines += traces * trace_x
+    if lean_x:  # Lean-checked gene block (spawn/lean_genes.py);
+        block = lean_gene_lines()  # lean_x=0.5: every other line
+        lines += block[::2] if lean_x < 1 else block * int(lean_x)
+    if ntrace_x:  # PIVOT 3: Lean-checked numeric traces, drill scale
+        lines += numeric_trace_lines() * int(ntrace_x)
+    if idtrace_x:  # PIVOT 3d: identifier-invariance + composite traces
+        lines += idtrace_lines() * int(idtrace_x)
+    rng = np.random.default_rng(seed)
+    rng.shuffle(lines)
+    return train_text + "".join(lines)
+
+
+def _acc(model, vocab, tasks):
+    correct = 0
+    for prompt, answer in tasks:
+        out = model.generate(prompt, vocab, max_new=12)[len(prompt):]
+        m = re.match(r"\s*(-?\d+)", out)
+        correct += bool(m) and int(m.group(1)) == answer
+    return correct
+
+
+def probe_answers(model, vocab):
+    answers = []
+    for p in PROBES:
+        out = model.generate(p, vocab, max_new=12)[len(p):]
+        m = re.match(r"\s*(-?\d+)", out)
+        answers.append(m.group(1) if m else out.strip()[:8])
+    return answers
+
+
+# Litter spec: (name, mechanism, ctx, emb, hid, lr, seed, steps,
+#               identity_reps, teachers or init_gen or None)
+LITTER = [
+    ("gen43-a1-dpo03-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43001, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+dpo0.3", 0),
+    ("gen43-a2-dpo05-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43002, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+dpo0.5", 0),
+    ("gen43-a3-dpo2-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43003, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+dpo2", 0),
+    ("gen43-a4-dpo5-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43004, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+dpo5", 0),
+    ("gen43-b1-dpo1ls-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43005, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+dpo1+ls0.05", 0),
+    ("gen43-b2-dpo1anch-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43006, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+dpo1+anchor0.03", 0),
+    ("gen43-b3-dpo1ewc003-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43007, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+dpo1+ewc0.03", 0),
+    ("gen43-b4-dpo1ewc03-gen36best", "loss_continued", 16, 12, 40, 0.0002, 43008, 24000, 80, "gen36best", 36, 0, 0.5, 1, "ema999+dpo1+ewc0.3", 0),
+    ("gen43-c1-dpo1-gen32best", "loss_continued", 16, 12, 40, 0.0003, 43009, 24000, 80, "gen32best", 36, 0, 0.5, 1, "ema999+dpo1", 0),
+    ("gen43-c3-dpo1-gen42best", "loss_continued", 16, 12, 40, 0.0002, 43010, 24000, 80, "gen42best", 36, 0, 0.5, 1, "ema999+dpo1", 0),
+    ("gen43-c4-dpo1-gen21", "loss_continued", 16, 12, 40, 0.0003, 43011, 24000, 80, "gen21", 36, 0, 0.5, 1, "ema999+dpo1", 0),
+    ("gen43-d1-orpo05-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43012, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+orpo0.5", 0),
+    ("gen43-d2-orpo1-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43013, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+orpo1", 0),
+    ("gen43-d3-orpo2-gen39best", "loss_continued", 16, 12, 40, 0.0002, 43014, 24000, 80, "gen39best", 36, 0, 0.5, 1, "ema999+orpo2", 0),
+    ("gen43-d4-orpo1-gen32best", "loss_continued", 16, 12, 40, 0.0003, 43015, 24000, 80, "gen32best", 36, 0, 0.5, 1, "ema999+orpo1", 0),
+    ("gen43-d5-orpo1ewc-gen36best", "loss_continued", 16, 12, 40, 0.0002, 43016, 24000, 80, "gen36best", 36, 0, 0.5, 1, "ema999+orpo1+ewc0.1", 0),
+    ("gen43-e1-ewc005ls-gen36best", "loss_continued", 16, 12, 40, 0.0002, 43017, 24000, 80, "gen36best", 36, 0, 0.5, 1, "ema999+ewc0.05+ls0.05", 0),
+    ("gen43-i1-ctrl-gen42best", "ntrace_continued", 16, 12, 40, 0.00003, 43018, 24000, 80, "gen42best", 36, 0, 0.5, 1, "ema999", 0),
+]
+# Soups alpha>=0.75: (name, parent1, parent2, alpha, ft_lr, ft_seed, ft_steps, ft_ireps)
+SOUPS = [
+    ("gen43-sa-soup-a2-d2-a85", "gen43-a2-dpo05-gen39best", "gen43-d2-orpo1-gen39best", 0.85, 0.0002, 43051, 20000, 80, 36, 0, 0.5, 1, "ema999+dpo0.5", 0),
+    ("gen43-sb-soup-b1-c1-a85", "gen43-b1-dpo1ls-gen39best", "gen43-c1-dpo1-gen32best", 0.85, 0.0002, 43052, 20000, 80, 36, 0, 0.5, 1, "ema999+dpo1", 0),
+]
+
+
+def parent_weights_path(key):
+    if key == "gen42best":
+        return SPAWN_DIR / "generation42/best_child_weights.b64"
+    if key == "gen41best":
+        return SPAWN_DIR / "generation41/best_child_weights.b64"
+    if key == "gen40best":
+        return SPAWN_DIR / "generation40/best_child_weights.b64"
+    if key == "gen39best":
+        return SPAWN_DIR / "generation39/best_child_weights.b64"
+    if key == "gen38best":
+        return SPAWN_DIR / "generation38/best_child_weights.b64"
+    if key == "gen37best":
+        return SPAWN_DIR / "generation37/best_child_weights.b64"
+    if key == "gen36best":
+        return SPAWN_DIR / "generation36/best_child_weights.b64"
+    if key == "gen35best":
+        return SPAWN_DIR / "generation35/best_child_weights.b64"
+    if key == "gen34best":
+        return SPAWN_DIR / "generation34/best_child_weights.b64"
+    if key == "gen33best":
+        return SPAWN_DIR / "generation33/best_child_weights.b64"
+    if key == "gen32best":
+        return SPAWN_DIR / "generation32/best_child_weights.b64"
+    if key == "gen31best":
+        return SPAWN_DIR / "generation31/best_child_weights.b64"
+    if key == "gen30best":
+        return SPAWN_DIR / "generation30/best_child_weights.b64"
+    if key == "gen29best":
+        return SPAWN_DIR / "generation29/best_child_weights.b64"
+    if key == "gen28best":
+        return SPAWN_DIR / "generation28/best_child_weights.b64"
+    if key == "gen27best":
+        return SPAWN_DIR / "generation27/best_child_weights.b64"
+    if key == "gen26best":
+        return SPAWN_DIR / "generation26/best_child_weights.b64"
+    if key == "gen25best":
+        return SPAWN_DIR / "generation25/best_child_weights.b64"
+    if key == "gen24best":
+        return SPAWN_DIR / "generation24/best_child_weights.b64"
+    if key == "gen23best":
+        return SPAWN_DIR / "generation23/best_child_weights.b64"
+    if key == "gen22best":
+        return SPAWN_DIR / "generation22/best_child_weights.b64"
+    if key == "gen20best":
+        return SPAWN_DIR / "generation20/best_child_weights.b64"
+    if key == "gen19best":
+        return SPAWN_DIR / "generation19/best_child_weights.b64"
+    if key == "gen18best":
+        return SPAWN_DIR / "generation18/best_child_weights.b64"
+    if key == "gen17best":
+        return SPAWN_DIR / "generation17/best_child_weights.b64"
+    if key == "gen16best":
+        return SPAWN_DIR / "generation16/best_child_weights.b64"
+    if key == "gen14best":
+        return SPAWN_DIR / "generation14/best_child_weights.b64"
+    if key == "gen13best":
+        return SPAWN_DIR / "generation13/best_child_weights.b64"
+    if key == "gen12best":
+        return SPAWN_DIR / "generation12/best_child_weights.b64"
+    return SPAWN_DIR / f"generation{int(key[3:])}/winner_weights.b64"
+
+
+def transplant_model(parent, context, hidden_dim, seed):
+    """Exact function-preserving growth (PIVOT 4).
+
+    Same embedding_dim required. Parent hidden_weight rows land on
+    the most-recent parent-context positions; earlier positions get
+    zero rows, so extra context cannot change logits at init.
+    Extra hidden units get seeded random input rows but zero output
+    rows, so they cannot change logits at init either; both kinds
+    of new parameter receive gradient and can be learned into.
+    """
+    pc, pe, ph = (parent.config.context, parent.config.embedding_dim,
+                  parent.config.hidden_dim)
+    assert context >= pc and hidden_dim >= ph
+    child = BabyLM(BabyConfig(vocab_size=parent.config.vocab_size,
+                              context=context, embedding_dim=pe,
+                              hidden_dim=hidden_dim), seed=seed)
+    rng = np.random.default_rng(seed + 999)
+    hw = np.zeros((context * pe, hidden_dim))
+    hw[(context - pc) * pe:, :ph] = parent.params["hidden_weight"]
+    if hidden_dim > ph:  # seeded inputs for new units (output zero)
+        hw[:, ph:] = rng.normal(0, np.sqrt(2.0 / (context * pe + hidden_dim)),
+                                size=(context * pe, hidden_dim - ph))
+    ow = np.zeros((hidden_dim, parent.config.vocab_size))
+    ow[:ph] = parent.params["output_weight"]
+    hb = np.zeros(hidden_dim); hb[:ph] = parent.params["hidden_bias"]
+    child.params = {"embedding": parent.params["embedding"].copy(),
+                    "hidden_weight": hw, "hidden_bias": hb,
+                    "output_weight": ow,
+                    "output_bias": parent.params["output_bias"].copy()}
+    return child
+
+
+TRAINABLE = {
+    "output": {"output_weight", "output_bias"},
+    "embout": {"embedding", "output_weight", "output_bias"},
+    "biasout": {"hidden_bias", "output_weight", "output_bias"},
+    "hidden": {"hidden_weight", "hidden_bias"},
+    "emb": {"embedding"},
+}
+
+
+def parse_trainable(dyn):
+    """dyn like 'ema999+frz:output' -> trainable param-name set or None."""
+    if "+frz:" not in dyn:
+        return None
+    return TRAINABLE[dyn.split("+frz:", 1)[1]]
+
+
+def parse_loss_dyn(dyn):
+    """dyn like 'ema999+answ10+anchor0.01+ls0.05' -> shaping dict."""
+    out = {"answ": 1.0, "anchor": 0.0, "ls": 0.0, "focal": 0.0,
+           "unl": 0.0, "wnoise": 0.0, "qat": 0.0, "order": "",
+           "ewc": 0.0, "sam": 0.0, "neft": 0.0, "ctxdrop": 0.0,
+           "rft": 0.0, "dpo": 0.0, "orpo": 0.0}
+    for tok in dyn.split("+"):
+        if tok.startswith("ord-"):
+            out["order"] = tok[4:]
+        for key in ("answ", "anchor", "ls", "focal", "unl", "wnoise", "qat",
+                    "ewc", "sam", "neft", "ctxdrop", "rft", "dpo", "orpo"):
+            if tok.startswith(key) and tok != key:
+                out[key] = float(tok[len(key):])
+    return out
+
+
+def shaped_grads(model, contexts, targets, vocab, answ=1.0, ls=0.0,
+                 focal=0.0, unl=0.0, emb_noise=None, dpo=0.0,
+                 ref_logps=None, orpo=0.0):
+    """Cross-entropy grads with answer-token weighting + label
+    smoothing. answ=1, ls=0 reproduces BabyLM.loss_and_grads exactly.
+    Answer position: target is a digit and '=' occurs in the last 4
+    context chars (covers '= 5' and '= 12' second digit). Weights are
+    mean-normalized so effective LR is comparable across answ."""
+    p = model.params
+    logits, (ctx, embedded, hidden) = model.forward(contexts)
+    if emb_noise is not None:  # NEFTune: noisy embeddings forward
+        embedded = embedded + emb_noise
+        hidden = np.tanh(embedded @ p["hidden_weight"] + p["hidden_bias"])
+        logits = hidden @ p["output_weight"] + p["output_bias"]
+    shifted = logits - logits.max(axis=1, keepdims=True)
+    exp = np.exp(shifted)
+    probs = exp / exp.sum(axis=1, keepdims=True)
+    n, vocab_size = probs.shape
+    dlogits = probs.copy()
+    if ls:
+        dlogits -= ls / vocab_size
+    dlogits[np.arange(n), targets] -= (1.0 - ls)
+    digit_ids = [vocab[d] for d in "0123456789" if d in vocab]
+    is_digit = np.isin(targets, digit_ids)
+    eq_id = vocab.get("=", -1)
+    near_eq = (ctx[:, -4:] == eq_id).any(axis=1)
+    if answ != 1.0:
+        w = np.where(is_digit & near_eq, answ, 1.0)
+        dlogits *= (w / w.mean())[:, None]
+    if focal:
+        # Focal-weighted CE: hard tokens (low p_target) dominate.
+        p_t = probs[np.arange(n), targets]
+        w = (1.0 - p_t) ** focal
+        dlogits *= (w / w.mean())[:, None]
+    if unl:
+        # Unlikelihood: at answer positions penalize the most
+        # probable wrong digit, -unl*log(1-p_w), exact softmax grad.
+        for row in np.nonzero(is_digit & near_eq)[0]:
+            dp = probs[row, digit_ids].copy()
+            dp[digit_ids.index(int(targets[row]))] = -1.0
+            w_id = digit_ids[int(np.argmax(dp))]
+            p_w = probs[row, w_id]
+            coeff = unl * p_w / max(1.0 - p_w, 1e-9)
+            dlogits[row] -= coeff * probs[row]
+            dlogits[row, w_id] += coeff
+    if dpo and ref_logps is not None:
+        # DPO: chosen=correct digit, rejected=reference's most
+        # probable wrong digit; loss -log sigmoid(beta*margin),
+        # margin vs frozen parent reference. Exact grad:
+        # coeff*(onehot_chosen - onehot_rejected), probs cancel.
+        logps = np.log(probs + 1e-12)
+        for row in np.nonzero(is_digit & near_eq)[0]:
+            chosen = int(targets[row])
+            ref_digits = ref_logps[row, digit_ids].copy()
+            ref_digits[digit_ids.index(chosen)] = -np.inf
+            rejected = digit_ids[int(np.argmax(ref_digits))]
+            margin = ((logps[row, chosen] - logps[row, rejected])
+                      - (ref_logps[row, chosen]
+                         - ref_logps[row, rejected]))
+            coeff = -dpo / (1.0 + np.exp(dpo * margin))
+            dlogits[row, chosen] += coeff
+            dlogits[row, rejected] -= coeff
+    if orpo:
+        # ORPO: odds-ratio preference, chosen=correct digit,
+        # rejected=own most-probable wrong digit, no reference.
+        # margin = log-odds(chosen) - log-odds(rejected);
+        # loss orpo * -log sigmoid(margin). Exact grad via
+        # log-odds_c = l_c - LSE_{j!=c}(l_j).
+        for row in np.nonzero(is_digit & near_eq)[0]:
+            chosen = int(targets[row])
+            digit_probs = probs[row, digit_ids].copy()
+            digit_probs[digit_ids.index(chosen)] = -1.0
+            rejected = digit_ids[int(np.argmax(digit_probs))]
+            pc, pr = probs[row, chosen], probs[row, rejected]
+            margin = (np.log(pc + 1e-12) - np.log(1 - pc + 1e-12)
+                      - np.log(pr + 1e-12) + np.log(1 - pr + 1e-12))
+            coeff = -orpo / (1.0 + np.exp(margin))
+            grad = (probs[row] * (1.0 / (1 - pr + 1e-12)
+                                  - 1.0 / (1 - pc + 1e-12)))
+            grad[chosen] = 1.0 + pc / (1 - pr + 1e-12)
+            grad[rejected] = -1.0 - pr / (1 - pc + 1e-12)
+            dlogits[row] += coeff * grad
+    dlogits /= n
+    grads = {}
+    grads["output_weight"] = hidden.T @ dlogits
+    grads["output_bias"] = dlogits.sum(axis=0)
+    dhidden = dlogits @ p["output_weight"].T
+    dhidden_pre = dhidden * (1.0 - hidden ** 2)
+    grads["hidden_weight"] = embedded.T @ dhidden_pre
+    grads["hidden_bias"] = dhidden_pre.sum(axis=0)
+    dembedded = (dhidden_pre @ p["hidden_weight"].T).reshape(
+        len(ctx), model.config.context, model.config.embedding_dim)
+    dembedding = np.zeros_like(p["embedding"])
+    np.add.at(dembedding, ctx, dembedded)
+    grads["embedding"] = dembedding
+    return grads
+
+
+def order_idx(rng, n, targets, step, steps, order, state):
+    """PIVOT 9 curriculum-order batch sampler (batch 256).
+
+    order="" is the historical baseline: uniform with replacement,
+    exact rng stream preserved. Front of the window array is
+    grammar-heavy (train_text x gx), back is drill-heavy
+    (curriculum lines appended after it); region split at 65%.
+    """
+    B = 256
+    if not order:
+        return rng.integers(0, n, size=B)
+    if order == "epoch":  # without replacement, reshuffle per epoch
+        if "perm" not in state or state["pos"] + B > n:
+            state["perm"] = rng.permutation(n)
+            state["pos"] = 0
+        idx = state["perm"][state["pos"]:state["pos"] + B]
+        state["pos"] += B
+        return idx
+    if order in ("blocked", "reverse", "target", "stride7", "stride31"):
+        if "seq" not in state:
+            if order == "blocked":
+                seq = np.arange(n)
+            elif order == "reverse":
+                seq = np.arange(n)[::-1]
+            elif order == "target":  # blocked by next-token identity
+                seq = np.argsort(targets, kind="stable")
+            else:  # strided interleaving, stride made coprime to n
+                stride = int(order[6:])
+                while np.gcd(stride, n) != 1:
+                    stride += 1
+                seq = (np.arange(n, dtype=np.int64) * stride) % n
+            state["seq"] = seq
+            state["pos"] = int(rng.integers(0, n))
+        pos = state["pos"]
+        idx = state["seq"][(pos + np.arange(B)) % n]
+        state["pos"] = (pos + B) % n
+        return idx
+    if order == "massed4":  # same batch repeated 4 steps
+        if step % 4 == 1 or "batch" not in state:
+            state["batch"] = rng.integers(0, n, size=B)
+        return state["batch"]
+    if order == "spaced8":  # alternate fresh / replay from 8 steps ago
+        queue = state.setdefault("queue", [])
+        if step % 2 == 0 and len(queue) >= 8:
+            idx = queue[-8]
+        else:
+            idx = rng.integers(0, n, size=B)
+        queue.append(idx)
+        return idx
+    if order == "antithetic":  # half random, half shifted by n//2
+        half = rng.integers(0, n, size=B // 2)
+        return np.concatenate([half, (half + n // 2) % n])
+    if order == "local":  # sliding locality window, width n/20
+        width = max(n // 20, B)
+        center = int(n * step / max(steps, 1))
+        return (center + rng.integers(0, width, size=B)) % n
+    if order in ("phase-drill", "phase-grammar",
+                 "anneal-drill", "anneal-grammar"):
+        split = int(0.65 * n)
+        frac = step / max(steps, 1)
+        if order == "phase-drill":
+            p_back = 0.0 if frac < 0.5 else 1.0
+        elif order == "phase-grammar":
+            p_back = 1.0 if frac < 0.5 else 0.0
+        elif order == "anneal-drill":
+            p_back = 0.1 + 0.8 * frac
+        else:
+            p_back = 0.9 - 0.8 * frac
+        back = rng.random(B) < p_back
+        idx = np.empty(B, dtype=np.int64)
+        idx[back] = rng.integers(split, n, size=int(back.sum()))
+        idx[~back] = rng.integers(0, split, size=int((~back).sum()))
+        return idx
+    raise ValueError(f"unknown order {order!r}")
+
+
+def fisher_diag(model, contexts, targets, batches=40, rng=None):
+    """Diagonal Fisher approx: mean squared grad over sampled batches,
+    globally normalized to mean 1 across all params (so ewc lambda is
+    comparable to the uniform-anchor coefficient)."""
+    rng = rng or np.random.default_rng(0)
+    fisher = {k: np.zeros_like(v) for k, v in model.params.items()}
+    for _ in range(batches):
+        idx = rng.integers(0, len(contexts), size=256)
+        _, grads = model.loss_and_grads(contexts[idx], targets[idx])
+        for k in fisher:
+            fisher[k] += grads[k] ** 2 / batches
+    total = sum(float(v.sum()) for v in fisher.values())
+    count = sum(v.size for v in fisher.values())
+    mean = total / max(count, 1)
+    if mean > 0:
+        for k in fisher:
+            fisher[k] = fisher[k] / mean
+    return fisher
+
+
+def rft_lines(parent, vocab):
+    """STaR/RFT: parent greedy completions on train-bucket prompts
+    (b>=2, disjoint from task v2 buckets), kept only when the
+    parsed answer is machine-checked correct. Returns (lines,
+    kept, total); every kept line is a correct completion in an
+    existing curriculum format."""
+    prompts = []
+    for a in range(10):
+        for b in range(2, 10):
+            prompts += [(f"theorem add_{a}_{b} : {a} + {b} = ", a + b,
+                         " := rfl\n"),
+                        (f"lemma mul_{a}_{b} : {a} * {b} = ", a * b,
+                         " := rfl\n"),
+                        (f"example : {a} + {b} = ", a + b, " := rfl\n"),
+                        (f"{a} + {b} = ", a + b, "\n"),
+                        (f"{a} * {b} = ", a * b, "\n")]
+            if a >= 2:
+                prompts += [(f"example : {a} + {b} + {b} = ", a + 2 * b,
+                             "\n"),
+                            (f"{a} * {b} + {a} = ", a * b + a, "\n"),
+                            (f"{a} + {a} * {b} = ", a + a * b, "\n")]
+    lines = []
+    for prompt, answer, suffix in prompts:
+        out = parent.generate(prompt, vocab, max_new=12)[len(prompt):]
+        m = re.match(r"\s*(-?\d+)", out)
+        if m and int(m.group(1)) == answer:
+            lines.append(f"{prompt}{answer}{suffix}")
+    return lines, len(lines), len(prompts)
+
+
+def _train(model, lr, seed, ids, val_ids, vocab, steps, teachers=None,
+           ema_decay=0.0, cosine=False, trainable=None,
+           answ=1.0, anchor=0.0, ls=0.0, focal=0.0, unl=0.0,
+           wnoise=0.0, qat=0.0, order="", ewc=0.0, sam=0.0,
+           neft=0.0, ctxdrop=0.0, rft=0.0, dpo=0.0, orpo=0.0):
+    ctx = model.config.context
+    contexts, targets = windows(ids, ctx)
+    tctx = []
+    if teachers:
+        for t in teachers:
+            tc = t.config.context
+            padded = np.concatenate([np.full(tc, ids[0]), ids])
+            tctx.append(np.stack([padded[i + ctx:i + ctx + tc]
+                                  for i in range(len(contexts))]))
+    anchor_params = ({k: val.copy() for k, val in model.params.items()}
+                     if anchor or ewc else None)
+    fisher = (fisher_diag(model, contexts, targets,
+                          rng=np.random.default_rng(seed + 999))
+              if ewc else None)
+    ref_params = (copy.deepcopy(model.params) if dpo else None)
+    m = {k: np.zeros_like(v) for k, v in model.params.items()}
+    v = {k: np.zeros_like(v) for k, v in model.params.items()}
+    rng = np.random.default_rng(seed + 1)
+    ema = copy.deepcopy(model.params) if ema_decay else None
+    best = (-1, float("inf"), 0, copy.deepcopy(model.params))
+    ord_state = {}
+    for step in range(1, steps + 1):
+        idx = order_idx(rng, len(contexts), targets, step, steps,
+                        order, ord_state)
+        batch_ctx = contexts[idx]
+        if ctxdrop:  # context dropout: corrupt tokens to space
+            batch_ctx = batch_ctx.copy()
+            mask = rng.random(batch_ctx.shape) < ctxdrop
+            batch_ctx[mask] = vocab.get(" ", 0)
+        emb_noise = None
+        if neft:  # NEFTune scale alpha/sqrt(ctx_len*emb_dim)
+            scale = neft / np.sqrt(model.config.context
+                                   * model.config.embedding_dim)
+            emb_noise = rng.normal(0.0, scale, size=(
+                len(idx), model.config.context
+                * model.config.embedding_dim))
+        def _grads():
+            if teachers:
+                return distill_grads(model, batch_ctx, targets[idx],
+                                     teachers, [t[idx] for t in tctx],
+                                     2.0, 0.3)
+            if answ != 1.0 or ls or focal or unl or neft or dpo or orpo:
+                ref_logps = None
+                if dpo:  # frozen parent reference log-probs
+                    live = model.params
+                    model.params = ref_params
+                    ref_logits, _ = model.forward(batch_ctx)
+                    model.params = live
+                    shifted = ref_logits - ref_logits.max(
+                        axis=1, keepdims=True)
+                    ref_logps = shifted - np.log(
+                        np.exp(shifted).sum(axis=1, keepdims=True))
+                return shaped_grads(model, batch_ctx, targets[idx],
+                                     vocab, answ=answ, ls=ls,
+                                     focal=focal, unl=unl,
+                                     emb_noise=emb_noise, dpo=dpo,
+                                     ref_logps=ref_logps, orpo=orpo)
+            return model.loss_and_grads(batch_ctx, targets[idx])[1]
+        grads = _grads()
+        if sam:  # sharpness-aware: grad at rho-perturbed weights
+            norm = np.sqrt(sum(float((g ** 2).sum())
+                               for g in grads.values())) or 1.0
+            saved = {k: v.copy() for k, v in model.params.items()}
+            for name, param in model.params.items():
+                if trainable is None or name in trainable:
+                    param += sam * grads[name] / norm
+            grads = _grads()
+            for name, param in model.params.items():
+                param[:] = saved[name]
+        step_lr = lr * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * step / steps))) if cosine else lr
+        for name, param in model.params.items():
+            if trainable is not None and name not in trainable:
+                continue  # frozen subspace: bit-identical to parent
+            grad = grads[name] + 1e-5 * param
+            if anchor_params is not None:
+                grad = grad + anchor * (param - anchor_params[name])
+                if fisher is not None:  # EWC Fisher-weighted anchor
+                    grad = grad + ewc * fisher[name] * (
+                        param - anchor_params[name])
+            m[name] = 0.9 * m[name] + 0.1 * grad
+            v[name] = 0.999 * v[name] + 0.001 * grad ** 2
+            param -= step_lr * (m[name] / (1 - 0.9 ** step)) / (
+                np.sqrt(v[name] / (1 - 0.999 ** step)) + 1e-8)
+            if wnoise:
+                param += rng.normal(0.0, wnoise, size=param.shape)
+            if ema is not None:
+                ema[name] = ema_decay * ema[name] + (1 - ema_decay) * param
+        if qat and step % 200 == 0:
+            # Snap live + EMA to per-tensor int8 export grid (QAT).
+            for store in (model.params, ema):
+                if store is None:
+                    continue
+                for arr in store.values():
+                    scale = max(float(np.abs(arr).max()) / 127.0, 1e-12)
+                    arr[:] = np.clip(np.round(arr / scale), -127, 127) * scale
+        if step % 200 == 0:
+            live = model.params
+            if ema is not None:
+                model.params = {k: val.copy() for k, val in ema.items()}
+            va = _acc(model, vocab, VAL_TASKS)
+            vl = evaluate(model, val_ids)
+            if va > best[0] or (va == best[0] and vl < best[1]):
+                best = (va, vl, step, copy.deepcopy(model.params))
+            model.params = live
+    model.params = best[3]
+    return {"best_step": best[2], "max_steps": steps,
+            "validation_task_correct": best[0],
+            "validation_task_total": len(VAL_TASKS),
+            "validation_loss_after": best[1]}
+
+
+def _worker(spec):
+    name, mech, c, e, h, lr, seed, steps, ireps, extra, gx, trace_x, lean_x, ntrace_x, dyn, idtrace_x = spec
+    train_text, val_text, held_text = build_corpus()
+    vocab = {ch: i for i, ch in enumerate(sorted(set(train_text)))}
+    val_ids, held_ids = encode(val_text, vocab), encode(held_text, vocab)
+    text = curriculum_text(train_text * gx, seed, ireps, trace_x, lean_x, ntrace_x, idtrace_x)
+    assert_no_leakage(TASKS_V2, [text])
+    teachers = None
+    if mech in ("continued", "trace_continued", "lean_continued", "ntrace_continued", "transplant_continued", "freeze_continued", "ensemble_continued", "loss_continued"):
+        init_key = extra[0] if mech == "ensemble_continued" else extra
+        parent_model = BabyLM.from_bytes(base64.b64decode(
+            parent_weights_path(init_key).read_text()))
+        if mech == "transplant_continued":
+            model = transplant_model(parent_model, c, h, seed)
+            init = (f"exact transplant of {PARENT_LABELS[init_key]} "
+                    f"c{parent_model.config.context}h{parent_model.config.hidden_dim}"
+                    f"->c{c}h{h} (zero extra-context rows, zero-output "
+                    f"extra hidden units; identical function at init)")
+        elif mech == "loss_continued":
+            model = parent_model
+            init = (f"{PARENT_LABELS[init_key]} weights, loss shaping "
+                    f"{parse_loss_dyn(dyn)} (dyn={dyn})")
+        elif mech == "freeze_continued":
+            model = parent_model
+            init = (f"{PARENT_LABELS[init_key]} weights, frozen subspace "
+                    f"{dyn.split('+frz:', 1)[1]} (only those params train)")
+        elif mech == "ensemble_continued":
+            model = parent_model
+            teachers = [BabyLM.from_bytes(base64.b64decode(
+                parent_weights_path(k).read_text())) for k in extra[1:]]
+            init = (f"{PARENT_LABELS[init_key]} weights, ensemble teachers "
+                    f"{list(extra[1:])} (soft targets T=2, hard_alpha=0.3)")
+        else:
+            model = parent_model
+            init = f"{PARENT_LABELS[init_key]} weights"
+        parents = list(dict.fromkeys(extra)) if mech == "ensemble_continued" else [extra]
+    else:
+        config = BabyConfig(vocab_size=len(vocab), context=c,
+                            embedding_dim=e, hidden_dim=h)
+        model = BabyLM(config, seed=seed)
+        init = f"random seed {seed} ({sha256(model.to_bytes())[:12]})"
+        parents = ["gen21", "gen8"] if mech == "identity_curriculum" else list(dict.fromkeys(extra))
+        if mech == "distillation":
+            teachers = [BabyLM.from_bytes(base64.b64decode(
+                parent_weights_path(k).read_text())) for k in extra]
+    rft_reps = int(parse_loss_dyn(dyn)["rft"])
+    if rft_reps:  # STaR: upweight parent's own verified-correct traces
+        kept_lines, kept, total = rft_lines(model, vocab)
+        text = text + "".join(kept_lines) * rft_reps
+        assert_no_leakage(TASKS_V2, [text])
+        init += (f"; RFT kept {kept}/{total} parent greedy "
+                 f"completions (machine-checked) x{rft_reps}")
+    held_before = evaluate(model, held_ids)
+    ema_decay = 0.9995 if dyn == "ema9995" else 0.999 if "ema" in dyn else 0.0
+    if dyn in ("staged", "staged_rev"):
+        half = steps // 2
+        if dyn == "staged":
+            t1 = curriculum_text(train_text * gx, seed, ireps // 2, trace_x, 1, 0)
+            t2 = curriculum_text(train_text * (gx // 2), seed + 7, ireps, trace_x, lean_x, ntrace_x)
+        else:
+            t1 = curriculum_text(train_text * (gx // 2), seed, ireps, trace_x, lean_x, ntrace_x)
+            t2 = curriculum_text(train_text * gx, seed + 7, ireps // 2, trace_x, 1, 0)
+        assert_no_leakage(TASKS_V2, [t1, t2])
+        m1 = _train(model, lr, seed, encode(t1, vocab), val_ids, vocab,
+                    half, teachers, ema_decay=ema_decay)
+        metrics = _train(model, lr / 2, seed + 7, encode(t2, vocab),
+                         val_ids, vocab, steps - half, teachers,
+                         ema_decay=ema_decay, cosine=True)
+        metrics["phase1"] = m1
+        metrics["best_step"] += half
+        metrics["max_steps"] = steps
+        text = t1 + t2
+    else:
+        metrics = _train(model, lr, seed, encode(text, vocab), val_ids,
+                         vocab, steps, teachers, ema_decay=ema_decay,
+                         cosine=dyn.startswith("cosine"),
+                         trainable=parse_trainable(dyn),
+                         **parse_loss_dyn(dyn))
+    weights = model.to_bytes()
+    return {"name": name, "mechanism": mech, "parents_keys": parents,
+            "genes": {"teachers_weighted": (list(extra[1:]) if mech == "ensemble_continued"
+                                            else list(extra) if mech == "distillation" else []),
+                      "freeze": (dyn.split("+frz:", 1)[1] if "+frz:" in dyn else None),
+                      "loss_shaping": parse_loss_dyn(dyn),
+                      "identity_reps": ireps, "grammar_x": gx, "trace_x": trace_x,
+                      "lean_x": lean_x, "ntrace_x": ntrace_x, "idtrace_x": idtrace_x, "dynamics": dyn,
+                      "transplant": (f"c{c}h{h}" if mech == "transplant_continued" else None),
+                      "curriculum": f"grammar x{gx} + drills + identity + Lean-checked numeric traces x{ntrace_x} + Lean genes x{lean_x} + old traces x{trace_x}, dynamics={dyn} (Lean 4.15.0 run, manifest spawn/generation43/lean_manifest.json)"},
+            "epigenetics": {"curriculum": f"identity{ireps}", "learning_rate": lr,
+                            "seed": seed, "init_source": init, "max_steps": steps},
+            "architecture": model.config.to_dict(),
+            "parameter_count": model.parameter_count,
+            "weights_bytes": len(weights), "baby_sha256": sha256(weights),
+            "held_out_loss_before": held_before,
+            "held_out_loss_after": evaluate(model, held_ids),
+            "train_data_sha256": sha256(text.encode()),
+            **metrics, "_weights": weights}
+
+
+def main() -> int:
+    started = time.time()
+    train_text, val_text, held_text = build_corpus()
+    vocab = {ch: i for i, ch in enumerate(sorted(set(train_text)))}
+    held_ids = encode(held_text, vocab)
+    gen11_model = BabyLM.from_bytes(base64.b64decode(
+        (SPAWN_DIR / "generation21/winner_weights.b64").read_text()))
+    g11_correct, g11_acc = task_accuracy_v2(gen11_model, vocab)
+    gen11 = {"name": PARENT_LABELS["gen21"] + " (baseline, selected)",
+            "parameter_count": gen11_model.parameter_count,
+            "weights_bytes": len(gen11_model.to_bytes()),
+            "held_out_loss_after": evaluate(gen11_model, held_ids),
+            "task_correct": g11_correct, "task_total": len(TASKS_V2),
+            "task_accuracy": g11_acc,
+            "tokens_per_sec": benchmark_tok_per_sec(gen11_model, vocab),
+            "baby_sha256": GEN21_SHA, "probe_answers": probe_answers(gen11_model, vocab)}
+    # PIVOT 2 gate: actually run Lean on every Lean-syntax line the
+    # litter trains on (gene block + drills + identity + trace
+    # controls), excluding the legacy base grammar corpus, whose
+    # false-proof line is flagged in the manifest instead.
+    full_text = curriculum_text(train_text, 0, 12, trace_x=1, lean_x=1, ntrace_x=1, idtrace_x=0)
+    base_lines = set(train_text.splitlines(keepends=True))
+    lean_lines = sorted({ln for ln in full_text.splitlines(keepends=True)
+                         if ln.startswith(("theorem ", "lemma ", "example "))
+                         and " := " in ln and ln not in base_lines})
+    out_dir = SPAWN_DIR / "generation43"
+    manifest = verify_lines(lean_lines, out_dir)
+    manifest["scope"] = ("all unique complete theorem/lemma/example lines "
+                         "(with := proof) in the "
+                         "Gen41 curriculum except legacy base grammar "
+                         "corpus lines (unchanged for comparability; "
+                         "contains false-proof zero_add := rfl, flagged)")
+    manifest["gene_block_lines"] = len(lean_gene_lines())
+    manifest["ntrace_block_lines"] = len(numeric_trace_lines())
+    (out_dir / "lean_manifest.json").write_text(
+        json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+    print(f"lean verify: {manifest['lean_version']} lines="
+          f"{manifest['unique_lines_verified']} exit={manifest['exit_code']} "
+          f"canary_exit={manifest['canary_exit_code']}", flush=True)
+    if not manifest["verified"]:
+        raise SystemExit("Lean verification failed; refusing to train "
+                         "on unverified genes")
+    print(f"gen21 baseline: params={gen11['parameter_count']} "
+          f"held={gen11['held_out_loss_after']:.4f} v2={g11_correct}/200 "
+          f"probes={gen11['probe_answers']} gate>beat {GATE_TASK}")
+
+    with Pool(2) as pool:  # 1.5-CPU box: pool4+BLAS threads thrash
+        raw = []
+        for entry in pool.imap_unordered(_worker, LITTER):
+            print(f"done {entry['name']} held={entry['held_out_loss_after']:.4f}", flush=True)
+            raw.append(entry)
+    results, babies = [], {}
+    sha_to_bytes = {}
+    sha_to_bytes[GEN42BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation42/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN41BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation41/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN40BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation40/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN39BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation39/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN38BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation38/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN37BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation37/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN36BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation36/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN35BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation35/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN34BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation34/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN33BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation33/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN32BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation32/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN31BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation31/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN30BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation30/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN29BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation29/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN28BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation28/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN27BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation27/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN26BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation26/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN25BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation25/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN24BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation24/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN23BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation23/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN22BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation22/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN20BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation20/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN19BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation19/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN18BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation18/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN17BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation17/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN16BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation16/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN14BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation14/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN13BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation13/best_child_weights.b64").read_text())
+    sha_to_bytes[GEN12BEST_SHA] = base64.b64decode(
+        (SPAWN_DIR / "generation12/best_child_weights.b64").read_text())
+    for key, gen in (("gen21", 21), ("gen15", 15), ("gen11", 11), ("gen10", 10), ("gen9", 9), ("gen8", 8), ("gen7", 7), ("gen6", 6), ("gen5", 5), ("gen4", 4)):
+        sha_to_bytes[PARENT_SHAS[key]] = base64.b64decode(
+            (SPAWN_DIR / f"generation{gen}/winner_weights.b64").read_text())
+
+    def record(entry, weights, pre=None):
+        model = BabyLM.from_bytes(weights)
+        correct, acc = task_accuracy_v2(model, vocab)
+        probes = probe_answers(model, vocab)
+        entry = {k: v for k, v in entry.items() if not k.startswith("_")}
+        entry.update({"task_correct": correct, "task_total": len(TASKS_V2),
+                      "task_accuracy": acc, "probe_answers": probes,
+                      "greedy_collapsed": len(set(probes)) < 3,
+                      "tokens_per_sec": benchmark_tok_per_sec(model, vocab)})
+        entry["gate_pass"] = bool(
+            (correct >= GATE_TASK
+             or (correct == GATE_TASK - 1
+                 and entry["parameter_count"] <= 8000))
+            and entry["held_out_loss_after"] < GEN11_HELD
+            and entry["parameter_count"] <= MAX_PARAMS
+            and not entry["greedy_collapsed"])
+        entry["fitness"] = ((0.10 + acc)
+                            * (gen11["held_out_loss_after"] / entry["held_out_loss_after"])
+                            * (gen11["parameter_count"] / entry["parameter_count"]) ** 0.5)
+        if pre is not None:
+            entry["pre_finetune"] = pre
+        results.append(entry)
+        babies[entry["name"]] = (model, weights, entry)
+        sha_to_bytes[entry["baby_sha256"]] = weights
+        print(f"{entry['name']} [{entry['mechanism']}]: "
+              f"params={entry['parameter_count']} held={entry['held_out_loss_after']:.4f} "
+              f"v2={correct}/200 probes={probes} fitness={entry['fitness']:.4f} "
+              f"gate={entry['gate_pass']}")
+        return entry
+
+    for entry in raw:
+        weights = entry.pop("_weights")
+        keys = entry.pop("parents_keys")
+        entry["parents"] = [PARENT_LABELS[k] for k in keys]
+        entry["parent_sha256"] = [PARENT_SHAS[k] for k in keys]
+        record(entry, weights)
+
+    # Soups of same-arch littermates, alpha>=0.75, then brief FT.
+    val_ids = encode(val_text, vocab)
+    for name, s1, s2, alpha, ft_lr, ft_seed, ft_steps, ft_ireps, ft_gx, ft_trace, ft_lean, ft_ntrace, ft_dyn, ft_idtrace in SOUPS:
+        def _soup_parent(sname):
+            if sname.startswith("@"):
+                key = sname[1:]
+                raw = base64.b64decode(parent_weights_path(key).read_text())
+                return BabyLM.from_bytes(raw), {"baby_sha256": PARENT_SHAS[key]}, PARENT_LABELS[key]
+            m, _, e = babies[sname]
+            return m, e, sname
+        m1, e1, label1 = _soup_parent(s1)
+        m2, e2, label2 = _soup_parent(s2)
+        child = soup(m1, m2, alpha)
+        pre_correct, _ = task_accuracy_v2(child, vocab)
+        pre = {"task_correct": pre_correct,
+               "held_out_loss": evaluate(child, held_ids),
+               "baby_sha256": sha256(child.to_bytes())}
+        text = curriculum_text(train_text * ft_gx, ft_seed, ft_ireps, ft_trace, ft_lean, ft_ntrace, ft_idtrace)
+        assert_no_leakage(TASKS_V2, [text])
+        metrics = _train(child, ft_lr, ft_seed, encode(text, vocab),
+                         val_ids, vocab, ft_steps,
+                         ema_decay=0.999 if "ema" in ft_dyn else 0.0,
+                         trainable=parse_trainable(ft_dyn),
+                         **parse_loss_dyn(ft_dyn))
+        weights = child.to_bytes()
+        record({"name": name, "mechanism": "soup",
+                "parents": [label1, label2],
+                "parent_sha256": [e1["baby_sha256"], e2["baby_sha256"]],
+                "genes": {"alpha_on_parent1": alpha, "identity_reps": ft_ireps, "grammar_x": ft_gx, "trace_x": ft_trace, "lean_x": ft_lean, "ntrace_x": ft_ntrace, "idtrace_x": ft_idtrace, "dynamics": ft_dyn},
+                "epigenetics": {"curriculum": f"identity{ft_ireps}",
+                                "learning_rate": ft_lr, "seed": ft_seed,
+                                "init_source": f"soup {alpha}*{label1}+{1-alpha}*{label2}",
+                                "max_steps": ft_steps},
+                "architecture": child.config.to_dict(),
+                "parameter_count": child.parameter_count,
+                "weights_bytes": len(weights), "baby_sha256": sha256(weights),
+                "held_out_loss_before": pre["held_out_loss"],
+                "held_out_loss_after": evaluate(child, held_ids),
+                "train_data_sha256": sha256(text.encode()), **metrics},
+               weights, pre=pre)
+
+    ranked = sorted(results, key=lambda r: r["fitness"], reverse=True)
+    passers = [r for r in ranked if r["gate_pass"]]
+    selected = passers[0] if passers else None
+    by_task = sorted(results, key=lambda r: (r["task_correct"], r["fitness"]),
+                     reverse=True)
+    best_child = by_task[0]
+    shipped = selected if selected is not None else best_child
+    model, weights, entry = babies[shipped["name"]]
+
+    out = SPAWN_DIR / "generation43"
+    out.mkdir(exist_ok=True)
+    recipe = {"generation": 41, "baby": shipped["name"],
+              "selected_winner": selected is not None,
+              "mechanism": shipped["mechanism"], "parents": shipped["parents"],
+              "parent_sha256": shipped["parent_sha256"], "genes": shipped["genes"],
+              "epigenetics": shipped["epigenetics"],
+              "architecture": shipped["architecture"],
+              "selection": f"gate v2>={GATE_TASK}/200 and held<{GEN11_HELD:.4f} "
+                           f"and params<={MAX_PARAMS}, greedy probes not collapsed; "
+                           "then deterministic fitness vs gen21; no pass => no winner",
+              "license": "MIT"}
+    recipe_bytes = json.dumps(recipe, sort_keys=True, indent=2).encode() + b"\n"
+    epi = shipped["epigenetics"]
+    ireps = shipped["genes"].get("identity_reps", 40)
+    _gx = shipped["genes"].get("grammar_x", 3)
+    _dyn = shipped["genes"].get("dynamics", "plain")
+    if _dyn in ("staged", "staged_rev"):
+        if _dyn == "staged":
+            text = (curriculum_text(train_text * _gx, epi["seed"], ireps // 2, shipped["genes"].get("trace_x", 0), 1, 0)
+                    + curriculum_text(train_text * (_gx // 2), epi["seed"] + 7, ireps, shipped["genes"].get("trace_x", 0), shipped["genes"].get("lean_x", 0), shipped["genes"].get("ntrace_x", 0)))
+        else:
+            text = (curriculum_text(train_text * (_gx // 2), epi["seed"], ireps, shipped["genes"].get("trace_x", 0), shipped["genes"].get("lean_x", 0), shipped["genes"].get("ntrace_x", 0))
+                    + curriculum_text(train_text * _gx, epi["seed"] + 7, ireps // 2, shipped["genes"].get("trace_x", 0), 1, 0))
+    else:
+        text = curriculum_text(train_text * _gx, epi["seed"], ireps, shipped["genes"].get("trace_x", 0), shipped["genes"].get("lean_x", 0), shipped["genes"].get("ntrace_x", 0), shipped["genes"].get("idtrace_x", 0))
+    parent_bytes = [sha_to_bytes.get(sha) or
+                    json.dumps({"parent_sha256": sha}).encode()
+                    for sha in shipped["parent_sha256"]]
+    with tempfile.TemporaryDirectory() as tmp:
+        cas = CAS(Path(tmp))
+        cas_parents = [cas.store(b, origin_type="local_generated",
+                                 kind=f"model_parent_{i+1}", generator=GENERATOR,
+                                 generator_version=GENERATOR_VERSION)
+                       for i, b in enumerate(parent_bytes)]
+        train_cas = cas.store(text.encode(), origin_type="local_generated",
+                              kind="training_data", generator=GENERATOR,
+                              generator_version=GENERATOR_VERSION)
+        recipe_cas = cas.store(recipe_bytes, origin_type="local_generated",
+                               kind="spawn_recipe", generator=GENERATOR,
+                               generator_version=GENERATOR_VERSION)
+        baby_cas = cas.store(weights, origin_type="derived", kind="model_weights",
+                             parent_hashes=cas_parents + [train_cas, recipe_cas],
+                             method=f"generation-43 PIVOT 12 DPO/EWC dose refinement + ORPO on Lean-checked numeric traces: {shipped['mechanism']} "
+                                    f"of {shipped['parents']}")
+        lineage_ok = bool(cas.verify_lineage(baby_cas))
+        cas_hashes = {"parents": cas_parents, "train_data": train_cas,
+                      "recipe": recipe_cas, "baby": baby_cas}
+    samples = [model.generate(p, vocab, max_new=40).strip() for p in PROBES]
+    int8_bytes = model.to_int8_bytes()
+    qmodel = BabyLM.from_int8_bytes(int8_bytes)
+    q_correct, q_acc = task_accuracy_v2(qmodel, vocab)
+    int8_info = {"bytes": len(int8_bytes), "sha256": sha256(int8_bytes),
+                 "held_out_loss": evaluate(qmodel, held_ids),
+                 "task_correct": q_correct, "task_accuracy": q_acc,
+                 "tokens_per_sec": benchmark_tok_per_sec(qmodel, vocab),
+                 "probe_answers": probe_answers(qmodel, vocab)}
+    prefix = "winner" if selected is not None else "best_child"
+    (out / f"{prefix}_weights.b64").write_text(base64.encodebytes(weights).decode())
+    (out / f"{prefix}_weights_int8.b64").write_text(base64.encodebytes(int8_bytes).decode())
+    (out / f"{prefix}_recipe.json").write_bytes(recipe_bytes)
+    shipped = {**shipped, "samples": samples, "lineage_verified": lineage_ok,
+               "cas_hashes": cas_hashes, "recipe_sha256": sha256(recipe_bytes),
+               "int8": int8_info, "weights_file": f"{prefix}_weights.b64"}
+    if selected is not None:
+        selected = shipped
+    best_child = shipped if selected is None else best_child
+
+    by_mech = {}
+    for mech in sorted({r["mechanism"] for r in results}):
+        kids = [r for r in results if r["mechanism"] == mech]
+        by_mech[mech] = {"children": len(kids),
+                         "gate_passers": sum(r["gate_pass"] for r in kids),
+                         "best_task_correct": max(r["task_correct"] for r in kids),
+                         "best_child": max(kids, key=lambda r: r["task_correct"])["name"]}
+    record_doc = {"generation": 41, "lean_manifest": manifest, "gen21_baseline": gen11,
+                  "gate": f"v2>={GATE_TASK}/200 and held<{GEN11_HELD:.4f} and "
+                          f"params<={MAX_PARAMS}, greedy probes not collapsed",
+                  "task_set": "spawn/taskset_v2.py TASKS_V2 (0/200 leaked, asserted)",
+                  "held_out_task_prompts": [p for p, _ in TASKS_V2],
+                  "held_out_task_answers": [a for _, a in TASKS_V2],
+                  "held_out_data_sha256": sha256(held_text.encode()),
+                  "base_train_data_sha256": sha256(train_text.encode()),
+                  "litter": results,
+                  "ranking_by_fitness": [r["name"] for r in ranked],
+                  "by_mechanism": by_mech,
+                  "selected_winner": selected, "best_child": best_child,
+                  "selection_rule": "capability gate first, then fitness="
+                                    "(0.10+acc)*(gen21_held/held)*sqrt(gen21_params/params); "
+                                    "tok/s reported only; no pass => no winner",
+                  "wall_time_seconds": round(time.time() - started, 3),
+                  "license": "MIT",
+                  "data_provenance": "local/generated drills + Lean-checked numeric traces + gene block (Lean 4.15.0, spawn/generation43/lean_manifest.json); DPO/EWC/ORPO preference fine-tuning of local parent weights (chosen=correct digit, rejected=most-probable wrong digit; provenance in genes); no Mathlib content, no external teacher traces"}
+    (out / "results.json").write_text(
+        json.dumps(record_doc, sort_keys=True, indent=2) + "\n")
+
+    lines = ["# Generation 43 — rapid litter 37 (PIVOT 12 DPO/EWC dose + ORPO, <=2 soups)\n",
+             f"Gen21 baseline: {gen11['parameter_count']:,} params, held-out "
+             f"{gen11['held_out_loss_after']:.4f}, task v2 {g11_correct}/200, "
+             f"greedy probes {gen11['probe_answers']}. Gate: v2 >= {GATE_TASK}/200, "
+             f"held < {GEN11_HELD:.4f}, params <= {MAX_PARAMS:,}, probes not collapsed.\n",
+             "## By mechanism", "",
+             "| Mechanism | Children | Gate passers | Best v2 | Best child |",
+             "|---|---:|---:|---:|---|"]
+    for mech, s in by_mech.items():
+        lines.append(f"| {mech} | {s['children']} | {s['gate_passers']} | "
+                     f"{s['best_task_correct']}/200 | {s['best_child']} |")
+    lines += ["", "## Litter (ranked by fitness)", "",
+              "| Child | Mechanism | Params | Held-out | v2 | Probes | Tok/s | Fitness | Gate |",
+              "|---|---|---:|---:|---:|---|---:|---:|---|"]
+    for r in ranked:
+        lines.append(f"| {r['name']} | {r['mechanism']} | {r['parameter_count']:,} | "
+                     f"{r['held_out_loss_after']:.4f} | {r['task_correct']}/200 | "
+                     f"{','.join(r['probe_answers'])} | {r['tokens_per_sec']:.0f} | "
+                     f"{r['fitness']:.4f} | {'PASS' if r['gate_pass'] else 'no'} |")
+    if selected is not None:
+        lines += ["", f"**Selected: {selected['name']}** ({selected['mechanism']}) — "
+                  f"{selected['parameter_count']:,} params (gen21 {gen11['parameter_count']:,}), "
+                  f"held-out {selected['held_out_loss_after']:.4f} (gen21 {gen11['held_out_loss_after']:.4f}), "
+                  f"v2 {selected['task_correct']}/200 (gen21 {g11_correct}/200), "
+                  f"{selected['tokens_per_sec']:.0f} tok/s, baby SHA-256 "
+                  f"`{selected['baby_sha256']}`, CAS lineage verified: {lineage_ok}."]
+    else:
+        lines += ["", "**No child passed the gate. No winner; Gen21 remains selected.**",
+                  f"Best child: **{best_child['name']}** — v2 {best_child['task_correct']}/200, "
+                  f"{best_child['parameter_count']:,} params, SHA-256 `{best_child['baby_sha256']}`."]
+    lines += [f"Parents: {' × '.join(shipped['parents'])}; genes: `{json.dumps(shipped['genes'])}`; "
+              f"epigenetics: `{json.dumps(shipped['epigenetics'])}`.",
+              f"int8 export: {int8_info['bytes']:,} bytes, held-out "
+              f"{int8_info['held_out_loss']:.4f}, v2 {int8_info['task_correct']}/200, "
+              f"probes {int8_info['probe_answers']}.",
+              "", "## Run it", "```bash",
+              'python3 spawn/infer.py --gen42 "theorem add_2_3"',
+              'python3 spawn/infer.py --gen42-int8 "theorem add_2_3"',
+              "```", "", "Greedy samples:"]
+    lines += [f"- `{s}`" for s in shipped["samples"]]
+    lines += ["", "## Limits",
+              "Tiny char LM on local/generated arithmetic text plus Lean-checked "
+              "numeric traces and gene block (Lean 4.15.0 run recorded in "
+              "lean_manifest.json; plain drill lines remain Python-asserted, "
+              "legacy base grammar corpus unchanged and flagged there). No "
+              "isolated bucket-0 numeric drills and no task-v2 prompts were "
+              "trained (identity only in numeric context); bucket-1 "
+              "(validation) was never trained. General "
+              "arithmetic/proof ability is not claimed beyond measured v2."]
+    (out / "RESULTS.md").write_text("\n".join(lines) + "\n")
+    (out / "MODEL_CARD.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

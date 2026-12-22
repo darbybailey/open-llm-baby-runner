@@ -1,0 +1,40 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen32-i1-ctrl-noid-gen31best",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "gen31-j1-cosine-gen27best (culled best child, 123/200 held 0.6231) weights",
+    "learning_rate": 8e-05,
+    "max_steps": 24000,
+    "seed": 32017
+  },
+  "generation": 32,
+  "genes": {
+    "curriculum": "grammar x18 + drills + identity + Lean-checked numeric traces x1 + identifier-invariance traces x0 + Lean genes x0.5 + old traces x0, dynamics=cosine_ema (Lean 4.15.0 run, manifest spawn/generation32/lean_manifest.json)",
+    "dynamics": "cosine_ema",
+    "grammar_x": 18,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "lean_x": 0.5,
+    "ntrace_x": 1,
+    "teachers_weighted": [],
+    "trace_x": 0
+  },
+  "license": "MIT",
+  "mechanism": "ntrace_continued",
+  "parent_sha256": [
+    "f8f3434472d7a5d9c25b6b79c4351bcaa2ed3c12773ee350f3731af46eca7b0f"
+  ],
+  "parents": [
+    "gen31-j1-cosine-gen27best (culled best child, 123/200 held 0.6231)"
+  ],
+  "selected_winner": false,
+  "selection": "gate v2>=127/200 and held<0.6708 and params<=12102, greedy probes not collapsed; then deterministic fitness vs gen21; no pass => no winner"
+}
