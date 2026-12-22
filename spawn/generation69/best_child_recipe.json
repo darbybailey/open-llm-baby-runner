@@ -1,0 +1,84 @@
+{
+  "architecture": {
+    "activation": "tanh",
+    "architecture": "causal-context-mlp-char-lm",
+    "context": 16,
+    "embedding_dim": 12,
+    "hidden_dim": 40,
+    "vocab_size": 42
+  },
+  "baby": "gen69-champstdqat-epoch",
+  "epigenetics": {
+    "curriculum": "identity80",
+    "init_source": "gen68-champ-stdqat (archived frontier, 139/200 held 0.6157, 9,946p) weights",
+    "learning_rate": 0.00015,
+    "max_steps": 8000,
+    "seed": 69000
+  },
+  "generation": 69,
+  "genes": {
+    "bool_gene_x": 0,
+    "camp": {
+      "camp_dose": 0,
+      "camp_manifest": null,
+      "scamp_dose": 0,
+      "smath_dose": 0,
+      "std_dose": 1500,
+      "std_pool_lines": 3926,
+      "std_unique_lines": 1500,
+      "wmath_dose": 0
+    },
+    "carry_gene_x": 0,
+    "conditional_gene_x": 0,
+    "curriculum": "grammar x24 + drills + identity + Lean-checked numeric traces x2 + Lean genes x1 + reverse/nested identity genes x2 + place-value genes x2 + three-digit genes x0 + distributive genes x0 + carry genes x0 + square genes x0 + minmax genes x0 + weighted genes x0 + equation genes x0 + conditional genes x0 + bool genes x0 + rearrangement genes x0 + implication genes x0 + definition/unfold genes x0 + camp-math-v2 winter dose 0 + winter-camp dose 0 + summer-camp dose 0 + std-control dose 1500 + old traces x0, dynamics=ema999+dpo1+sam0.5+ngene2+pgene2+std1500+ord-epoch (Lean 4.15.0 run, manifest spawn/generation69/lean_manifest.json)",
+    "definition_gene_x": 0,
+    "distributive_gene_x": 0,
+    "dynamics": "ema999+dpo1+sam0.5+ngene2+pgene2+std1500+ord-epoch",
+    "equation_gene_x": 0,
+    "freeze": null,
+    "grammar_x": 24,
+    "identity_reps": 80,
+    "idtrace_x": 0,
+    "implication_gene_x": 0,
+    "lean_x": 1,
+    "loss_shaping": {
+      "anchor": 0.0,
+      "answ": 1.0,
+      "ctxdrop": 0.0,
+      "dpo": 1.0,
+      "ewc": 0.0,
+      "focal": 0.0,
+      "ls": 0.0,
+      "neft": 0.0,
+      "order": "epoch",
+      "orpo": 0.0,
+      "qat": 0.0,
+      "rft": 0.0,
+      "sam": 0.5,
+      "unl": 0.0,
+      "wnoise": 0.0
+    },
+    "minmax_gene_x": 0,
+    "new_gene_x": 2,
+    "ntrace_x": 2,
+    "place_gene_x": 2,
+    "rearrange_gene_x": 0,
+    "slice": null,
+    "square_gene_x": 0,
+    "teachers_weighted": [],
+    "three_digit_gene_x": 0,
+    "trace_x": 0,
+    "transplant": null,
+    "weighted_gene_x": 0
+  },
+  "license": "MIT",
+  "mechanism": "continued",
+  "parent_sha256": [
+    "37324135b61f942fbc32e0718e8863784ecb0913ac658ede479de6f389e689ec"
+  ],
+  "parents": [
+    "gen68-champ-stdqat (archived frontier, 139/200 held 0.6157, 9,946p)"
+  ],
+  "selected_winner": false,
+  "selection": "gate (v2>=140/200 and held<0.6158) or (v2==139/200 at <=8,000 params and held<=0.6158), params<=12102, greedy probes not collapsed; then deterministic fitness vs gen67; no pass => no winner"
+}
